@@ -13,9 +13,17 @@ body {
 body {
   margin: 0;
   font-family: 'Nunito Sans', sans-serif;
+	font-weight: 400;
+  font-style: normal;
+	font-optical-sizing: auto;
+	font-variation-settings:
+    "wdth" 100,
+    "YTLC" 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #FFFFFF;
+	--color-primary: #43A749;
+	--color-secondary: #CE9938;
 }
 
 a,

@@ -1,0 +1,59 @@
+.header { 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 3rem;
+  padding-block-start: 1.875rem;
+}
+
+.links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4.688rem;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.linkLine {
+  display: block;
+  width: 60%;
+  height: 6px;
+  background-color: var(--color-secondary);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: 10px;
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem;
+
+  & input {
+    border: none;
+    outline: none;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+
+    &::placeholder {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.contact {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 18px;
+  padding-inline: 3rem;
+  padding-block: 1.25rem;
+}
