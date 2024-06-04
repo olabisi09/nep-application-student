@@ -3,13 +3,38 @@ import ReactDOM from "react-dom/client";
 import "./index.scss";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
+import { ConfigProvider, App as AntdApp } from "antd";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      refetchOnWindowFocus: false,
+      retry: 0,
+    },
+    mutations: {
+      retry: 0,
+    },
+  },
+});
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
 );
+
+const theme = {
+  token: { colorPrimary: "#43A749" },
+};
+
 root.render(
   <React.StrictMode>
-    <App />
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider theme={theme}>
+        <AntdApp notification={{ placement: "top" }}>
+          <App />
+        </AntdApp>
+      </ConfigProvider>
+    </QueryClientProvider>
   </React.StrictMode>
 );
 
