@@ -1,0 +1,21 @@
+.section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading {
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 4rem;
+  color: #02121b;
+}
+
+.para {
+  // Add any styles for the paragraph if needed
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem; /* Adds space between the buttons */
+}

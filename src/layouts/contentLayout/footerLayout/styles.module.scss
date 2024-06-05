@@ -1,0 +1,10 @@
+.section {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+  .actions {
+    display: flex;
+    gap: 1rem; /* Adds space between the buttons or other elements */
+  }
+  

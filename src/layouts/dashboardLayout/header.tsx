@@ -27,62 +27,9 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
         <button onClick={handleOpenSidebar} className={styles.menuBtn}>
           <Menu />
         </button>
-        {/* <h1 className={styles.title}>Teach Me Portal</h1> */}
       </section>
       <section className={styles.headerGroup}>
-        {/* <HeaderSearch
-          className={styles.headerSearch}
-          placeholder="Search..."
-          prefix={<SearchIcon className={styles.searchIcon} />}
-          onSearch={(value) => {
-            console.log('input', value);
-            // Implement search functionality here
-          }}
-          onPressEnter={(value) => {
-            console.log('enter', value);
-            // Implement enter key functionality here
-          }}
-        /> */}
-
-        {/* <SearchIcon className={styles.searchIcon} />
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Search..."
-            onSearch={(value) => {
-              console.log('input', value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log('enter', value);
-              // Implement enter key functionality here
-            }}
-          /> */}
-
-        {/* <Search
-          className={styles.headerSearch}
-          placeholder="Search..."
-          onSearch={(value) => {
-            console.log('input', value);
-            // Implement search functionality here
-          }}
-          // enterButton={<SearchOutlined />}
-        /> */}
-
-        {/* <div className={styles.searchContainer}>
-          <SearchIcon className={styles.searchIcon} />
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Search..."
-            onSearch={(value) => {
-              console.log("input", value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log("enter", value);
-              // Implement enter key functionality here
-            }}
-          />
-        </div> */}
+     
         <div className={styles.searchContainer}>
           <HeaderSearch
             className={styles.headerSearch}

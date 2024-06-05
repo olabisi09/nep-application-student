@@ -1,20 +1,30 @@
+import React from 'react';
 import styles from "./styles.module.scss";
-interface Props {
-  children?: React.ReactNode;
-  heading?: string;
+
+interface HeaderWithActionsProps {
+  heading: string;
   paragraph?: string;
-  className?: string;
+  actions: React.ReactNode;
 }
 
-const Main: React.FC<Props> = ({ children, heading, paragraph, className }) => {
+const HeaderWithActions: React.FC<HeaderWithActionsProps> = ({ heading,paragraph, actions }) => {
   return (
-    <section className={className}>
-
-      <span className={styles.heading}>{heading}</span>
-      <p className={styles.para}>{paragraph}</p>
-      {children}
+    <main>
+    <section className={styles.section}>
+      {/* <div className={styles.headerContent}> */}
+        <p className={styles.heading}>{heading}</p>
+      {/* </div> */}
+      <div className={styles.actions}>
+        {actions}
+      </div>
+      
     </section>
+            {paragraph && <p className={styles.paragraph}>{paragraph}</p>}
+
+    </main>
+
+    
   );
 };
 
-export default Main;
+export default HeaderWithActions;
