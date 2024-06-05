@@ -1,25 +1,25 @@
-import App from "./App";
+import { createBrowserRouter } from "react-router-dom";
 import Home from "./screens/home/main";
 import Login from "./screens/login/main";
 import Register from "./screens/register/main";
+import ClientLayout from "./layouts/clientLayout/clientLayout";
 
-export const routes = [
+export const routes = createBrowserRouter([
   {
-    path: "/",
-    element: <App />,
+    element: <ClientLayout />,
     children: [
       {
-        index: true,
+        path: "/",
         element: <Home />,
       },
       {
         path: "/login",
-        element: <Login />
+        element: <Login />,
       },
       {
         path: "/register",
-        element: <Register />
-      }
+        element: <Register />,
+      },
     ],
   },
-];
+]);

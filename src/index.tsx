@@ -4,10 +4,7 @@ import "./index.scss";
 import reportWebVitals from "./reportWebVitals";
 import { ConfigProvider, App as AntdApp } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
-import { routes } from "./routes";
-
-const router = createBrowserRouter(routes);
+import App from "./App";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,7 +31,7 @@ root.render(
     <QueryClientProvider client={queryClient}>
       <ConfigProvider theme={theme}>
         <AntdApp notification={{ placement: "top" }}>
-          <RouterProvider router={router} />
+          <App />
         </AntdApp>
       </ConfigProvider>
     </QueryClientProvider>

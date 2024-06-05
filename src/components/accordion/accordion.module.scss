@@ -1,0 +1,23 @@
+.details {
+  width: 100%;
+  font-size: 2rem;
+}
+
+.summary {
+  width: 100%;
+  padding-block: 1.5rem;
+  padding-inline: 3.667rem;
+  box-shadow: 0px 4px 4px 0px #00000040;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Questrial', sans-serif;
+}
+
+.details[open] .summary {
+  box-shadow: 0px 4px 15px 0px #CE993840;
+}
+
+.details[open] .arrow svg {
+  transform: rotate(180deg);
+}

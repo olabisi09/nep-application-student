@@ -6,8 +6,10 @@ body {
 	height: 100%;
 }
 
-#root {
-	height: 100%;
+:root {
+	min-height: 100vh;
+	font-size: 12px;
+	font-family: 'Nunito Sans', sans-serif;
 }
 
 body {
@@ -24,12 +26,15 @@ body {
   background-color: #FFFFFF;
 	--color-primary: #43A749;
 	--color-secondary: #CE9938;
+
+	--font-bigger: 1.5rem;
 }
 
 a,
 a:link,
 a:visited {
 	text-decoration: none;
+	color: inherit;
 }
 
 *,
@@ -50,6 +55,52 @@ h6 {
 	margin: 0;
 }
 
+h1 {
+	font-size: 50px;
+	font-weight: 800;
+}
+h2 {
+	font-size: 36px;
+  font-weight: 800;
+}
+h3 {
+	font-size: 30px;
+  font-weight: 600;
+}
+h4 {
+	font-size: 24px;
+  font-weight: 400;
+}
+h5 {
+font-size: 18px;
+  font-weight: 400;
+}
+
+
 button {
   cursor: pointer;
+}
+
+// reusable styles
+.space-between {
+	display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-start {
+  align-items: flex-start;
+}
+
+.small-gap {
+	display: flex;
+  align-items: center;
+	gap: 1rem;
+}
+
+.underline {
+	display: block;
+	background-color: var(--color-secondary);
+	height: 6px;
+	width: 60%;
 }
