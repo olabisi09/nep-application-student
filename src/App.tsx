@@ -4,6 +4,8 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./screens/home/main";
 import ClientLayout from "./layouts/clientLayout/clientLayout";
 import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
+import BioData from "./screens/bioData/main";
+
 
 function App() {
   return (
@@ -15,7 +17,7 @@ function App() {
 
 
       <Route element={<DashboardLayout />}>
-      <Route path="/home" element={<Home />} />
+      <Route path="/bio-data" element={<BioData />} />
 
       </Route>
 

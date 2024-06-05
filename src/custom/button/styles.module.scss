@@ -1,0 +1,30 @@
+$white: #fff;
+$success:var(--color-primary);
+
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  border-radius: 2.4rem;
+  padding-inline: 2.19rem;
+  padding-block: 1.6rem;
+  color: $white;
+  background-color: $success;
+  font-size: 1.6rem;
+  font-weight: bold;
+  outline: none;
+  border: none;
+  width: 100%;
+  margin-block: 3rem;
+  cursor: pointer;
+}
+
+.spinner {
+  margin: 0;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  color: white;
+}

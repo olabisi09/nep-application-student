@@ -14,7 +14,7 @@ import styles from "./styles.module.scss";
 const Sidebar = () => {
   return (
     <>
-      <div className={styles.sidebarWrapper}>
+      <div className={styles.wrapper}>
         <KwarafaLogo className={styles.logo} />
 
         <span className={styles.name}>
@@ -25,7 +25,7 @@ const Sidebar = () => {
       <nav className={styles.sidebarNav}>
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          to={"/bioData"}
+          to={"/bio-data"}
         >
           <span>
             <BioData />
@@ -66,7 +66,7 @@ const Sidebar = () => {
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={""}
           // onClick={logout}
-          style={{ marginBlockStart: "18rem" }}
+          style={{ marginBlockStart: "12rem" }}
         >
           <span>
             {" "}

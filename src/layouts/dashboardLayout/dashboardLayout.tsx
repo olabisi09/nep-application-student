@@ -13,27 +13,26 @@ const DashboardLayout = () => {
 
   return (
     <main className={styles.container}>
-      <Header handleOpenSidebar={handleOpen} />
-      <section style={{ display: "flex", width:'100%' }}>
-       
-          <section className={styles.sidebar}>
-            <Sidebar />
-          </section>
-          <Drawer placement={"left"} onClose={handleClose} open={openSidebar}  >
-            <Sidebar />
-          </Drawer>
-       
-
-        <section className={styles.mainContent}>
-          <div className={styles.children}>
-            <Outlet />
-          </div>
-        </section>
+      <section className={styles.sidebar}>
+        <Sidebar />
+      </section>
+      <Drawer
+        placement={"left"}
+        onClose={handleClose}
+        open={openSidebar}
+        width={"50%"}
+        style={{ fontFamily: "BRFirma-Medium, sans-serif", background:'#43A749' }}
+      >
+        <Sidebar />
+      </Drawer>
+      <section className={styles.mainContent}>
+        <Header handleOpenSidebar={handleOpen} />
+        <div className={styles.children}>
+          <Outlet />
+        </div>
       </section>
     </main>
   );
 };
 
 export default DashboardLayout;
-
-
