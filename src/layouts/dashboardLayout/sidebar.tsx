@@ -66,7 +66,7 @@ const Sidebar = () => {
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={""}
           // onClick={logout}
-          style={{ marginBlockStart: "12rem" }}
+          style={{ marginBlockStart: "10rem" }}
         >
           <span>
             {" "}

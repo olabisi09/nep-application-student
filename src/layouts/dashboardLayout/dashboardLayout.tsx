@@ -20,7 +20,7 @@ const DashboardLayout = () => {
         placement={"left"}
         onClose={handleClose}
         open={openSidebar}
-        width={"50%"}
+        width={"70%"}
         style={{ fontFamily: "BRFirma-Medium, sans-serif", background:'#43A749' }}
       >
         <Sidebar />

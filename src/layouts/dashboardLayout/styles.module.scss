@@ -1,11 +1,12 @@
 .container {
   height: 100vh;
   font-family: "BRFirma-Medium", sans-serif;
+  // padding-block-end: 4rem !important;
 }
 
 .sidebar {
   position: fixed;
-  // height: 100vh;
+  height: 95vh;
   //   height: 100%;
   text-wrap: nowrap;
   background-color: var(--color-primary);
