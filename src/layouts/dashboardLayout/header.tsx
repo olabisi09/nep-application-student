@@ -1,26 +1,11 @@
 import styles from "./styles.module.scss";
-// import avatar from "../../assets/user.png";
 import { ReactComponent as Bell } from "../../assets/menu.svg";
 import { ReactComponent as Menu } from "../../assets/menu.svg";
 import { ReactComponent as Avatar } from "../../assets/avatar.svg";
 import { ReactComponent as SearchIcon } from "../../assets/Search (1).svg";
-import { Input } from "antd";
-// import { ReactComponent as ArrowDown } from "../../assets/arrow.svg";
-import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import CustomDropdown from "../../custom/dropdown/dropdown";
-import Button from "../../custom/button/button";
-// import { logout } from "../utils/logout";
-import HeaderSearch from "ant-design-pro/lib/HeaderSearch";
 
 const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
-  const navigate = useNavigate();
-  // const user = useAtomValue(userData);
-  // const [profile, setProfile] = useAtom(studentProfile);
-  const location = useLocation();
-
-  const { Search } = Input;
-
   return (
     <header className={styles.header}>
       <section className={styles.headerMenuGroup}>
@@ -84,18 +69,6 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
           />
         </div> */}
         <div className={styles.searchContainer}>
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Type here..."
-            onSearch={(value) => {
-              console.log('input', value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log('enter', value);
-              // Implement enter key functionality here
-            }}
-          />
           <SearchIcon className={styles.searchIcon} />
         </div>
         <CustomDropdown
