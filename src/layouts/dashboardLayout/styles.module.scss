@@ -237,17 +237,17 @@
   }
 }
 
-.profile {
-  display: flex;
-  align-items: center;
-  gap: 0.56rem;
+// .profile {
+//   display: flex;
+//   align-items: center;
+//   gap: 0.56rem;
 
-  & img {
-    width: 3.75rem;
-    height: 3.75rem;
-    border-radius: 50%;
-  }
-}
+//   & img {
+//     width: 3.75rem;
+//     height: 3.75rem;
+//     border-radius: 50%;
+//   }
+// }
 
 .alerts {
   display: flex;
@@ -315,12 +315,12 @@
   }
 }
 
-.bulletSeparator {
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 50%;
-  background-color: #67686d;
-}
+// .bulletSeparator {
+//   width: 0.25rem;
+//   height: 0.25rem;
+//   border-radius: 50%;
+//   background-color: #67686d;
+// }
 
 .transparentButton {
   background-color: transparent;
@@ -333,9 +333,9 @@
   padding-block-end: 0;
 }
 
-.noDisplay {
-  visibility: hidden;
-}
+// .noDisplay {
+//   visibility: hidden;
+// }
 
 .name {
   color: var(--color-main-bg);
@@ -351,40 +351,32 @@
 }
 
 .wrapper {
-  //   margin-block: 1.5rem;
-  //   margin-inline-start: 1rem;
   display: flex;
   align-items: center;
   gap: 0.2rem;
 }
 
-.searchContainer {
-  position: relative; /* Make this a positioned element */
+
+.search {
   display: flex;
-  align-items: center; /* Align items vertically */
-  width: 200px; /* Set a width to the search container */
-}
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: 10px;
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem;
 
-.headerSearch input {
-  width: 100%; /* Take full width of the container */
-  padding-left: 30px; /* Adjust padding to make room for the icon */
-  box-sizing: border-box; /* Include padding in width calculation */
-  border: 2px solid var(--color-primary); /* Set initial border color to green */
-  outline: none; /* Remove default focus outline */
-  transition: border-color 0.3s; /* Smooth transition for border color change */
-}
+  & input {
+    border: none;
+    outline: none;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    width: 100%;
 
-.headerSearch input:focus,
-.headerSearch input:hover,
-.headerSearch input:active {
-  border-color: var(--color-primary) !important; /* Maintain green border color on focus, hover, and active */
-}
-
-.searchIcon {
-  position: absolute;
-  left: 8px; /* Position the icon inside the input field */
-  pointer-events: none; /* Allow clicks to pass through the icon */
-  width: 16px; /* Example size */
-  height: 16px; /* Example size */
-  fill: #666; /* Example color */
+    &::placeholder {
+      color: var(--color-primary);
+    }
+  }
 }

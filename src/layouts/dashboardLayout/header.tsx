@@ -11,7 +11,6 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import CustomDropdown from "../../custom/dropdown/dropdown";
 import Button from "../../custom/button/button";
 // import { logout } from "../utils/logout";
-import HeaderSearch from "ant-design-pro/lib/HeaderSearch";
 
 const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
   const navigate = useNavigate();
@@ -29,22 +28,11 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
         </button>
       </section>
       <section className={styles.headerGroup}>
-     
-        <div className={styles.searchContainer}>
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Type here..."
-            onSearch={(value) => {
-              console.log('input', value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log('enter', value);
-              // Implement enter key functionality here
-            }}
-          />
-          <SearchIcon className={styles.searchIcon} />
+        <div className={styles.search}>
+          <SearchIcon />
+          <input type="text" placeholder="Type here..." />
         </div>
+
         <CustomDropdown
           dropdownButton={
             <button className={styles.notifications}>
