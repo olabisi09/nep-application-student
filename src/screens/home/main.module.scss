@@ -138,3 +138,27 @@
     font-family: 'Questrial', sans-serif;
   }
 }
+
+.posts {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  & > div {
+    width: min-content;
+    text-wrap: wrap;
+  }
+}
+
+.newsImg {
+  width: 400px;
+  height: 202px;
+  
+  & img {
+    object-fit: cover;
+  }
+}
+
+.small-gap {
+  align-items: flex-start !important;
+}

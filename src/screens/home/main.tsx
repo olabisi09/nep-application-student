@@ -158,9 +158,11 @@ const Home = () => {
           <span className="underline"></span>
         </div>
         <br />
-        <div className="small-gap">
+        <div className={styles.posts}>
           <div>
-            <img src={news1} alt="" />
+            <div className={styles.newsImg}>
+              <img src={news1} alt="" />
+            </div>
             <h4>4th Workshop “Advanced Materials”</h4>
             <small>May 23rd, 2023</small>
             <p>
@@ -170,7 +172,9 @@ const Home = () => {
             </p>
           </div>
           <div>
-            <img src={news1} alt="" />
+            <div className={styles.newsImg}>
+              <img src={news2} alt="" />
+            </div>
             <h4>Life as a Distance Learning Student</h4>
             <small>May 23rd, 2023</small>
             <p>
@@ -180,7 +184,9 @@ const Home = () => {
             </p>
           </div>
           <div>
-            <img src={news1} alt="" />
+            <div className={styles.newsImg}>
+              <img src={news3} alt="" />
+            </div>
             <h4>Improve your English and Prepare for College Transfer</h4>
             <small>May 23rd, 2023</small>
             <p>
