@@ -30,11 +30,39 @@ const Institute = () => {
     >
       <section className={styles?.para}>
         <p>Institution Attended: Deeper Life High School </p>
-        <p>Discipline:  Social Science </p>
-        <p>Year(start date):  05/04/2018 </p>
-        <p>Year(End date):  05/04/2022 </p>
-        <p>Grade:  3.4/5.0</p>
-        
+        <p>Discipline: Social Science </p>
+        <p>Year(start date): 05/04/2018 </p>
+        <p>Year(End date): 05/04/2022 </p>
+        <p>Grade: 3.4/5.0</p>
+
+        <section className={styles.textTable}>
+          <div className={styles.textRow}>
+            <p className={styles.textCell}>O’level Result:</p>
+            <p className={styles.textCell}>Mathematic</p>
+            <p className={styles.textCell}>A1</p>
+          </div>
+          <div className={styles.textRow}>
+            <p className={styles.textCell}></p>
+            <p className={styles.textCell}>English</p>
+            <p className={styles.textCell}>A1</p>
+          </div>
+          <div className={styles.textRow}>
+            <p className={styles.textCell}></p>
+            <p className={styles.textCell}>Accounting</p>
+            <p className={styles.textCell}>A1</p>
+          </div>
+          <div className={styles.textRow}>
+            <p className={styles.textCell}></p>
+            <p className={styles.textCell}>Civic Education</p>
+            <p className={styles.textCell}>A1</p>
+          </div>
+          <div className={styles.textRow}>
+            <p className={styles.textCell}></p>
+            <p className={styles.textCell}>Vocational Studies</p>
+            <p className={styles.textCell}>A1</p>
+          </div>
+
+        </section>
       </section>
     </PageLayout>
   );

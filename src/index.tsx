@@ -6,6 +6,7 @@ import reportWebVitals from "./reportWebVitals";
 import { ConfigProvider, App as AntdApp } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
+import { Theme } from "./theme/theme";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,11 +32,13 @@ root.render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <ConfigProvider theme={theme}>
-        <AntdApp notification={{ placement: "top" }}>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </AntdApp>
+        <Theme>
+          <AntdApp notification={{ placement: "top" }}>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </AntdApp>
+        </Theme>
       </ConfigProvider>
     </QueryClientProvider>
   </React.StrictMode>

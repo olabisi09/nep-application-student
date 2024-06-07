@@ -3,3 +3,54 @@
   font-size: 1.4rem;
   font-family: "Questrial", sans-serif;
 }
+.textTable {
+  display: flex;
+  flex-direction: column; /* Arrange rows vertically */
+  max-width: 35rem;
+}
+.textRow {
+  display: flex; /* Arrange cells horizontally within the row */
+}
+
+.textCell {
+  flex: 1; /* Ensure cells take up equal space */
+  min-width: 2rem; /* Adjust as needed */
+}
+
+.row tr:nth-child(even) {
+  background-color: #d9eddb;
+}
+
+.row tr:nth-child(even):hover,
+.row tr:nth-child(even):focus,
+.row tr:nth-child(even):active {
+  background-color: #d9eddb !important; /* Maintain the same background color */
+}
+
+.row tr > td {
+  @media (max-width: 480px) {
+    padding: 5px 10px !important;
+    font-size: 1rem !important;
+  }
+}
+
+.row tr > th {
+  @media (max-width: 480px) {
+    padding: 5px !important;
+    font-size: 1rem !important;
+  }
+}
+
+.rectangle {
+  background-color: #d9eddb;
+  // height: 3.5rem;
+  width: 100%;
+  margin-block-start: 2rem;
+  padding-block: 0.4rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 1.8rem;
+  padding-inline: 2rem;
+  font-weight: 600;
+}
