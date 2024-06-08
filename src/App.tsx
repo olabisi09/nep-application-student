@@ -9,7 +9,6 @@ import WorkHistory from "./screens/workHistory/main";
 import Institute from "./screens/institute/table";
 import Payments from "./screens/payments/main";
 
-
 function App() {
   return (
     <Routes>
@@ -17,16 +16,12 @@ function App() {
         <Route path="/" element={<Home />} />
       </Route>
 
-
-
       <Route element={<DashboardLayout />}>
       <Route path="/bio-data" element={<BioData />} />
       <Route path="/work-history" element={<WorkHistory />} />
       <Route path="/institute" element={<Institute />} />
       <Route path="/payments" element={<Payments />} />
-
       </Route>
-
     </Routes>
   );
 }

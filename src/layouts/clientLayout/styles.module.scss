@@ -1,3 +1,21 @@
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin space-between {
+	display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .header { 
   display: flex;
   align-items: center;
@@ -51,9 +69,46 @@
   width: 100%;
   display: flex;
   align-items: center;
+  gap: 1.875rem;
   background-color: var(--color-primary);
   color: #fff;
   font-size: 18px;
   padding-inline: 3rem;
   padding-block: 1.25rem;
+  @include space-between();
+
+  & a:first-child {
+    font-weight: 600;
+  }
+}
+
+.footer {
+  background-color: var(--color-primary);
+  color: #fff;
+  width: 100%;
+  padding-inline: 1.875rem;
+  padding-block: 3.75rem;
+  margin-block-start: auto;
+
+  & ul {
+    list-style-position: inside;
+    font-family: 'Questrial', sans-serif;
+    font-size: var(--font-bigger);
+  }
+
+  & a {
+    text-decoration: underline;
+  }
+
+  & p {
+    max-width: 434px;
+    font-weight: 200;
+    font-size: var(--font-bigger);
+  }
+}
+
+.footerEnd {
+  display: flex;
+  justify-content: center;
+  gap: 347px;
 }

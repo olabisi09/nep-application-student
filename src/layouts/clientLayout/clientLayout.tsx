@@ -1,60 +1,135 @@
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
 import { ReactComponent as Phone } from "../../assets/phone.svg";
+import { ReactComponent as Linkedin } from "../../assets/linkedin.svg";
+import { ReactComponent as Facebook } from "../../assets/facebook.svg";
+import { ReactComponent as Youtube } from "../../assets/youtube.svg";
+import { ReactComponent as Twitter } from "../../assets/twitter.svg";
+import { ReactComponent as Instagram } from "../../assets/instagram.svg";
 import styles from "./styles.module.scss";
+import { Fragment } from "react/jsx-runtime";
 
 const ClientLayout = () => {
+  const footerLinks = [
+    {
+      title: "Explore",
+      links: [
+        { title: "Home", path: "/" },
+        { title: "About", path: "/about" },
+        { title: "Academics", path: "/academics" },
+        { title: "Admission", path: "/admission" },
+        { title: "Student Life", path: "/student-life" },
+      ],
+    },
+    {
+      title: "Information For",
+      links: [
+        { title: "How To Apply", path: "/how-to-apply" },
+        { title: "Student Activities", path: "/student-activities" },
+        { title: "Support & Guidance", path: "/support-and-guidance" },
+      ],
+    },
+    {
+      title: "Student And Staff",
+      links: [
+        { title: "Apply Now", path: "/apply" },
+        { title: "Student Portal", path: "/student-portal" },
+        { title: "Teachers", path: "/teachers" },
+        { title: "Alumni Club", path: "/alumni-club" },
+        { title: "Blog", path: "/blog" },
+      ],
+    },
+  ];
+  const social = [
+    <Linkedin />,
+    <Facebook />,
+    <Youtube />,
+    <Twitter />,
+    <Instagram />,
+  ];
   return (
-    <main>
-      <nav className={styles.header}>
-        <Logo />
-        <ul className={styles.links}>
-          <li>
-            <span>Admission</span>
-            <span className={styles.linkLine}></span>
-          </li>
-          <li>
-            <span>Apply</span>
-            <span className={styles.linkLine}></span>
-          </li>
-          <li>
-            <span>Student Life</span>
-            <span className={styles.linkLine}></span>
-          </li>
-          <li>
-            <span>About Us</span>
-            <span className={styles.linkLine}></span>
-          </li>
-          <li>
-            <span>Contact Us</span>
-            <span className={styles.linkLine}></span>
-          </li>
-          <div className={styles.search}>
-            <Magnifier />
-            <input type="text" placeholder="Type here..." />
-          </div>
-        </ul>
-      </nav>
-      <nav className={styles.contact}>
-        <section>
-          <p>Any questions?</p>
-          <div>
-            <Envelope />
-            <span>info@kuw.edu.ng</span>
-          </div>
-          {/* <div>
-          <Envelope />
-          <span>info@kuw.edu.ng</span>
-        </div> */}
-        </section>
-        <section></section>
-      </nav>
+    <main className={styles.container}>
+      <header>
+        <nav className={styles.header}>
+          <Logo />
+          <ul className={styles.links}>
+            <li>
+              <span>Admission</span>
+              <span className={styles.linkLine}></span>
+            </li>
+            <li>
+              <span>Apply</span>
+              <span className={styles.linkLine}></span>
+            </li>
+            <li>
+              <span>Student Life</span>
+              <span className={styles.linkLine}></span>
+            </li>
+            <li>
+              <span>About Us</span>
+              <span className={styles.linkLine}></span>
+            </li>
+            <li>
+              <span>Contact Us</span>
+              <span className={styles.linkLine}></span>
+            </li>
+            <div className={styles.search}>
+              <Magnifier />
+              <input type="text" placeholder="Type here..." />
+            </div>
+          </ul>
+        </nav>
+        <nav className={styles.contact}>
+          <section className="small-gap">
+            <p>Any questions?</p>
+            <div className="small-gap">
+              <Envelope />
+              <span>info@kuw.edu.ng</span>
+            </div>
+            <div className="small-gap">
+              <Phone />
+              <span>+234 803 290 0889, +234 816 902 4662 </span>
+            </div>
+          </section>
+          <section className="small-gap">
+            <Link to={"/"}>Apply Now</Link>
+            <Link to={"/"}>Download our brochure</Link>
+          </section>
+        </nav>
+      </header>
       <div>
         <Outlet />
       </div>
-      <footer>Blah</footer>
+      <footer className={styles.footer}>
+        <section className="space-between flex-start">
+          {footerLinks.map((link) => (
+            <div key={link.title}>
+              <h4>{link.title}</h4>
+              <ul>
+                {link.links.map((l) => (
+                  <li key={l.path}>
+                    <Link to={l.path}>{l.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p>
+            P.M.B 1019 Wukari, Taraba State, Nigeria +234 803 290 0889, +234 816
+            902 4662 Email: info@kuw.edu.ng
+          </p>
+        </section>
+        <section className={styles.footerEnd}>
+          <div className="small-gap">
+            {social.map((social, index) => (
+              <Fragment key={index}>{social}</Fragment>
+            ))}
+          </div>
+          <Logo />
+        </section>
+      </footer>
     </main>
   );
 };
