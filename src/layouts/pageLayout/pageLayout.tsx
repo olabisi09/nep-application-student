@@ -26,13 +26,13 @@ const PageLayout: React.FC<PageLayoutProps> = ({ heading, paragraph, headerActio
         {children}
       </main>
       
-      <footer className={styles.footer}>
+      {/* <footer className={styles.footer}>
         <section className={styles.footerSection}>
           <div className={styles.actions}>
             {footerActions}
           </div>
         </section>
-      </footer>
+      </footer> */}
     </div>
   );
 };

@@ -1,56 +1,105 @@
-.para {
-  padding-block: 0.4rem;
-  font-size: 1.4rem;
+//view institute style
+.section {
+  font-size: 1.7rem;
   font-family: "Questrial", sans-serif;
 }
-.textTable {
+.section p {
+  padding-block: 0.8rem;
+}
+
+.docTable {
   display: flex;
   flex-direction: column; /* Arrange rows vertically */
-  max-width: 35rem;
+  // max-width: 35rem;
 }
-.textRow {
+.docRow {
   display: flex; /* Arrange cells horizontally within the row */
+  // gap:rem
 }
 
-.textCell {
+.docCell {
   flex: 1; /* Ensure cells take up equal space */
-  min-width: 2rem; /* Adjust as needed */
+  // min-width: 2rem; /* Adjust as needed */
 }
 
-.row tr:nth-child(even) {
-  background-color: #d9eddb;
+.title {
+  color: #333333;
+  font-weight: 700;
+  margin-block-start: 2rem;
+  padding-block: 1rem;
+  font-size: 1.6rem;
 }
-
-.row tr:nth-child(even):hover,
-.row tr:nth-child(even):focus,
-.row tr:nth-child(even):active {
-  background-color: #d9eddb !important; /* Maintain the same background color */
+.doc,
+title {
+  color: #11643c;
 }
-
+.size,
+title {
+  font-weight: 4700;
+  color: #11643c;
+}
+//institute table style
+.row {
+  margin-block-start: 3rem;
+  border: solid 2px #e4e7ec;
+  border-radius: 1rem;
+  overflow: hidden;
+}
 .row tr > td {
   @media (max-width: 480px) {
     padding: 5px 10px !important;
-    font-size: 1rem !important;
+    font-size: 1rem;
   }
 }
 
 .row tr > th {
+  background-color: #f9fafb !important;
+
   @media (max-width: 480px) {
     padding: 5px !important;
-    font-size: 1rem !important;
+    font-size: 1rem;
   }
 }
 
-.rectangle {
-  background-color: #d9eddb;
-  // height: 3.5rem;
+// add institution modal
+
+.line {
   width: 100%;
-  margin-block-start: 2rem;
-  padding-block: 0.4rem;
+  height: 1px;
+  border: #00000080 solid 1px;
+  margin-block: 2rem;
+  padding: 0px 0px !important;
+}
+
+.btnSection{
   display: flex;
-  gap: 0.5rem;
+  justify-content: end;
   align-items: center;
-  font-size: 1.8rem;
+  padding-block: 2rem;
+  gap:2rem
+}
+
+.whiteBtn{
+  background-color: #ffffff !important;
+  color: var(--color-primary) !important;
+  border: solid 1px var(--color-primary);
+
+}
+.half{
+  display: flex;
+  gap: 4rem;
+  justify-content: space-between;
+
+}
+.modalHeading{
+font-size: 3.6rem;
+font-weight: 700;
+color: #000000;
+
+}
+.modalParagraph{
+font-size: 1.8rem;
+}
+.modalMain{
   padding-inline: 2rem;
-  font-weight: 600;
 }

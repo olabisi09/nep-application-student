@@ -4,6 +4,7 @@ import { ReactComponent as BioData } from "../../assets/biodata.svg";
 import { ReactComponent as Institute } from "../../assets/institute.svg";
 import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
 import { ReactComponent as Payments } from "../../assets/payment.svg";
+import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
 import styles from "./styles.module.scss";
 // import { logout } from "../utils/logout";
@@ -21,6 +22,15 @@ const Sidebar = () => {
         </span>
       </div>
       <nav className={styles.sidebarNav}>
+      <NavLink
+          className={({ isActive }) => (isActive ? styles.activeLink : "")}
+          to={"/dashboard"}
+        >
+          <span>
+            <Dashboard />
+          </span>
+          Dashboard
+        </NavLink>
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/bio-data"}
@@ -39,6 +49,15 @@ const Sidebar = () => {
             <Institute />
           </span>
           Institution
+        </NavLink>
+        <NavLink
+          className={({ isActive }) => (isActive ? styles.activeLink : "")}
+          to={"/qualification"}
+        >
+          <span>
+            <Institute />
+          </span>
+          Qualification
         </NavLink>
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}

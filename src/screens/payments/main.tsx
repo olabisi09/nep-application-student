@@ -12,10 +12,32 @@ import { data } from "./data";
 import FilterSelect from "../../custom/filterSelect/filterSelect";
 import { useState } from "react";
 
-const WorkHistory = () => {
+const Payments = () => {
   const [showModal, setShowModal] = useState(false);
 
   const column = [
+    {
+      title: "Email",
+      dataIndex: "Email",
+      key: "Email",
+    },
+    {
+      title: "Phone No.",
+      dataIndex: "Phone",
+      key: "Phone",
+      render: (text: string) => <span>{text || "N/A"}</span>,
+    },
+    {
+      title: "Student Name",
+      dataIndex: "StudenName",
+      key: "StudenName",
+      render: (text: string) => <span>{text || "N/A"}</span>,
+    },
+    {
+      title: "Date",
+      dataIndex: "TransDate",
+      key: "TransDate",
+    },
     {
       title: "Email",
       dataIndex: "Email",
@@ -45,26 +67,15 @@ const WorkHistory = () => {
         heading="Payments"
         headerActions={
           <>
-            <Button iconBefore={<Add />} text="Add" />
-            <Button
-            onClick={() => {
-              setShowModal(true);
-            }}
-              iconBefore={<Delete/>
-              }
-              text="Delete"
-              bgColor="#F44336"
+            <Button iconBefore={<DownloadPdf/>}
+              text="Download"
+              bgColor="#CE9938"
             />
           </>
         }
-        footerActions={
-          <>
-            <Button iconBefore={<Print />} text="Print" />
-            <Button iconBefore={<DownloadPdf />} text="Download pdf" />
-          </>
-        }
+       
       >
-        <div className={styles.rectangle}>
+        {/* <div className={styles.rectangle}>
           <span>Filter</span>
           <FilterSelect
             placeholder="Category"
@@ -72,7 +83,7 @@ const WorkHistory = () => {
             // value={category}
             // onChange={handleSelectCategory}
           ></FilterSelect>
-        </div>
+        </div> */}
         <Table
           columns={column}
           dataSource={data}
@@ -103,17 +114,10 @@ const WorkHistory = () => {
 
           </section>
         </main>
-        {/* <section className={styles.modalSection}>
-
-          <p>Are you sure you want to delete these details?</p>
-        <Button iconBefore={<Print />} text="Print" />
-            <Button iconBefore={<DownloadPdf />} text="Download pdf" />
-            <div style={{background:'black'}}>dndjdjd</div>
-
-        </section> */}
+  
       </Modal>
     </>
   );
 };
 
-export default WorkHistory;
+export default Payments;

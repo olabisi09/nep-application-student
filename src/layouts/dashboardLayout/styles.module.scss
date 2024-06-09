@@ -37,9 +37,9 @@
 }
 
 .children {
-  padding-inline: 2.69rem;
+  padding-inline: 3.69rem;
   // padding-inline-end: 7.56rem;
-  padding-block: 2.5rem;
+  padding-block: 3.5rem;
   display: flex;
   flex-direction: column;
 
@@ -47,10 +47,10 @@
     padding-inline-start: 15rem;
   }
 
-  @media (max-width: 1024px) {
-    padding-inline-start: 1rem;
-    padding-inline-end: 1rem;
-  }
+  // @media (max-width: 1024px) {
+  //   padding-inline-start: 1rem;
+  //   padding-inline-end: 1rem;
+  // }
 }
 
 .logo {
