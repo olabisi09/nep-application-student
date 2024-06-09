@@ -7,9 +7,10 @@ import { ReactComponent as Handshake } from "../../assets/handshake.svg";
 import { ReactComponent as Badge } from "../../assets/badge.svg";
 import { ReactComponent as Support } from "../../assets/support.svg";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Home = () => {
+  const navigate = useNavigate();
   const courses = [
     "Management & Social Sciences",
     "B.Sc Accounting",
@@ -46,7 +47,9 @@ const Home = () => {
                   <div key={course} className={styles.course}>
                     <p>{course}</p>
                     <div className="small-gap">
-                      <button>Read more</button>
+                      <button onClick={() => navigate("/course-details")}>
+                        Read more
+                      </button>
                       <button>Apply</button>
                     </div>
                   </div>
@@ -118,11 +121,13 @@ const Home = () => {
       </section>
       <section className={styles.faq}>
         <div>
-          <h4>Common Questions Students are Asking Us</h4>
+          <h3>Common Questions Students are Asking Us</h3>
           <br />
-          <h5>How to Apply?</h5>
-          <p>Where is it?</p>
-          <p>How much does it cost?</p>
+          <h4>How to Apply?</h4>
+          <h4>Where is it?</h4>
+          <h4>How much does it cost?</h4>
+          <br />
+          <button className={styles.cta}>View All</button>
         </div>
         <div className={styles.answers}>
           <p>Our application process is very easy:</p>

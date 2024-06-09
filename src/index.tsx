@@ -24,7 +24,7 @@ const root = ReactDOM.createRoot(
 );
 
 const theme = {
-  token: { colorPrimary: "#43A749" },
+  token: { colorPrimary: "#43A749", fontFamily: "Questrial" },
 };
 
 root.render(
