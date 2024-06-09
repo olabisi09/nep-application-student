@@ -3,6 +3,7 @@ import { ReactComponent as Avatar } from "../../assets/Group 48095481.svg";
 import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
 import Input from "../../custom/input/input";
+import CustomSelect from "../../custom/select/select";
 // import CustomSelect from "../../custom/select/select";
 
 const AddInstitute = () => {
@@ -77,14 +78,25 @@ const AddInstitute = () => {
                 label="Last Name"
                 asterisk={true}
               />
-              <Field
+                 {/* <Field
                 as={Input}
                 name="Title"
-                placeholder="Gender"
+                placeholder="Last Name"
                 displayInput="text"
-                label="Gender"
+                label="Last Name"
                 asterisk={true}
               />
+             */}
+              <Field
+            as={CustomSelect}
+            name="MaterialTypeId"
+            placeholder="Gender"
+            displayInput="text"
+            label="Gender"
+            asterisk={true}
+          >
+            {[]}
+          </Field>
             </div>
             <div className={styles.half}>
               <Field

@@ -1,20 +1,25 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin-bottom: 0.5rem;
+  gap: 0.5rem;
+  margin-block-end: 15px;
+  width: 100%;
+
 }
 
 select {
-  padding-inline: 1.6rem;
-  padding-block: 18px;
-  border: 1px solid #ceced2;
   background-color: white;
   font-size: 1.6rem;
   color: #242021;
-  min-width: 17.4rem;
-  border-radius: 1.2rem;
+  // min-width: 17.4rem;
+
+  border: 0.5px solid var(--color-primary);
+  padding-inline-start: 0.8rem;
+  padding-block: 1.45rem;
+  background-color: #fff;
+  width: 100%;
 }
+
 
 select:hover,
 select:focus {
@@ -22,16 +27,17 @@ select:focus {
   outline: none;
 }
 select::placeholder {
-  color: #242021 !important;
-  font-size: 1.6rem;
+  color: black !important;
+  // font-size: 1.6rem;
 }
 
 .label {
   color: #242021;
-  width: 100%;
-  text-align: start !important;
   font-size: 1.6rem;
-  font-weight: 700;
+  width: 100%;
+  margin-bottom: 0px;
+  text-align: start !important;
+  font-weight: 400;
 }
 .error {
   font-size: 1.4rem;
