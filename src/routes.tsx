@@ -28,5 +28,8 @@ export const routes = {
   auth: {
     login: '/login',
     register: '/register',
+  },
+  main: {
+    contactUs: '/contact-us',
   }
 }

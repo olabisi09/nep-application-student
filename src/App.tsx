@@ -7,7 +7,7 @@ import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
 import BioData from "./screens/bioData/main";
 import AuthLayout from "./layouts/authLayout.tsx/authLayout";
 import { routes } from "./routes";
-import { Login, Register } from "./screens";
+import { ContactUs, Login, Register } from "./screens";
 
 function App() {
   const authRoute = [
@@ -21,10 +21,18 @@ function App() {
     },
   ];
 
+  const mainRoutes = [
+    {
+      path: routes.main.contactUs,
+      element: <ContactUs />
+    }
+  ]
+
   return (
     <Routes>
       <Route element={<ClientLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/contact-us" element={<ContactUs />} />
       </Route>
 
       <Route element={<DashboardLayout />}>
