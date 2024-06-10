@@ -1,76 +1,38 @@
 import styles from "./styles.module.scss";
+// import avatar from "../../assets/user.png";
 import { ReactComponent as Bell } from "../../assets/menu.svg";
 import { ReactComponent as Menu } from "../../assets/menu.svg";
 import { ReactComponent as Avatar } from "../../assets/avatar.svg";
 import { ReactComponent as SearchIcon } from "../../assets/Search (1).svg";
+import { Input } from "antd";
+// import { ReactComponent as ArrowDown } from "../../assets/arrow.svg";
+import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import CustomDropdown from "../../custom/dropdown/dropdown";
+import Button from "../../custom/button/button";
+// import { logout } from "../utils/logout";
 
 const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
+  const navigate = useNavigate();
+  // const user = useAtomValue(userData);
+  // const [profile, setProfile] = useAtom(studentProfile);
+  const location = useLocation();
+
+  const { Search } = Input;
+
   return (
     <header className={styles.header}>
       <section className={styles.headerMenuGroup}>
         <button onClick={handleOpenSidebar} className={styles.menuBtn}>
           <Menu />
         </button>
-        {/* <h1 className={styles.title}>Teach Me Portal</h1> */}
       </section>
       <section className={styles.headerGroup}>
-        {/* <HeaderSearch
-          className={styles.headerSearch}
-          placeholder="Search..."
-          prefix={<SearchIcon className={styles.searchIcon} />}
-          onSearch={(value) => {
-            console.log('input', value);
-            // Implement search functionality here
-          }}
-          onPressEnter={(value) => {
-            console.log('enter', value);
-            // Implement enter key functionality here
-          }}
-        /> */}
-
-        {/* <SearchIcon className={styles.searchIcon} />
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Search..."
-            onSearch={(value) => {
-              console.log('input', value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log('enter', value);
-              // Implement enter key functionality here
-            }}
-          /> */}
-
-        {/* <Search
-          className={styles.headerSearch}
-          placeholder="Search..."
-          onSearch={(value) => {
-            console.log('input', value);
-            // Implement search functionality here
-          }}
-          // enterButton={<SearchOutlined />}
-        /> */}
-
-        {/* <div className={styles.searchContainer}>
-          <SearchIcon className={styles.searchIcon} />
-          <HeaderSearch
-            className={styles.headerSearch}
-            placeholder="Search..."
-            onSearch={(value) => {
-              console.log("input", value);
-              // Implement search functionality here
-            }}
-            onPressEnter={(value) => {
-              console.log("enter", value);
-              // Implement enter key functionality here
-            }}
-          />
-        </div> */}
-        <div className={styles.searchContainer}>
-          <SearchIcon className={styles.searchIcon} />
+        <div className={styles.search}>
+          <SearchIcon />
+          <input type="text" placeholder="Type here..." />
         </div>
+
         <CustomDropdown
           dropdownButton={
             <button className={styles.notifications}>

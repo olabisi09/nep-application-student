@@ -1,0 +1,78 @@
+.banner {
+  width: 100%;
+  min-height: 440px;
+  background-image: url("../../assets/contact_us.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  & h1 {
+    max-width: 80%;
+  }
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-block-start: 4rem;
+
+  & p {
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--color-black);
+  }
+
+  & > div {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-block-start: 4rem;
+    margin-block-end: 10rem;
+
+    & h3 {
+      font-weight: 800;
+      text-align: center;
+    }
+
+    & > div {
+      width: 60%;
+    }
+  }
+}
+
+.formContent {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  & > div {
+    width: 100%;
+    margin-block-start: 3rem;
+    margin-inline: 10rem;
+  }
+}
+
+.formStyle {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formStyle + div {
+  display: flex;
+  justify-content: center;
+  margin-block: 2.5rem;
+
+  & div {
+    width: 50%;
+  }
+}

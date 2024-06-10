@@ -1,0 +1,121 @@
+.section {
+  font-size: 1.4rem;
+  font-family: "Questrial", sans-serif;
+}
+.section p {
+  padding-block: 0.3rem;
+}
+.profile_image_wrapper {
+  width: 16rem;
+  height: 16rem;
+  position: relative;
+}
+.image {
+  margin-block-start: 3.3rem;
+  background-color: #f6fbf3;
+  width: 14.8rem;
+  height: 12.8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: var(-color-light-green) solid 1px;
+  border-radius: 0.5rem;
+}
+.avatar {
+  width: 10rem;
+  height: 8rem;
+}
+
+//modal styles
+.rectangle {
+  background-color: #d9eddb;
+  width: 100%;
+  margin-block-start: 2rem;
+  padding-block: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+}
+.line {
+  width: 100%;
+  height: 1px;
+  border: #00000080 solid 1px;
+  margin-block: 2rem;
+  padding: 0px 0px !important;
+}
+.section1 {
+  display: flex;
+  justify-content: space-between;
+  max-width: 100%;
+  background: #f6fbf3;
+  border: 0.5px solid #8dc467;
+  padding-block: 2rem;
+  padding-inline: 4rem;
+  font-size: 1.6rem;
+  margin-block-end: 1rem;
+}
+
+.passportWrapper {
+  background-color: #ffffff;
+  width: 14rem;
+  height: 12.6rem;
+  border: var(--color-light-green) solid 4px;
+  border-style: dashed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.text1 {
+  padding-block-end: 1rem;
+  font-weight: bold;
+}
+.text2 {
+  color: #11643c;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+}
+
+.half {
+  display: flex;
+  gap: 4rem;
+  justify-content: space-between;
+}
+.half > * {
+  flex: 1;
+}
+.modalHeading {
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #000000;
+}
+.modalParagraph {
+  font-size: 1.8rem;
+}
+.modalMain {
+  padding-inline: 2rem;
+}
+
+.btnSection {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-block: 2rem;
+  gap: 2rem;
+  flex-direction: row;
+  width: 100%;
+}
+
+.btnWidth {
+  display: flex;
+  gap: 2rem;
+  width: 50%; /* To make sure the container aligns the buttons correctly */
+  justify-content: flex-end;
+}
+
+.whiteBtn {
+  background-color: #ffffff !important;
+  color: var(--color-primary) !important;
+  border: solid 1px var(--color-primary);
+  // width: 25%;
+  box-sizing: border-box; /* To include padding and border in width */
+}
