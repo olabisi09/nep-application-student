@@ -19,4 +19,5 @@ export const routes = {
     viewQualification: "/view-qualification",
     dashboard: "/dashboard",
   },
+  onboarding: "/onboarding",
 };

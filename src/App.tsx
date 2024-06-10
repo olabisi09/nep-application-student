@@ -18,6 +18,7 @@ import ViewInstitute from "./screens/institute/view";
 
 import Dashboard from "./screens/dashboard/main";
 import CourseDetails from "./screens/courseDetails/main";
+import Onboarding from "./screens/onboarding/main";
 
 function App() {
   const authRoute = [
@@ -104,6 +105,7 @@ function App() {
           <Route key={item.path} path={item.path} element={item.element} />
         ))}
       </Route>
+      <Route path={routes.onboarding} element={<Onboarding />} />
     </Routes>
   );
 }
