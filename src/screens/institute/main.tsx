@@ -12,9 +12,11 @@ import { data } from "../payments/data";
 import FilterSelect from "../../custom/filterSelect/filterSelect";
 import { useState } from "react";
 import AddInstitute from "./addInstitute";
+import { useNavigate } from "react-router-dom";
 
 const Institute = () => {
-  const [showModal, setShowModal] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const navigate = useNavigate()
 
   const column = [
     {
@@ -48,7 +50,7 @@ const Institute = () => {
           {
             <>
               {" "}
-              <View style={{ marginInlineEnd: "1rem" }} /> <Delete />{" "}
+              <View onClick={()=>{navigate('/view-institute')}} style={{ marginInlineEnd: "1rem" }} /> <Delete />{" "}
             </>
           }
         </span>
@@ -72,15 +74,7 @@ const Institute = () => {
         }
        
       >
-        {/* <div className={styles.rectangle}>
-        <span>Filter</span>
-        <FilterSelect
-          placeholder="Filter"
-          // options={categoryOptions}
-          // value={category}
-          // onChange={handleSelectCategory}
-        ></FilterSelect>
-      </div> */}
+ 
         <Table
           columns={column}
           dataSource={data}
@@ -97,7 +91,6 @@ const Institute = () => {
         onCancel={() => setShowModal(false)}
         centered
         closeIcon={<Cancel/>}
-        className="modal"
         width={1000}
       >
         <AddInstitute/>

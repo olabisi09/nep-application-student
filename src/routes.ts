@@ -10,9 +10,12 @@ export const routes = {
   dashboard: {
     bioData: "/bio-data",
     workHistory: "/work-history",
+    viewWorkHistory: "/view-work-history",
     institute: "/institute",
+    viewInstitute: "/view-institute",
     payments: "/payments",
     qualification: "/qualification",
+    viewQualification: "/view-qualification",
     dashboard: "/dashboard",
   },
 };

@@ -18,7 +18,7 @@ interface ComponentProps {
 }
 
 const Input: React.FC<ComponentProps> = (props) => {
-  const { name, label, disabled, type, placeholder, isRow } = props;
+  const { name, label, disabled, type, placeholder, isRow, asterisk=false } = props;
 
   const inputType = ["password", "textarea"];
 
@@ -43,7 +43,7 @@ const Input: React.FC<ComponentProps> = (props) => {
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={isRow ? styles.loginContainer : ""}>
-          <label>{label}</label>
+          <label>{props.asterisk === true ?  <span>{props.label}<sup className={styles.asterisk}>*</sup></span> : props.label}</label>
           <input
             {...field}
             type={type}

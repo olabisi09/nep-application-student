@@ -27,7 +27,6 @@
 }
 
 //modal styles
-// add institution modal
 .rectangle {
   background-color: #d9eddb;
   width: 100%;
@@ -68,7 +67,6 @@
 .text1 {
   padding-block-end: 1rem;
   font-weight: bold;
-
 }
 .text2 {
   color: #11643c;
@@ -76,36 +74,48 @@
   display: flex;
   justify-content: center;
 }
-.btnSection{
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  padding-block: 2rem;
-  gap:2rem
-}
 
-.whiteBtn{
-  background-color: #ffffff !important;
-  color: var(--color-primary) !important;
-  border: solid 1px var(--color-primary);
-
-}
-.half{
+.half {
   display: flex;
   gap: 4rem;
   justify-content: space-between;
-  flex-direction: 1 1;
-
 }
-.modalHeading{
-font-size: 3.6rem;
-font-weight: 700;
-color: #000000;
-
+.half > * {
+  flex: 1;
 }
-.modalParagraph{
-font-size: 1.8rem;
+.modalHeading {
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #000000;
 }
-.modalMain{
+.modalParagraph {
+  font-size: 1.8rem;
+}
+.modalMain {
   padding-inline: 2rem;
+}
+
+.btnSection {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-block: 2rem;
+  gap: 2rem;
+  flex-direction: row;
+  width: 100%;
+}
+
+.btnWidth {
+  display: flex;
+  gap: 2rem;
+  width: 50%; /* To make sure the container aligns the buttons correctly */
+  justify-content: flex-end;
+}
+
+.whiteBtn {
+  background-color: #ffffff !important;
+  color: var(--color-primary) !important;
+  border: solid 1px var(--color-primary);
+  // width: 25%;
+  box-sizing: border-box; /* To include padding and border in width */
 }

@@ -13,7 +13,7 @@ import FilterSelect from "../../custom/filterSelect/filterSelect";
 import { useState } from "react";
 
 const Payments = () => {
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState(true);
 
   const column = [
     {

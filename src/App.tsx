@@ -12,6 +12,10 @@ import WorkHistory from "./screens/workHistory/main";
 import Institute from "./screens/institute/main";
 import Payments from "./screens/payments/main";
 import Qualification from "./screens/qualification/main";
+import ViewQualification from "./screens/qualification/view";
+import ViewWorkHistory from "./screens/workHistory/view";
+import ViewInstitute from "./screens/institute/view";
+
 import Dashboard from "./screens/dashboard/main";
 
 function App() {
@@ -61,6 +65,18 @@ function App() {
     {
       path: routes.dashboard.dashboard,
       element: <Dashboard />,
+    },
+    {
+      path: routes.dashboard.viewQualification,
+      element: <ViewQualification />,
+    },
+    {
+      path: routes.dashboard.viewWorkHistory,
+      element: <ViewWorkHistory />,
+    },
+    {
+      path: routes.dashboard.viewInstitute,
+      element: <ViewInstitute />,
     },
   ];
 

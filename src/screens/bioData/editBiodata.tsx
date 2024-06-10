@@ -2,8 +2,9 @@ import { Field, FormikProvider, FormikValues, useFormik } from "formik";
 import { ReactComponent as Avatar } from "../../assets/Group 48095481.svg";
 import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
-import Input from "../../custom/input/input";
+import Input from "../../custom/mainInput/input";
 import CustomSelect from "../../custom/select/select";
+import Select from "../../custom/select/select";
 // import CustomSelect from "../../custom/select/select";
 
 const AddInstitute = () => {
@@ -26,7 +27,9 @@ const AddInstitute = () => {
     <main className={styles.modalMain}>
       <section>
         <p className={styles.modalHeading}>Personal Information</p>
-        <p className={styles.modalParagraph}>All fields marked with a (*) are required.</p>
+        <p className={styles.modalParagraph}>
+          All fields marked with a (*) are required.
+        </p>
         <div className={styles.line}></div>
       </section>
       <section className={styles.section1}>
@@ -50,212 +53,115 @@ const AddInstitute = () => {
       </section>
       <section>
         <FormikProvider value={formik}>
-          <form className={styles.form}>
+          <form>
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="First Name"
-                displayInput="text"
+              <Input
+                name="FirstName"
                 label="First Name"
+                placeholder="First Name"
                 asterisk={true}
               />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Middle Name"
-                displayInput="text"
+              <Input
+                name="MiddleName"
                 label="Middle Name"
+                placeholder="Middle Name"
                 asterisk={true}
               />
             </div>
+
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Last Name"
-                displayInput="text"
+              <Input
+                name="LastName"
                 label="Last Name"
+                placeholder="Last Name"
                 asterisk={true}
               />
-                 {/* <Field
-                as={Input}
-                name="Title"
-                placeholder="Last Name"
-                displayInput="text"
-                label="Last Name"
-                asterisk={true}
-              />
-             */}
-              <Field
-            as={CustomSelect}
-            name="MaterialTypeId"
-            placeholder="Gender"
-            displayInput="text"
-            label="Gender"
-            asterisk={true}
-          >
-            {[]}
-          </Field>
+              <Select name="Gender" label="Gender" asterisk={true} />
             </div>
+
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Marital Status"
-                displayInput="text"
+              <Input
+                name="MaritalStatus"
                 label="Marital Status"
+                placeholder="Marital Status"
               />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Religion"
-                displayInput="text"
-                label="Religion"
-                asterisk={true}
-              />
+              <Select name="Religion" label="Religion" asterisk={true} />
             </div>
+
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Phone No"
-                displayInput="text"
+              <Input
+                name="PhoneNo"
                 label="Phone No"
+                placeholder="Phone No"
                 asterisk={true}
               />
-              <Field
-                as={Input}
-                name="Title"
+              <Input
+                name="Date Of Birth"
                 placeholder="Date Of Birth"
-                displayInput="text"
                 label="Date Of Birth"
                 asterisk={true}
               />
             </div>
+
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="State of Origin"
-                displayInput="text"
+              <Select
+                name="StateOfOrigin"
                 label="State of Origin"
                 asterisk={true}
               />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="LGA"
-                displayInput="text"
-                label="LGA"
-                asterisk={true}
-              />
+              <Select name="LGA" label="LGA" asterisk={true} />
             </div>
-            <Field
-              as={Input}
-              name="Title"
+            <Input
+              name="Email"
               placeholder="Email"
-              displayInput="text"
               label="Email"
               asterisk={true}
             />
-            <Field
-              as={Input}
-              name="Title"
-              placeholder="Address"
-              displayInput="text"
+            <Input
+              type="textarea"
+              name="Address"
               label="Address"
+              placeholder="Address"
               asterisk={true}
             />
 
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
+              <Input
+                name="Country"
                 placeholder="Country"
-                displayInput="text"
                 label="Country"
                 asterisk={true}
               />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="City"
-                displayInput="text"
-                label="City"
-                asterisk={true}
-              />
+              <Input name="City" label="City" placeholder="City" asterisk={true} />
             </div>
             <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
+              <Input
+                name="ZipCode"
                 placeholder="Zip Code"
-                displayInput="text"
                 label="Zip Code"
                 asterisk={true}
               />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Disability"
-                displayInput="text"
-                label="Disability"
-                asterisk={true}
-              />
+              <Select name="Disability" label="Disability"  asterisk={true}/>
             </div>
-            <Field
-              as={Input}
-              name="Title"
-              placeholder="Describe in details"
-              displayInput="text"
+            <Input
+              type="textarea"
+              name="Describe in details"
               label="Describe in details"
+              placeholder="Describe in details"
               asterisk={true}
             />
           </form>
         </FormikProvider>
 
-        {/* <Field
-            as={Input}
-            name="PublishedDate"
-            placeholder="Select Date"
-            displayInput="date"
-            label="Publish Date"
-          /> */}
-        {/* {materials?.name === null || materials?.name === undefined ? (
-            <>
-              <Upload
-                // label="Valid ID Card"
-                description={<p>Upload Content</p>}
-                accept="pdf,mp3,wav,ogg"
-               
-                allowedFormats={[" (pdf, mp3, wav, ogg)"]}
-                onChange={handleMaterialsChange}
-                fileName={materials?.name}
-              />
-              {formik.touched.materials && formik.errors.materials ? (
-                <div className="error">{`${formik.errors.materials.toString()}`}</div>
-              ) : null}
-            </>
-          ) : (
-            <div className={styles.uploaded}>
-              <FileUploaded />
-              <span>{materials?.name}</span>
-              {materials && (
-                <span>{(materials?.size / 1024).toFixed(2)}MB</span>
-              )}
-              <Close className={styles.pointer} onClick={cancelIdMaterial} />
-            </div>
-          )} */}
-
-        <section className={styles.btnSection}>
-          <Button
-            disabled={false}
-            className={styles.whiteBtn}
-            text={"Previous"}
-          />
-
-          <Button disabled={false} text={"Save & Continue"} />
+      <section className={styles.btnSection}>
+          <div className={styles.btnWidth}>
+            <Button
+              disabled={false}
+              className={styles.whiteBtn}
+              text={"Previous"}
+            />
+            <Button disabled={false} text={"Save & Continue"} />
+          </div>
         </section>
       </section>
     </main>

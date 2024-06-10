@@ -12,9 +12,11 @@ import { data } from "../payments/data";
 import FilterSelect from "../../custom/filterSelect/filterSelect";
 import { useState } from "react";
 import AddWorkHistory from "./addWorkHistory";
+import { useNavigate } from "react-router-dom";
 
 const WorkHistory = () => {
   const [showModal, setShowModal] = useState(false);
+  const navigate = useNavigate()
 
   const column = [
     {
@@ -60,7 +62,7 @@ const WorkHistory = () => {
       title: "Action",
       dataIndex: "TransDate",
       key: "TransDate",
-      render: (text: string) => <span>{<> <View style={{marginInlineEnd:'1rem'}}/>  <Delete/> </>}</span>,
+      render: (text: string) => <span>{<> <View  onClick={()=>{navigate('/view-work-history')}} style={{marginInlineEnd:'1rem'}}/>  <Delete/> </>}</span>,
 
     },
   ];
