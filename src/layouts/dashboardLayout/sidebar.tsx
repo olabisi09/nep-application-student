@@ -6,7 +6,7 @@ import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
 import { ReactComponent as Payments } from "../../assets/payment.svg";
 import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
-import styles from "./styles.module.scss";
+import styles from "./dashboardLayout.module.scss";
 // import { logout } from "../utils/logout";
 // import { useAtomValue } from "jotai";
 
