@@ -8,7 +8,7 @@
   position: fixed;
   // height: 100vh;
     height: 100%;
-  text-wrap: nowrap;
+  white-space: nowrap;
   background-color: var(--color-primary);
   border-inline-end: 1px solid #e5e6e6;
   overflow-y: auto;
