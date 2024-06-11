@@ -7,7 +7,7 @@ import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
 import BioData from "./screens/bioData/main";
 import AuthLayout from "./layouts/authLayout.tsx/authLayout";
 import { routes } from "./routes";
-import { ContactUs, Login, Register, StudentLife } from "./screens";
+import { AboutUs, ContactUs, Login, Register, StudentLife } from "./screens";
 import WorkHistory from "./screens/workHistory/main";
 import Institute from "./screens/institute/main";
 import Payments from "./screens/payments/main";
@@ -48,6 +48,10 @@ function App() {
     {
       path: routes.main.courseDetails,
       element: <CourseDetails />,
+    },
+    {
+      path: routes.main.aboutUs,
+      element: <AboutUs />,
     },
   ];
 

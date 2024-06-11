@@ -8,6 +8,7 @@ export const routes = {
     contactUs: "/contact-us",
     studentLife: "/student-life",
     courseDetails: "/course-details",
+    aboutUs: "/about-us",
   },
   dashboard: {
     bioData: "/bio-data",
