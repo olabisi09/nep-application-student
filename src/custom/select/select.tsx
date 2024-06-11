@@ -17,13 +17,29 @@ interface ComponentProps {
 }
 
 const Select: React.FC<ComponentProps> = (props) => {
-  const { name, label, disabled, options, placeholder, asterisk=false } = props;
-  
+  const {
+    name,
+    label,
+    disabled,
+    options,
+    placeholder,
+    asterisk = false,
+  } = props;
+
   return (
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={styles.container}>
-          <label>{props.asterisk === true ?  <span>{props.label}<sup className={styles.asterisk}>*</sup></span> : props.label }</label>
+          <label>
+            {asterisk === true ? (
+              <span>
+                {label}
+                <sup className={styles.asterisk}>*</sup>
+              </span>
+            ) : (
+              label
+            )}
+          </label>
 
           <select {...field} disabled={disabled} className={styles.select}>
             {!meta.value && <option value="">{placeholder}</option>}

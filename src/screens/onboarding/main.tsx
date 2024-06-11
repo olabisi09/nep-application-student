@@ -1,10 +1,29 @@
 import styles from "./main.module.scss";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
+import { Form, Formik } from "formik";
+import { Button } from "../../custom";
+import PersonalInfo from "../../components/onboardingSteps/personalInfo";
+import { useState } from "react";
+import Qualification from "../../components/onboardingSteps/qualification";
 
 const Onboarding = () => {
+  const [activeStep, setActiveStep] = useState(1);
+  const nextStep = () => setActiveStep((prev) => prev + 1);
+  const prevStep = () => setActiveStep((prev) => prev - 1);
+
+  const steps = () => {
+    switch (activeStep) {
+      case 1:
+        return <PersonalInfo />;
+      case 2:
+        return <Qualification />;
+      default:
+        return <PersonalInfo />;
+    }
+  };
   return (
-    <main>
+    <main className={styles.onboarding}>
       <nav className={styles.nav}>
         <Logo />
       </nav>
@@ -19,8 +38,21 @@ const Onboarding = () => {
           "Payment",
         ]}
         noOfSteps={5}
-        currentStep={5}
+        currentStep={activeStep}
       />
+      <br />
+      <Formik initialValues={{}} onSubmit={() => {}}>
+        <Form>
+          <div className={styles.card}>
+            {steps()}
+            <br />
+            <div className={styles.buttonGroup}>
+              <Button onClick={prevStep} text="Previous" />
+              <Button onClick={nextStep} text="Save & Continue" />
+            </div>
+          </div>
+        </Form>
+      </Formik>
     </main>
   );
 };
