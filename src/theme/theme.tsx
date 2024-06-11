@@ -16,11 +16,12 @@ export const Theme: FC<PropsWithChildren> = ({ children }) => {
             // footerColor: "#011602",
             fontFamily: "Nunito Sans",
           },
-          //   Modal:{
-          //   padding: 50,
-          //   paddingLG: 50,
-          //   paddingMD: 50,
-          //  },
+            Modal:{
+            padding: 50,
+            paddingLG: 50,
+            paddingMD: 50,
+           
+           },
           // Spin: {
           //   colorPrimary: "#ffffff",
           // },

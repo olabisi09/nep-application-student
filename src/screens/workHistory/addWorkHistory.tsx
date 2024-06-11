@@ -1,120 +1,65 @@
-import { Field, FormikProvider, FormikValues, useFormik } from "formik";
-import { ReactComponent as Avatar } from "../../assets/Group 48095481.svg";
+import { ReactComponent as Plus } from "../../assets/+.svg";
 import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
-import Input from "../../custom/input/input";
-// import CustomSelect from "../../custom/select/select";
+import AddForm from "./addForm";
+import { useState } from "react";
 
 const AddWorkHistory = () => {
-  const formik = useFormik<FormikValues>({
-    initialValues: {
-      institutionAttended: "",
-      Discipline: "",
-      CGPA: "",
-      StartDate: "",
-      EndDate: "",
-      TranscriptCertificate: "",
-      NYSCCertificate: "",
-      ExpirationDays: "",
-    },
-    onSubmit: (data, { resetForm }) => {},
-    // validationSchema: validationRules,
-  });
+  const [forms, setForms] = useState([{ id: 0, component: <AddForm key={0} /> }]);
+  const [formData, setFormData] = useState<FormData[]>([]);
+
+  const addNewForm = () => {
+    const newId = forms.length;
+    setForms([...forms, { id: newId, component: <AddForm key={newId} /> }]);
+  };
+
+  const removeForm = (id:number) => {
+    setForms(forms.filter((form) => form.id !== id));
+  };
+
+ 
+  
+
+  const saveFormData = () => {
+    localStorage.setItem("workHistory", JSON.stringify(formData));
+    // You can also perform other actions like submitting the data to a server
+  };
 
   return (
     <main className={styles.modalMain}>
       <section>
         <p className={styles.modalHeading}>Work History</p>
         <p className={styles.modalParagraph}>
-        All fields marked with a (*) are required.
+          All fields marked with a (*) are required.
         </p>
         <div className={styles.line}></div>
       </section>
 
       <section>
-        <FormikProvider value={formik}>
-          <form >
-            <Field
-              as={Input}
-              name="Title"
-              placeholder="Company"
-              displayInput="text"
-              label="Company"
-            />
-            <Field
-              as={Input}
-              name="Title"
-              placeholder="Position "
-              displayInput="text"
-              label="Position"
-            />
-          
-            <div className={styles.half}>
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="Start Date"
-                displayInput="text"
-                label="Start Date"
-              />
-              <Field
-                as={Input}
-                name="Title"
-                placeholder="End Date"
-                displayInput="text"
-                label="End Date"
-              />
-              </div>
-           
-          
+        {forms.map((form, index) => (
+          <div key={form.id}>
+            {form.component}
+            {index !== 0 && <button onClick={() => removeForm(form.id)}>Remove</button>}
+          </div>
+        ))}
 
-          </form>
-        </FormikProvider>
+        <div onClick={addNewForm} className={styles.group}>
+          <span className={styles.add}>
+            <Plus />
+            <p>Add Work</p>
+          </span>
+          <p>Skip</p>
+        </div>
+      </section>
 
-        {/* <Field
-            as={Input}
-            name="PublishedDate"
-            placeholder="Select Date"
-            displayInput="date"
-            label="Publish Date"
-          /> */}
-        {/* {materials?.name === null || materials?.name === undefined ? (
-            <>
-              <Upload
-                // label="Valid ID Card"
-                description={<p>Upload Content</p>}
-                accept="pdf,mp3,wav,ogg"
-               
-                allowedFormats={[" (pdf, mp3, wav, ogg)"]}
-                onChange={handleMaterialsChange}
-                fileName={materials?.name}
-              />
-              {formik.touched.materials && formik.errors.materials ? (
-                <div className="error">{`${formik.errors.materials.toString()}`}</div>
-              ) : null}
-            </>
-          ) : (
-            <div className={styles.uploaded}>
-              <FileUploaded />
-              <span>{materials?.name}</span>
-              {materials && (
-                <span>{(materials?.size / 1024).toFixed(2)}MB</span>
-              )}
-              <Close className={styles.pointer} onClick={cancelIdMaterial} />
-            </div>
-          )} */}
-
-        <section className={styles.btnSection}>
-          <Button
-            disabled={false}
-            className={styles.whiteBtn}
-            text={"Previous"}
-          />
-
-          <Button disabled={false} text={"Save & Continue"} />
-        </section>
+      <section className={styles.btnSection}>
+        <div className={styles.btnWidth}>
+          <Button disabled={false} className={styles.whiteBtn} text={"Previous"} />
+          <Button  onClick={saveFormData}  disabled={false} text={"Save & Continue"} />
+        </div>
       </section>
     </main>
   );
 };
+
 export default AddWorkHistory;

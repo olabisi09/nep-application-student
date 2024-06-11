@@ -5,6 +5,18 @@ import { ReactComponent as DownloadPdf } from "../../assets/Export Pdf.svg";
 import PageLayout from "../../layouts/pageLayout/pageLayout";
 import styles from "./styles.module.scss";
 
+const qualifications = [
+  { subject: 'Mathematics', grade: 'A1' },
+  { subject: 'English', grade: 'A1' },
+  { subject: 'Accounting', grade: 'A1' },
+  { subject: 'Civic Education', grade: 'A1' },
+  { subject: 'Vocational Studies', grade: 'A1' },
+];
+
+const documents = [
+  { title: 'Transcript', doc: 'Doc.pdf', size: '911kb' }
+];
+
 const QualificationView = () => {
   return (
     <PageLayout
@@ -25,48 +37,27 @@ const QualificationView = () => {
         <p>Exam Number: 783984874</p>
 
         <section className={styles.textTable}>
-          <div className={styles.textRow}>
-            <p className={styles.textCell}>O’level Result:</p>
-            <p className={styles.textCell}>Mathematic</p>
-            <p className={styles.textCell}>A1</p>
-          </div>
-          <div className={styles.textRow}>
-            <p className={styles.textCell}></p>
-            <p className={styles.textCell}>English</p>
-            <p className={styles.textCell}>A1</p>
-          </div>
-          <div className={styles.textRow}>
-            <p className={styles.textCell}></p>
-            <p className={styles.textCell}>Accounting</p>
-            <p className={styles.textCell}>A1</p>
-          </div>
-          <div className={styles.textRow}>
-            <p className={styles.textCell}></p>
-            <p className={styles.textCell}>Civic Education</p>
-            <p className={styles.textCell}>A1</p>
-          </div>
-          <div className={styles.textRow}>
-            <p className={styles.textCell}></p>
-            <p className={styles.textCell}>Vocational Studies</p>
-            <p className={styles.textCell}>A1</p>
-          </div>
-
+          {qualifications.map((qualification, index) => (
+            <div className={styles.textRow} key={index}>
+              <p className={styles.textCell}>{index === 0 ? 'O’level Result:' : ''}</p>
+              <p className={styles.textCell}>{qualification.subject}</p>
+              <p className={styles.textCell}>{qualification.grade}</p>
+            </div>
+          ))}
         </section>
-    
       </section>
 
       <section className={styles.docTable}>
-        <div className={styles.docRow}>
-          <div className={styles.docCell}>
-            <p className={styles.title}>Transcript </p>
-            <Document className={styles.doc} />
-            <p className={styles.doc}>Doc.pdf</p>
-            <p className={styles.size}>911kb</p>
+        {documents.map((document, index) => (
+          <div className={styles.docRow} key={index}>
+            <div className={styles.docCell}>
+              <p className={styles.title}>{document.title} </p>
+              <Document className={styles.doc} />
+              <p className={styles.doc}>{document.doc}</p>
+              <p className={styles.size}>{document.size}</p>
+            </div>
           </div>
-         
-        </div>
-
-        
+        ))}
       </section>
     </PageLayout>
   );

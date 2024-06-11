@@ -1,0 +1,58 @@
+@mixin circle {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+.steps {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.313rem;
+}
+
+.stepLine {
+  width: 6.25rem;
+  height: 2px;
+  background-color: var(--color-primary);
+  opacity: 0;
+}
+
+.stepCircle {
+  @include circle();
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.greyStepCircle {
+  @include circle();
+  color: #737373;
+  border: 2px solid #E5E5E5;
+}
+.done {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+.invisible {
+  opacity: 1;
+}
+.notReached {
+  color: #737373;
+}
