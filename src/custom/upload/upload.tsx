@@ -29,7 +29,7 @@ const Upload: React.FC<UploadProps> = ({
     <div className={classNames(styles.container, className)}>
       {label && <label>{label}</label>}
       {description && description}
-      <label className={styles.upload}>
+      <label className={styles.label}>
         <input type="file" hidden {...rest} />
         {icon || <File />}
         <div>

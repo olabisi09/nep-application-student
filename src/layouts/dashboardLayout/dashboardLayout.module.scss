@@ -39,7 +39,7 @@
 .children {
   padding-inline: 3.69rem;
   // padding-inline-end: 7.56rem;
-  padding-block: 3.5rem;
+  padding-block: 2rem;
   display: flex;
   flex-direction: column;
 
@@ -339,7 +339,7 @@
 // }
 
 .name {
-  color: #ffffff;
+  color: #ffffff !important;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.7rem;

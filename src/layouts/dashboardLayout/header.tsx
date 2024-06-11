@@ -1,4 +1,4 @@
-import styles from "./styles.module.scss";
+import styles from "./dashboardLayout.module.scss";
 // import avatar from "../../assets/user.png";
 import { ReactComponent as Bell } from "../../assets/menu.svg";
 import { ReactComponent as Menu } from "../../assets/menu.svg";
