@@ -233,7 +233,7 @@ const StudentLife = () => {
           {newsData.map((item, index) => (
             <div>
               <Image height={200} src={item.img} />
-              <h5>{item.heading}</h5>
+              <h4>{item.heading}</h4>
               <p>{item.date}</p>
               <p>{item.content}</p>
             </div>

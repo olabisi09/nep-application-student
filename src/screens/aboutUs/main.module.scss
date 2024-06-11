@@ -30,6 +30,10 @@
 .missionAndVision {
   margin-inline: 5rem;
   margin-block: 4rem;
+
+  & p {
+    font-size: 1.4rem;
+  }
 }
 
 .missionAndVision > div {
@@ -77,6 +81,10 @@
   margin-block: 3rem;
   margin-inline: 2rem;
 
+  & p {
+    font-size: 1.4rem;
+  }
+
   & > div {
     flex: 1;
   }
@@ -89,14 +97,14 @@
 
 //section three
 .management {
-  margin-block: 2rem;
-  margin-inline: 4rem;
+  margin: 4rem;
 }
 
 .cardContainer {
   display: flex;
   gap: 5rem;
   margin-block: 4rem;
+  position: relative;
 }
 
 .managementCard {
@@ -116,4 +124,19 @@
 .managementCard > div > div {
   margin-inline: 1.5rem;
   margin-block-start: 1rem;
+}
+
+.nextButton,
+.prevButton {
+  position: absolute;
+}
+
+.nextButton {
+  right: -3rem;
+  bottom: 11rem;
+}
+
+.prevButton {
+  left: -3rem;
+  bottom: 11rem;
 }

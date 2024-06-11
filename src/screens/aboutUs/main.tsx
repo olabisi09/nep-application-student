@@ -127,9 +127,11 @@ const AboutUs = () => {
         </div>
 
         <div className={styles.cardContainer}>
-          <div onClick={handlePrevClick}>
-            <PreviousIcon />
-          </div>
+          {managementData?.length > 3 && (
+            <div className={styles.prevButton} onClick={handlePrevClick}>
+              <PreviousIcon />
+            </div>
+          )}
 
           {displayItems.map((item, index) => (
             <div key={index}>
@@ -146,9 +148,11 @@ const AboutUs = () => {
             </div>
           ))}
 
-          <div onClick={handleNextClick}>
-            <NextIcon />
-          </div>
+          {managementData.length > 3 && (
+            <div className={styles.nextButton} onClick={handleNextClick}>
+              <NextIcon />
+            </div>
+          )}
         </div>
       </section>
     </div>
