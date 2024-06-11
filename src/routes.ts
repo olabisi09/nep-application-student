@@ -6,6 +6,8 @@ export const routes = {
   main: {
     home: "/",
     contactUs: "/contact-us",
+    studentLife: "/student-life",
+    courseDetails: "/course-details",
   },
   dashboard: {
     bioData: "/bio-data",
@@ -18,4 +20,5 @@ export const routes = {
     viewQualification: "/view-qualification",
     dashboard: "/dashboard",
   },
+  onboarding: "/onboarding",
 };

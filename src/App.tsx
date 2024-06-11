@@ -7,7 +7,7 @@ import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
 import BioData from "./screens/bioData/main";
 import AuthLayout from "./layouts/authLayout.tsx/authLayout";
 import { routes } from "./routes";
-import { ContactUs, Login, Register } from "./screens";
+import { ContactUs, Login, Register, StudentLife } from "./screens";
 import WorkHistory from "./screens/workHistory/main";
 import Institute from "./screens/institute/main";
 import Payments from "./screens/payments/main";
@@ -17,6 +17,8 @@ import ViewWorkHistory from "./screens/workHistory/view";
 import ViewInstitute from "./screens/institute/view";
 
 import Dashboard from "./screens/dashboard/main";
+import CourseDetails from "./screens/courseDetails/main";
+import Onboarding from "./screens/onboarding/main";
 
 function App() {
   const authRoute = [
@@ -38,6 +40,14 @@ function App() {
     {
       path: routes.main.home,
       element: <Home />,
+    },
+    {
+      path: routes.main.studentLife,
+      element: <StudentLife />,
+    },
+    {
+      path: routes.main.courseDetails,
+      element: <CourseDetails />,
     },
   ];
 
@@ -99,6 +109,7 @@ function App() {
           <Route key={item.path} path={item.path} element={item.element} />
         ))}
       </Route>
+      <Route path={routes.onboarding} element={<Onboarding />} />
     </Routes>
   );
 }

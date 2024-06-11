@@ -1,18 +1,26 @@
-import React from 'react';
+import React from "react";
 import { Spin } from "antd";
 import styles from "./styles.module.scss";
 import classNames from "classnames";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  text?: React.ReactNode;
+  text?: string;
   isLoading?: boolean;
   iconBefore?: React.ReactNode;
   bgColor?: string; // New prop for background color
 }
 
-const Button: React.FC<ButtonProps> = ({ text, className, isLoading, iconBefore, disabled, bgColor, ...rest }) => {
+const Button: React.FC<ButtonProps> = ({
+  text,
+  className,
+  isLoading,
+  iconBefore,
+  disabled,
+  bgColor,
+  ...rest
+}) => {
   const buttonStyle = {
-    backgroundColor: bgColor || 'var(--color-primary)', // Use the passed bgColor or fallback to default
+    backgroundColor: bgColor || "var(--color-primary)", // Use the passed bgColor or fallback to default
   };
 
   return (
