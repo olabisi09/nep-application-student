@@ -118,7 +118,7 @@ title {
 .btnWidth {
   display: flex;
   gap: 2rem;
-  width: 50%; /* To make sure the container aligns the buttons correctly */
+  width: 60%; /* To make sure the container aligns the buttons correctly */
   justify-content: flex-end;
 }
 
@@ -128,4 +128,18 @@ title {
   border: solid 1px var(--color-primary);
   // width: 25%;
   box-sizing: border-box; /* To include padding and border in width */
+}
+
+.add{
+  display: flex;
+  align-items: center;
+  align-self: center;
+   gap: 1rem;
+   text-decoration: underline;
+}
+.group {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.4rem;
+  line-height: 3rem;
 }

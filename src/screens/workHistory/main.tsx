@@ -109,7 +109,7 @@ const WorkHistory = () => {
         centered
         closeIcon={<Cancel/>}
         className="modal"
-        width={800}
+        width={900}
       >
         <AddWorkHistory/>
       </Modal>

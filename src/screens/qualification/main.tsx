@@ -100,7 +100,7 @@ const Qualification = () => {
         onCancel={() => setShowModal(false)}
         centered
         closeIcon={false}
-        width={1000}
+        width={900}
 
       >
        <AddQualifications/>

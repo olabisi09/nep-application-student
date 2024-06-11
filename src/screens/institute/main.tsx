@@ -91,7 +91,7 @@ const Institute = () => {
         onCancel={() => setShowModal(false)}
         centered
         closeIcon={<Cancel/>}
-        width={1000}
+        width={900}
       >
         <AddInstitute/>
       </Modal>
