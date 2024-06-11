@@ -25,7 +25,7 @@
 }
 
 .card {
-  // padding-block: 3rem;
+  padding-block-end: 3rem;
   box-shadow: 0px 4px 15px 0px #CE993840;
   background-color: #fff;
   min-width: 57.625rem;
@@ -36,46 +36,20 @@
   }
 }
 
-.section {
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2.143rem;
   padding-inline: 2.813rem;
-  padding-block: 2.125rem;
-}
-
-.upload {
-  width: 100%;
-  background-color: #f6fbf3;
-  border: 0.5px solid #8DC467;
-  font-family: 'Nunito Sans', sans-serif;
-  padding-block: 1.25rem;
-  padding-inline: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 4px;
-
-  & ul {
-    list-style-position: inside;
-  }
-}
-
-.uploadCta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 
   & button {
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #11643C;
-    text-align: center;
-    font-weight: 800;
+    width: auto;
   }
-}
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 2.5rem;
-  row-gap: 1.875rem;
+  & button:first-child {
+    color: var(--color-primary);
+    background-color: #fff !important;
+    border: 1px solid var(--color-primary);
+  }
 }

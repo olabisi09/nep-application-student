@@ -1,0 +1,45 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  row-gap: 1.875rem;
+}
+
+.section {
+  padding-inline: 2.813rem;
+  padding-block: 2.125rem;
+}
+
+.upload {
+  width: 100%;
+  background-color: #f6fbf3;
+  border: 0.5px solid #8DC467;
+  font-family: 'Nunito Sans', sans-serif;
+  padding-block: 1.25rem;
+  padding-inline: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 4px;
+
+  & ul {
+    list-style-position: inside;
+  }
+}
+
+.uploadCta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.643rem;
+
+  & button {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #11643C;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.143rem;
+  }
+}
