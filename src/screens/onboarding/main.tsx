@@ -6,6 +6,7 @@ import { Button } from "../../custom";
 import PersonalInfo from "../../components/onboardingSteps/personalInfo";
 import { useState } from "react";
 import Qualification from "../../components/onboardingSteps/qualification";
+import Institution from "../../components/onboardingSteps/institution/institution";
 
 const Onboarding = () => {
   const [activeStep, setActiveStep] = useState(1);
@@ -18,10 +19,13 @@ const Onboarding = () => {
         return <PersonalInfo />;
       case 2:
         return <Qualification />;
+      case 3:
+        return <Institution />;
       default:
         return <PersonalInfo />;
     }
   };
+
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>

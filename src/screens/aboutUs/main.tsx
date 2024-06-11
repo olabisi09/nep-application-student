@@ -1,11 +1,13 @@
+import { useState } from "react";
+
 import { Card } from "../../custom";
 import styles from "./main.module.scss";
+import IconLabel from "./iconLabel";
+
 import { ReactComponent as TargetIcon } from "../../assets/target.svg";
 import { ReactComponent as BulbIcon } from "../../assets/bulb.svg";
 import { ReactComponent as NextIcon } from "../../assets/next.svg";
 import { ReactComponent as PreviousIcon } from "../../assets/previous.svg";
-import IconLabel from "./iconLabel";
-import { useState } from "react";
 
 const AboutUs = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

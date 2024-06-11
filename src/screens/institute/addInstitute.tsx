@@ -3,7 +3,7 @@ import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
 import AddForm from "./addForm";
 import { useState } from "react";
- interface FormData {
+interface FormData {
   Company: string;
   Position: string;
   StartDate: string;
@@ -11,28 +11,47 @@ import { useState } from "react";
   isChecked: boolean;
 }
 
- interface Form {
+interface Form {
   id: number;
   formData: FormData;
 }
 
- interface AddFormProps {
+interface AddFormProps {
   formData: FormData;
   updateFormData: (id: number, data: FormData) => void;
   id: number;
 }
 
-
-
-
-
 const AddInstituteForm = () => {
-  const [forms, setForms] = useState<Form[]>([{ id: 0, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
+  const [forms, setForms] = useState<Form[]>([
+    {
+      id: 0,
+      formData: {
+        Company: "",
+        Position: "",
+        StartDate: "",
+        EndDate: "",
+        isChecked: false,
+      },
+    },
+  ]);
   const [formData, setFormData] = useState<FormData[]>([]);
 
   const addNewForm = () => {
     const newId = forms.length;
-    setForms([...forms, { id: newId, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
+    setForms([
+      ...forms,
+      {
+        id: newId,
+        formData: {
+          Company: "",
+          Position: "",
+          StartDate: "",
+          EndDate: "",
+          isChecked: false,
+        },
+      },
+    ]);
   };
 
   const removeForm = (id: number) => {
@@ -40,9 +59,11 @@ const AddInstituteForm = () => {
   };
 
   const updateFormData = (id: number, data: FormData) => {
-    const updatedForms = forms.map(form => form.id === id ? { ...form, formData: data } : form);
+    const updatedForms = forms.map((form) =>
+      form.id === id ? { ...form, formData: data } : form
+    );
     setForms(updatedForms);
-    setFormData(updatedForms.map(form => form.formData));
+    setFormData(updatedForms.map((form) => form.formData));
   };
 
   const saveFormData = () => {
@@ -82,8 +103,16 @@ const AddInstituteForm = () => {
 
       <section className={styles.btnSection}>
         <div className={styles.btnWidth}>
-          <Button disabled={false} className={styles.whiteBtn} text={"Previous"} />
-          <Button onClick={saveFormData} disabled={false} text={"Save & Continue"} />
+          <Button
+            disabled={false}
+            className={styles.whiteBtn}
+            text={"Previous"}
+          />
+          <Button
+            onClick={saveFormData}
+            disabled={false}
+            text={"Save & Continue"}
+          />
         </div>
       </section>
     </main>
@@ -91,4 +120,3 @@ const AddInstituteForm = () => {
 };
 
 export default AddInstituteForm;
-
