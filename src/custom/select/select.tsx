@@ -18,13 +18,7 @@ interface ComponentProps {
 
 const Select: React.FC<ComponentProps> = (props) => {
   const { name, label, disabled, options, placeholder } = props;
-
-  //   let inputType;
-
-  //   switch(true) {
-  //     case type === "password"
-  //   }
-
+  
   return (
     <Field name={name}>
       {({ field, meta }: FieldProps) => (

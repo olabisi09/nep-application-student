@@ -6,6 +6,7 @@ export const routes = {
   main: {
     home: "/",
     contactUs: "/contact-us",
+    studentLife: "/student-life",
   },
   dashboard: {
     bioData: "/bio-data",
