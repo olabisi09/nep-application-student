@@ -9,8 +9,8 @@ import Qualification from "../../components/onboardingSteps/qualification";
 
 const Onboarding = () => {
   const [activeStep, setActiveStep] = useState(1);
-  const nextStep = () => setActiveStep((prev) => prev + 1);
-  const prevStep = () => setActiveStep((prev) => prev - 1);
+  const nextStep = () => setActiveStep((prev) => (prev < 2 ? prev + 1 : prev));
+  const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const steps = () => {
     switch (activeStep) {
@@ -41,17 +41,29 @@ const Onboarding = () => {
         currentStep={activeStep}
       />
       <br />
-      <Formik initialValues={{}} onSubmit={() => {}}>
-        <Form>
-          <div className={styles.card}>
-            {steps()}
-            <br />
-            <div className={styles.buttonGroup}>
-              <Button onClick={prevStep} text="Previous" />
-              <Button onClick={nextStep} text="Save & Continue" />
+      <Formik
+        initialValues={{
+          subjects: [
+            {
+              subject: "",
+              grade: "",
+            },
+          ],
+        }}
+        onSubmit={() => {}}
+      >
+        {({ values }) => (
+          <Form>
+            <div className={styles.card}>
+              {steps()}
+              <br />
+              <div className={styles.buttonGroup}>
+                <Button onClick={prevStep} text="Previous" />
+                <Button onClick={nextStep} text="Save & Continue" />
+              </div>
             </div>
-          </div>
-        </Form>
+          </Form>
+        )}
       </Formik>
     </main>
   );

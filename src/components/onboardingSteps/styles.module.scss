@@ -43,3 +43,28 @@
     font-size: 1.143rem;
   }
 }
+
+.addSubject {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  gap: 0.571rem;
+
+  & span:first-child {
+    font-weight: 800;
+    font-size: 34px;
+  }
+
+  & span:nth-child(2) {
+    text-decoration: underline;
+  }
+}
+
+.transparentBtn {
+  border: none;
+  outline: none;
+  background: transparent;
+}
