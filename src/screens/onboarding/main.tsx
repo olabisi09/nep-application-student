@@ -7,11 +7,12 @@ import PersonalInfo from "../../components/onboardingSteps/personalInfo";
 import { useState } from "react";
 import Qualification from "../../components/onboardingSteps/qualification";
 import Institution from "../../components/onboardingSteps/institution/institution";
+import Review from "../../components/onboardingSteps/review";
 
 const Onboarding = () => {
   const [activeStep, setActiveStep] = useState(1);
-  const nextStep = () => setActiveStep((prev) => prev + 1);
-  const prevStep = () => setActiveStep((prev) => prev - 1);
+  const nextStep = () => setActiveStep((prev) => (prev < 4 ? prev + 1 : prev));
+  const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const steps = () => {
     switch (activeStep) {
@@ -21,6 +22,8 @@ const Onboarding = () => {
         return <Qualification />;
       case 3:
         return <Institution />;
+      case 4:
+        return <Review />;
       default:
         return <PersonalInfo />;
     }
@@ -45,17 +48,30 @@ const Onboarding = () => {
         currentStep={activeStep}
       />
       <br />
-      <Formik initialValues={{}} onSubmit={() => {}}>
-        <Form>
-          <div className={styles.card}>
-            {steps()}
-            <br />
-            <div className={styles.buttonGroup}>
-              <Button onClick={prevStep} text="Previous" />
-              <Button onClick={nextStep} text="Save & Continue" />
+      <Formik
+        initialValues={{
+          subjects: [
+            {
+              subject: "",
+              grade: "",
+            },
+          ],
+          institution: [{}],
+        }}
+        onSubmit={() => {}}
+      >
+        {({ values }) => (
+          <Form>
+            <div className={styles.card}>
+              {steps()}
+              <br />
+              <div className={styles.buttonGroup}>
+                <Button onClick={prevStep} text="Previous" />
+                <Button onClick={nextStep} text="Save & Continue" />
+              </div>
             </div>
-          </div>
-        </Form>
+          </Form>
+        )}
       </Formik>
     </main>
   );
