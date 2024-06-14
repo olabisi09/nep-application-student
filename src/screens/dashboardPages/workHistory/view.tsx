@@ -1,8 +1,8 @@
-import Button from "../../custom/button/button";
-import { ReactComponent as Edit } from "../../assets/Edit.svg";
-import { ReactComponent as Document } from "../../assets/Group (5).svg";
-import { ReactComponent as DownloadPdf } from "../../assets/Export Pdf.svg";
-import PageLayout from "../../layouts/pageLayout/pageLayout";
+import Button from "../../../custom/button/button";
+import { ReactComponent as Edit } from "../../../assets/Edit.svg";
+import { ReactComponent as Document } from "../../../assets/Group (5).svg";
+import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "./styles.module.scss";
 
 const WorkHistoryView = () => {

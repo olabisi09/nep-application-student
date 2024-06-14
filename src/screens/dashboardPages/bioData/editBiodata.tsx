@@ -1,10 +1,10 @@
 import { Field, FormikProvider, FormikValues, useFormik } from "formik";
-import { ReactComponent as Avatar } from "../../assets/Group 48095481.svg";
+import { ReactComponent as Avatar } from "../../../assets/Group 48095481.svg";
 import styles from "./styles.module.scss";
-import Button from "../../custom/button/button";
-import Input from "../../custom/mainInput/input";
-import CustomSelect from "../../custom/select/select";
-import Select from "../../custom/select/select";
+import Button from "../../../custom/button/button";
+import Input from "../../../custom/mainInput/input";
+import CustomSelect from "../../../custom/select/select";
+import Select from "../../../custom/select/select";
 // import CustomSelect from "../../custom/select/select";
 
 const AddInstitute = () => {

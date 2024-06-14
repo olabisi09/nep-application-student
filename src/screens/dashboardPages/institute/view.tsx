@@ -1,13 +1,13 @@
-import Button from "../../custom/button/button";
-import { ReactComponent as Add } from "../../assets/Plus Math.svg";
-import { ReactComponent as Edit } from "../../assets/Edit.svg";
-import { ReactComponent as Back } from "../../assets/Left.svg";
-import { ReactComponent as Delete } from "../../assets/Delete.svg";
-import { ReactComponent as Print } from "../../assets/Print.svg";
-import { ReactComponent as DownloadPdf } from "../../assets/Export Pdf.svg";
-import { ReactComponent as Document } from "../../assets/Group (5).svg";
+import Button from "../../../custom/button/button";
+import { ReactComponent as Add } from "../../../assets/Plus Math.svg";
+import { ReactComponent as Edit } from "../../../assets/Edit.svg";
+import { ReactComponent as Back } from "../../../assets/Left.svg";
+import { ReactComponent as Delete } from "../../../assets/Delete.svg";
+import { ReactComponent as Print } from "../../../assets/Print.svg";
+import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+import { ReactComponent as Document } from "../../../assets/Group (5).svg";
 import styles from "./styles.module.scss";
-import PageLayout from "../../layouts/pageLayout/pageLayout";
+import PageLayout from "../../../layouts/pageLayout/pageLayout";
 
 const Institute = () => {
   return (

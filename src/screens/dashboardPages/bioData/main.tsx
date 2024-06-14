@@ -1,11 +1,11 @@
-import Button from "../../custom/button/button";
-import { ReactComponent as Edit } from "../../assets/Edit.svg";
-import { ReactComponent as Download } from "../../assets/Export Pdf.svg";
-import { ReactComponent as Picture } from "../../assets/Rectangle 47.svg";
-import { ReactComponent as Cancel } from "../../assets/cancel.svg";
+import Button from "../../../custom/button/button";
+import { ReactComponent as Edit } from "../../../assets/Edit.svg";
+import { ReactComponent as Download } from "../../../assets/Export Pdf.svg";
+import { ReactComponent as Picture } from "../../../assets/Rectangle 47.svg";
+import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 
 import styles from "./styles.module.scss";
-import PageLayout from "../../layouts/pageLayout/pageLayout";
+import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { Modal } from "antd";
 import { useState } from "react";
 import EditBioData from "./editBiodata";

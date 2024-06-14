@@ -1,4 +1,4 @@
-import PageLayout from "../../layouts/pageLayout/pageLayout";
+import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "./styles.module.scss";
 
 const Dashboard = () => {

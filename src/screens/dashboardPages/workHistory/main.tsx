@@ -1,20 +1,20 @@
-import Button from "../../custom/button/button";
-import { ReactComponent as Add } from "../../assets/Plus Math.svg";
-import { ReactComponent as Delete } from "../../assets/deleteIcon.svg";
-import { ReactComponent as View } from "../../assets/view.svg";
-import { ReactComponent as Print } from "../../assets/Print.svg";
-import { ReactComponent as DownloadPdf } from "../../assets/Export Pdf.svg";
-import { ReactComponent as Error } from "../../assets/Error.svg";
-import PageLayout from "../../layouts/pageLayout/pageLayout";
+import Button from "../../../custom/button/button";
+import { ReactComponent as Add } from "../../../assets/Plus Math.svg";
+import { ReactComponent as Delete } from "../../../assets/deleteIcon.svg";
+import { ReactComponent as View } from "../../../assets/view.svg";
+import { ReactComponent as Print } from "../../../assets/Print.svg";
+import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
+import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "./styles.module.scss";
 import { Modal, Table } from "antd";
 import { data } from "../payments/data";
-import FilterSelect from "../../custom/filterSelect/filterSelect";
+import FilterSelect from "../../../custom/filterSelect/filterSelect";
 import { useState } from "react";
-import AddQualifications from "./addQualification";
+import AddWorkHistory from "./addWorkHistory";
 import { useNavigate } from "react-router-dom";
 
-const Qualification = () => {
+const WorkHistory = () => {
   const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate()
 
@@ -22,54 +22,54 @@ const Qualification = () => {
     {
       title: "Email",
       dataIndex: "Email",
-      key: "Email1",
+      key: "Email",
     },
     {
       title: "Phone No.",
       dataIndex: "Phone",
-      key: "Phone2",
+      key: "Phone",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
       title: "Student Name",
       dataIndex: "StudenName",
-      key: "StudenNames3",
+      key: "StudenName",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
       title: "Date",
       dataIndex: "TransDate",
-      key: "TransDate4",
+      key: "TransDate",
     },
     {
       title: "Email",
       dataIndex: "Email",
-      key: "Email5",
+      key: "Email",
     },
     {
       title: "Phone No.",
       dataIndex: "Phone",
-      key: "Phone6",
+      key: "Phone",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
       title: "Student Name",
       dataIndex: "StudenName",
-      key: "StudenName7",
+      key: "StudenName",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
       title: "Action",
       dataIndex: "TransDate",
-      key: "TransDate8",
-      render: (text: string) => <span>{<> <View onClick={()=>{navigate('/view-qualification')}} style={{marginInlineEnd:'1rem'}}/>  <Delete/> </>}</span>,
+      key: "TransDate",
+      render: (text: string) => <span>{<> <View  onClick={()=>{navigate('/view-work-history')}} style={{marginInlineEnd:'1rem'}}/>  <Delete/> </>}</span>,
 
     },
   ];
   return (
     <>
       <PageLayout
-        heading="Qualifications"
+        heading="Work History"
         headerActions={
           <>
            <Button onClick={()=>{setShowModal(true)}} iconBefore={<Add/>}
@@ -83,12 +83,20 @@ const Qualification = () => {
         }
        
       >
-      
+        {/* <div className={styles.rectangle}>
+          <span>Filter</span>
+          <FilterSelect
+            placeholder="Category"
+            // options={categoryOptions}
+            // value={category}
+            // onChange={handleSelectCategory}
+          ></FilterSelect>
+        </div> */}
         <Table
           columns={column}
           dataSource={data}
           className={styles.row}
-          rowKey={"Email1"}
+          rowKey={"DueYear"}
           scroll={{ x: 400 }}
           //   pagination={{ current: currentPage, pageSize: pageSize, onChange: handlePaginationChange, position: ["bottomCenter"] }}
           pagination={false}
@@ -99,15 +107,14 @@ const Qualification = () => {
         footer=""
         onCancel={() => setShowModal(false)}
         centered
-        closeIcon={false}
+        closeIcon={<Cancel/>}
+        className="modal"
         width={900}
-
       >
-       <AddQualifications/>
-  
+        <AddWorkHistory/>
       </Modal>
     </>
   );
 };
 
-export default Qualification;
+export default WorkHistory;

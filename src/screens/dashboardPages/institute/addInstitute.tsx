@@ -1,6 +1,6 @@
-import { ReactComponent as Plus } from "../../assets/+.svg";
+import { ReactComponent as Plus } from "../../../assets/+.svg";
 import styles from "./styles.module.scss";
-import Button from "../../custom/button/button";
+import Button from "../../../custom/button/button";
 import AddForm from "./addForm";
 import { useState } from "react";
 interface FormData {

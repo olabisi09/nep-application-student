@@ -1,9 +1,9 @@
 import { Field, FormikProvider, FormikValues, useFormik } from "formik";
-import { ReactComponent as Plus } from "../../assets/+.svg";
+import { ReactComponent as Plus } from "../../../assets/+.svg";
 import styles from "./styles.module.scss";
-import Input from "../../custom/mainInput/input";
-import Checkbox from "../../custom/checkbox/checkbox";
-import Upload from "../../custom/upload/upload";
+import Input from "../../../custom/mainInput/input";
+import Checkbox from "../../../custom/checkbox/checkbox";
+import Upload from "../../../custom/upload/upload";
 import { useEffect } from "react";
  interface FormData {
     Company: string;
@@ -69,32 +69,6 @@ const AddForm: React.FC<AddFormProps> = ({ formData, updateFormData, id }) => {
                 label="End Date"
               />
               </div>
-              <>
-            <Upload
-              // label="Valid ID Card"
-              description={<p>Upload Transcript/Certificate *</p>}
-              accept="pdf,mp3,wav,ogg"
-              allowedFormats={["Upload result"]}
-              // onChange={handleMaterialsChange}
-              fileName={"materials?.name"}
-            />
-            {formik.touched.materials && formik.errors.materials ? (
-              <div className="error">{`${formik.errors.materials.toString()}`}</div>
-            ) : null}
-          </>
-          <>
-            <Upload
-              // label="Valid ID Card"
-              description={<p>Upload NYSC Certificate *</p>}
-              accept="pdf,mp3,wav,ogg"
-              allowedFormats={["Upload result"]}
-              // onChange={handleMaterialsChange}
-              fileName={"materials?.name"}
-            />
-            {formik.touched.materials && formik.errors.materials ? (
-              <div className="error">{`${formik.errors.materials.toString()}`}</div>
-            ) : null}
-          </>
            
           
 
