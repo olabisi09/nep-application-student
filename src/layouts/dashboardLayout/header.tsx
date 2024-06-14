@@ -1,4 +1,4 @@
-import styles from "./styles.module.scss";
+import styles from "./dashboardLayout.module.scss";
 // import avatar from "../../assets/user.png";
 import { ReactComponent as Bell } from "../../assets/menu.svg";
 import { ReactComponent as Menu } from "../../assets/menu.svg";
@@ -28,68 +28,11 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
         </button>
       </section>
       <section className={styles.headerGroup}>
-        <div className={styles.search}>
+        {/* <div className={styles.search}>
           <SearchIcon />
           <input type="text" placeholder="Type here..." />
-        </div>
+        </div> */}
 
-        <CustomDropdown
-          dropdownButton={
-            <button className={styles.notifications}>
-              <Avatar />
-              {/* {parseInt(notificationsAlert) > 0 ? (
-                <span className={styles.notifyCount}>{notificationsAlert}</span>
-              ) : null} */}
-            </button>
-          }
-          dropdownContent={
-            <div>
-              {/* {isLoading ? (
-                <Spin />
-              ) : isError ? (
-                <div>{(error as AxiosError)?.message}</div>
-              ) : (
-                <>
-                  <h2>Notifications</h2>
-                  <hr className={styles.divider} />
-                  {sortedNotifications?.slice(0, 3)?.map((item) => (
-                    <section className={styles.alerts} key={item.ActivityId}>
-                      <button className={styles.notifications}>
-                        <Bell className={styles.smallBell} />
-                        {item.IsActive ? (
-                          <span className={styles.notifyCount}></span>
-                        ) : (
-                          ""
-                        )}
-                      </button>
-                      <div className={styles.alertContent}>
-                        <b>{item.ActivityDescription}</b>
-                        <label className={styles.alertDetails}>
-                          <span>{timeAgo(item.CreatedDate)}</span>
-                         
-                        </label>
-                      </div>
-                    </section>
-                  ))}
-                  {sortedNotifications?.length > 0 ? (
-                    <div className={styles.alertActions}>
-                      <NavLink to="/notifications">
-                        View all notifications
-                      </NavLink>
-                   
-                    </div>
-                  ) : (
-                    <Empty
-                      description="No notifications"
-                      image={Empty.PRESENTED_IMAGE_SIMPLE}
-                    />
-                  )}
-                </>
-              )} */}
-            </div>
-          }
-          placement="bottomLeft"
-        />
         <CustomDropdown
           dropdownButton={
             // <button className={styles.account}>
@@ -97,7 +40,7 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
             //   <Avatar />
             //   {/* <ArrowDown /> */}
             // </button>
-            <Bell />
+            <Avatar className={styles.avatar} />
           }
           dropdownContent={
             <div>

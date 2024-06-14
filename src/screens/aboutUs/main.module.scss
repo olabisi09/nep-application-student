@@ -1,0 +1,142 @@
+.linkLine {
+  display: block;
+  width: 12%;
+  height: 6px;
+  background-color: var(--color-secondary);
+}
+
+//section one
+.banner {
+  width: 100%;
+  min-height: 440px;
+  background-image: url("../../assets/about_us.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-block-end: 10rem;
+
+  & h1 {
+    max-width: 80%;
+  }
+}
+
+//section two
+.missionAndVision {
+  margin-inline: 5rem;
+  margin-block: 4rem;
+
+  & p {
+    font-size: 1.4rem;
+  }
+}
+
+.missionAndVision > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+
+  & > div {
+    position: relative;
+  }
+}
+
+.cardStyle {
+  box-shadow: 0px 6px 25px #ce993840;
+}
+
+.cardChildren {
+  margin-block: 4rem;
+
+  & h3 {
+    text-align: left;
+  }
+}
+
+.iconWrapper {
+  position: absolute;
+  top: -4rem;
+  left: -3rem;
+}
+
+.iconWrapper > div {
+  background-color: var(--color-secondary);
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+
+.history {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-block: 3rem;
+  margin-inline: 2rem;
+
+  & p {
+    font-size: 1.4rem;
+  }
+
+  & > div {
+    flex: 1;
+  }
+}
+
+.lineWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+//section three
+.management {
+  margin: 4rem;
+}
+
+.cardContainer {
+  display: flex;
+  gap: 5rem;
+  margin-block: 4rem;
+  position: relative;
+}
+
+.managementCard {
+  padding: 0;
+  box-shadow: 0px 6px 25px #ce993840;
+  padding-block-end: 5rem;
+
+  & img {
+    width: 100%;
+  }
+
+  & p {
+    font-size: 1.2rem;
+  }
+}
+
+.managementCard > div > div {
+  margin-inline: 1.5rem;
+  margin-block-start: 1rem;
+}
+
+.nextButton,
+.prevButton {
+  position: absolute;
+}
+
+.nextButton {
+  right: -3rem;
+  bottom: 11rem;
+}
+
+.prevButton {
+  left: -3rem;
+  bottom: 11rem;
+}

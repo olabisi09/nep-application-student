@@ -3,26 +3,50 @@ import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
 import AddForm from "./addForm";
 import { useState } from "react";
+ interface FormData {
+  Company: string;
+  Position: string;
+  StartDate: string;
+  EndDate: string;
+  isChecked: boolean;
+}
+
+ interface Form {
+  id: number;
+  formData: FormData;
+}
+
+ interface AddFormProps {
+  formData: FormData;
+  updateFormData: (id: number, data: FormData) => void;
+  id: number;
+}
+
+
+
+
 
 const AddWorkHistory = () => {
-  const [forms, setForms] = useState([{ id: 0, component: <AddForm key={0} /> }]);
+  const [forms, setForms] = useState<Form[]>([{ id: 0, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
   const [formData, setFormData] = useState<FormData[]>([]);
 
   const addNewForm = () => {
     const newId = forms.length;
-    setForms([...forms, { id: newId, component: <AddForm key={newId} /> }]);
+    setForms([...forms, { id: newId, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
   };
 
-  const removeForm = (id:number) => {
+  const removeForm = (id: number) => {
     setForms(forms.filter((form) => form.id !== id));
   };
 
- 
-  
+  const updateFormData = (id: number, data: FormData) => {
+    const updatedForms = forms.map(form => form.id === id ? { ...form, formData: data } : form);
+    setForms(updatedForms);
+    setFormData(updatedForms.map(form => form.formData));
+  };
 
   const saveFormData = () => {
     localStorage.setItem("workHistory", JSON.stringify(formData));
-    // You can also perform other actions like submitting the data to a server
   };
 
   return (
@@ -38,7 +62,11 @@ const AddWorkHistory = () => {
       <section>
         {forms.map((form, index) => (
           <div key={form.id}>
-            {form.component}
+            <AddForm
+              formData={form.formData}
+              updateFormData={updateFormData}
+              id={form.id}
+            />
             {index !== 0 && <button onClick={() => removeForm(form.id)}>Remove</button>}
           </div>
         ))}
@@ -55,7 +83,7 @@ const AddWorkHistory = () => {
       <section className={styles.btnSection}>
         <div className={styles.btnWidth}>
           <Button disabled={false} className={styles.whiteBtn} text={"Previous"} />
-          <Button  onClick={saveFormData}  disabled={false} text={"Save & Continue"} />
+          <Button onClick={saveFormData} disabled={false} text={"Save & Continue"} />
         </div>
       </section>
     </main>
@@ -63,3 +91,4 @@ const AddWorkHistory = () => {
 };
 
 export default AddWorkHistory;
+

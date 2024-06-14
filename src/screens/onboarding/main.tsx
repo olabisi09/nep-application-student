@@ -8,11 +8,12 @@ import { useState } from "react";
 import Qualification from "../../components/onboardingSteps/qualification";
 import * as Yup from "yup";
 import Institution from "../../components/onboardingSteps/institution";
+import Review from "../../components/onboardingSteps/review";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeStep, setActiveStep] = useState(4);
   const isFinalStep = activeStep === 5;
-  const nextStep = () => setActiveStep((prev) => (prev < 3 ? prev + 1 : prev));
+  const nextStep = () => setActiveStep((prev) => (prev < 4 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const validationRules = [
@@ -61,10 +62,13 @@ const Onboarding = () => {
         return <Qualification />;
       case 3:
         return <Institution />;
+      case 4:
+        return <Review />;
       default:
         return <PersonalInfo />;
     }
   };
+
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>
@@ -86,6 +90,13 @@ const Onboarding = () => {
       <br />
       <Formik
         initialValues={{
+          subjects: [
+            {
+              subject: "",
+              grade: "",
+            },
+          ],
+          institution: [{}],
           firstName: "",
           middleName: "",
           lastName: "",

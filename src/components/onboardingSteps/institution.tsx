@@ -36,6 +36,7 @@ const Institution = () => {
         <br />
         <p>Input details of your attended institutions (if any)</p>
       </section>
+
       <hr />
       <div className={styles.section}>
         {institution?.length > 0 &&
@@ -58,6 +59,7 @@ const Institution = () => {
             </section>
           ))}
         <br />
+
         <Input
           name="institution"
           label="Institution attended"
@@ -69,13 +71,16 @@ const Institution = () => {
           placeholder="Enter discipline"
         />
         <Input name="grade" label="Grade" placeholder="Enter grade" />
+
         <section className={styles.grid}>
           <Input name="startDate" label="Start Date" placeholder="Enter date" />
           <Input name="endDate" label="End Date" placeholder="Enter date" />
         </section>
+
         <br />
         <Upload name="upload" label="Upload Certificate" />
         <br />
+
         <button
           onClick={handleAddInstitution}
           className={styles.addQualification}
@@ -83,6 +88,7 @@ const Institution = () => {
           <div>
             <span>+</span>
           </div>
+          
           <span>
             <b>Add Institution</b>
           </span>

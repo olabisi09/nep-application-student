@@ -18,7 +18,15 @@ interface ComponentProps {
 }
 
 const Input: React.FC<ComponentProps> = (props) => {
-  const { name, label, disabled, type, placeholder, isRow, asterisk=false } = props;
+  const {
+    name,
+    label,
+    disabled,
+    type,
+    placeholder,
+    isRow,
+    asterisk = false,
+  } = props;
 
   const inputType = ["password", "textarea"];
 
@@ -31,9 +39,9 @@ const Input: React.FC<ComponentProps> = (props) => {
     case type === inputType[0]:
       inputClassName = styles.password;
       break;
-    case type === inputType[1]:
-      inputClassName = styles.textarea;
-      break;
+    // case type === inputType[1]:
+    //   inputClassName = styles.textarea;
+    //   break;
     default:
       inputClassName = styles.inputTwo;
       break;
@@ -43,14 +51,40 @@ const Input: React.FC<ComponentProps> = (props) => {
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={isRow ? styles.loginContainer : ""}>
-          <label>{props.asterisk === true ?  <span>{props.label}<sup className={styles.asterisk}>*</sup></span> : props.label}</label>
-          <input
-            {...field}
-            type={type}
-            placeholder={placeholder}
-            disabled={disabled}
-            className={inputClassName}
-          />
+          <label>
+            {props.asterisk === true ? (
+              <span>
+                {props.label}
+                <sup className={styles.asterisk}>*</sup>
+              </span>
+            ) : (
+              props.label
+            )}
+          </label>
+
+          {type !== inputType[1] && (
+            <input
+              {...field}
+              type={type}
+              placeholder={placeholder}
+              disabled={disabled}
+              className={inputClassName}
+            />
+          )}
+
+          {type === inputType[1] && (
+            <textarea
+              className={styles.inputTwo}
+              {...field}
+              placeholder={placeholder}
+              rows={4}
+              // style={{
+              //   display: "block",
+              //   width: "100%",
+              //   backgroundColor: bg ? bg : "#fff",
+              // }}
+            />
+          )}
 
           {meta.touched && meta.error && (
             <div className={styles.error}>{meta.error}</div>

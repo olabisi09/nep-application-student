@@ -26,24 +26,18 @@ const Select: React.FC<ComponentProps> = (props) => {
     asterisk = false,
   } = props;
 
-  //   let inputType;
-
-  //   switch(true) {
-  //     case type === "password"
-  //   }
-
   return (
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={styles.container}>
           <label>
-            {props.asterisk === true ? (
+            {asterisk === true ? (
               <span>
-                {props.label}
+                {label}
                 <sup className={styles.asterisk}>*</sup>
               </span>
             ) : (
-              props.label
+              label
             )}
           </label>
 

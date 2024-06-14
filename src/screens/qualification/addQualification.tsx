@@ -1,84 +1,94 @@
-import { Field, FormikProvider, FormikValues, useFormik } from "formik";
-import { ReactComponent as Avatar } from "../../assets/Group 48095481.svg";
+import { ReactComponent as Plus } from "../../assets/+.svg";
 import styles from "./styles.module.scss";
 import Button from "../../custom/button/button";
-import Input from "../../custom/mainInput/input";
-// import CustomSelect from "../../custom/select/select";
+import AddForm from "./addForm";
+import { useState } from "react";
+ interface FormData {
+  Company: string;
+  Position: string;
+  StartDate: string;
+  EndDate: string;
+  isChecked: boolean;
+}
 
-const AddQualifications = () => {
-  const formik = useFormik<FormikValues>({
-    initialValues: {
-      institutionAttended: "",
-      Discipline: "",
-      CGPA: "",
-      StartDate: "",
-      EndDate: "",
-      TranscriptCertificate: "",
-      NYSCCertificate: "",
-      ExpirationDays: "",
-    },
-    onSubmit: (data, { resetForm }) => {},
-    // validationSchema: validationRules,
-  });
+ interface Form {
+  id: number;
+  formData: FormData;
+}
+
+ interface AddFormProps {
+  formData: FormData;
+  updateFormData: (id: number, data: FormData) => void;
+  id: number;
+}
+
+
+
+
+
+const AddInstituteForm = () => {
+  const [forms, setForms] = useState<Form[]>([{ id: 0, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
+  const [formData, setFormData] = useState<FormData[]>([]);
+
+  const addNewForm = () => {
+    const newId = forms.length;
+    setForms([...forms, { id: newId, formData: { Company: "", Position: "", StartDate: "", EndDate: "", isChecked: false } }]);
+  };
+
+  const removeForm = (id: number) => {
+    setForms(forms.filter((form) => form.id !== id));
+  };
+
+  const updateFormData = (id: number, data: FormData) => {
+    const updatedForms = forms.map(form => form.id === id ? { ...form, formData: data } : form);
+    setForms(updatedForms);
+    setFormData(updatedForms.map(form => form.formData));
+  };
+
+  const saveFormData = () => {
+    localStorage.setItem("workHistory", JSON.stringify(formData));
+  };
 
   return (
     <main className={styles.modalMain}>
       <section>
         <p className={styles.modalHeading}>Qualification</p>
         <p className={styles.modalParagraph}>
-          Input details of your attended qualifications (if any)
+          All fields marked with a (*) are required.
         </p>
         <div className={styles.line}></div>
       </section>
 
       <section>
-        <FormikProvider value={formik}>
-          <form>
-            <Input
-              
-              name="Title"
-              placeholder="Institution attended"
-              label="Institution attended"
+        {forms.map((form, index) => (
+          <div key={form.id}>
+            <AddForm
+              formData={form.formData}
+              updateFormData={updateFormData}
+              id={form.id}
             />
-            <Input
-              name="Title"
-              placeholder="Discipline "
-              label="Discipline"
-            />
-            <Input
-              name="Title"
-              placeholder="CGPA"
-              label="CGPA"
-            />
-            <div className={styles.half}>
-              <Input
-                name="Title"
-                placeholder="Start Date"
-                label="Start Date"
-              />
-              <Input
-                name="Title"
-                placeholder="End Date"
-                label="End Date"
-              />
-              </div>
-           
-          
-
-          </form>
-        </FormikProvider>
-        <section className={styles.btnSection}>
-          <div className={styles.btnWidth}>
-            <Button
-              disabled={false}
-              className={styles.whiteBtn}
-              text={"Previous"}
-            />
-            <Button disabled={false} text={"Save & Continue"} />
+            {index !== 0 && <p onClick={() => removeForm(form.id)}>Remove</p>}
           </div>
-        </section>
-        </section>
+        ))}
+
+        <div onClick={addNewForm} className={styles.group}>
+          <span className={styles.add}>
+            <Plus />
+            <p>Add Work</p>
+          </span>
+          <p>Skip</p>
+        </div>
+      </section>
+
+      <section className={styles.btnSection}>
+        <div className={styles.btnWidth}>
+          <Button disabled={false} className={styles.whiteBtn} text={"Previous"} />
+          <Button onClick={saveFormData} disabled={false} text={"Save & Continue"} />
+        </div>
+      </section>
     </main>
   );
 };
-export default AddQualifications;
+
+export default AddInstituteForm;
+

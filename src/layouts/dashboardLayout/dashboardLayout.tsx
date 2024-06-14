@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "./header";
 import Sidebar from "./sidebar";
-import styles from "./styles.module.scss";
+import styles from "./dashboardLayout.module.scss";
 import { Drawer } from "antd";
 import { useState } from "react";
 

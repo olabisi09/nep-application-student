@@ -1,17 +1,19 @@
 .section {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-family: "Questrial", sans-serif;
 }
 .section p {
   padding-block: 0.3rem;
 }
-.profile_image_wrapper {
-  width: 16rem;
-  height: 16rem;
-  position: relative;
-}
+// .profile_image_wrapper {
+//   // width: 16rem;
+//   // height: 16rem;
+//   position: relative;
+// }
 .image {
-  margin-block-start: 3.3rem;
+  margin-block-start: 1rem;
+  margin-block-end: 2rem;
+
   background-color: #f6fbf3;
   width: 14.8rem;
   height: 12.8rem;
