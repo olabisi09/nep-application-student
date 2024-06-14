@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
@@ -56,24 +56,69 @@ const ClientLayout = () => {
           <Logo />
           <ul className={styles.links}>
             <li>
-              <span>Admission</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/admission"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Admission</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Apply</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/apply"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Apply</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Student Life</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/student-life"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Student Life</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>About Us</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/about-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>About Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Contact Us</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/contact-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Contact Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <div className={styles.search}>
               <Magnifier />

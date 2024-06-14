@@ -34,6 +34,10 @@
   height: 2px;
   background-color: var(--color-primary);
   opacity: 0;
+
+  @media (max-width: 1024px) {
+    width: 2rem;
+  }
 }
 
 .stepCircle {
@@ -55,4 +59,12 @@
 }
 .notReached {
   color: #737373;
+}
+
+.responsiveLg {
+  display: block;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
 }

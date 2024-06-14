@@ -17,6 +17,7 @@ const Onboarding = () => {
 
   const validationRules = [
     Yup.object().shape({
+      // uncomment when it's time for API integration
       // firstName: Yup.string().required("required"),
       // middleName: Yup.string().required("required"),
       // lastName: Yup.string().required("required"),
@@ -40,14 +41,14 @@ const Onboarding = () => {
       examNumber: Yup.string(),
       subject: Yup.string(),
       grade: Yup.string(),
-      upload: Yup.mixed()
+      uploadCertificate: Yup.mixed()
         .notRequired()
         .test("is a pdf", "file must be a pdf", (value: any) => {
           if (value) {
             const supportedFormats = ["pdf"];
             return supportedFormats.includes(value?.split(".").pop());
           }
-          return false;
+          return true;
         }),
     }),
   ];
@@ -106,7 +107,7 @@ const Onboarding = () => {
           examNumber: "",
           subject: "",
           grade: "",
-          upload: "",
+          certificate: "",
         }}
         onSubmit={() => {
           if (isFinalStep) {

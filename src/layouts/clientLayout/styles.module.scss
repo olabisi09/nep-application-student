@@ -33,6 +33,16 @@
   font-family: 'Nunito Sans', sans-serif;
   font-weight: 700;
   font-size: 1.5rem;
+
+  & a .linkHover {
+    display: none;
+    width: 60%;
+  height: 6px;
+  background-color: var(--color-secondary);
+  }
+  & a:hover .linkHover {
+    display: block;
+  }
 }
 
 .linkLine {
