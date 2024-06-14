@@ -47,7 +47,6 @@
   font-size: 0.75rem;
 }
 
-
 label {
   color: var(--color-black);
   font-size: 1.6rem;
@@ -57,4 +56,8 @@ label {
   text-align: end !important;
   white-space: nowrap;
   width: 25%;
+}
+.error {
+  font-size: 1rem;
+  color: red;
 }
