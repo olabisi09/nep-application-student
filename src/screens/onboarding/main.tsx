@@ -10,7 +10,7 @@ import Institution from "../../components/onboardingSteps/institution/institutio
 import Review from "../../components/onboardingSteps/review";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeStep, setActiveStep] = useState(4);
   const nextStep = () => setActiveStep((prev) => (prev < 4 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
