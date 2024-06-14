@@ -4,3 +4,26 @@ export const schoolData = atomWithStorage("edu-school-data", {
   schoolName: "Kwararafa University",
   schoolLogo: "../assets/logo.svg"
 })
+
+export const bioDataAtom = atomWithStorage<BioData>("edu-biodata", {
+  firstName: "",
+  middleName: "",
+  lastName: "",
+  gender: "",
+  maritalStatus: "",
+  religion: "",
+  dob: "",
+  phoneNumber: "",
+  stateOfOrigin: "",
+  lga: "",
+  email: "",
+  address: "",
+  country: "",
+  city: "",
+  zipCode: "",
+  disability: "",
+  description: "",
+})
+
+export const qualificationAtom = atomWithStorage<Qualification[]>("edu-qualifications", [])
+export const institutionAtom = atomWithStorage<Institution[]>("edu-institutions", [])

@@ -1,4 +1,4 @@
-import { FieldArray, FormikValues, useFormikContext } from "formik";
+import { FormikValues, useFormikContext } from "formik";
 import { ReactComponent as Trash } from "../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../assets/pencil-paper.svg";
 import { Input } from "../../custom";
@@ -6,6 +6,8 @@ import Upload from "../../custom/upload/upload";
 import styles from "./styles.module.scss";
 import { useState } from "react";
 import { Table } from "antd";
+import { useAtom } from "jotai";
+import { qualificationAtom } from "../../state";
 
 interface Subject {
   subject: string;
@@ -13,16 +15,22 @@ interface Subject {
 }
 
 const Qualification = () => {
+  const [qualification, setQualification] = useAtom(qualificationAtom);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectToEdit, setSubjectToEdit] = useState<Subject>({
     subject: "",
     grade: "",
   });
-  const [isEditing, setIsEditing] = useState(false);
+  const [qualificationToEdit, setQualificationToEdit] = useState<Qualification>(
+    {
+      qualificationType: "",
+      examNumber: "",
+      subjects: [],
+    }
+  );
+  const [isEditingQualification, setIsEditingQualification] = useState(false);
+  const [isEditingSubject, setIsEditingSubject] = useState(false);
   const { values, setFieldValue } = useFormikContext<FormikValues>();
-  const initState = [{ subject: "", grade: "" }];
-  const formSubject = values?.subjects[0]?.subject;
-  const formGrade = values?.subjects[0]?.grade;
 
   const columns = [
     {
@@ -44,16 +52,15 @@ const Qualification = () => {
       title: "",
       dataIndex: "grade",
       key: "grade",
-      render: (_: string, record: Subject, index: number) => (
+      render: (_: string, record: Subject) => (
         <div className="small-gap">
           <button
             type="button"
             onClick={() => {
-              setIsEditing(true);
+              setIsEditingSubject(true);
               setSubjectToEdit(record);
-              setFieldValue("subjects", [
-                { subject: record?.subject, grade: record?.grade },
-              ]);
+              setFieldValue("subject", record?.subject);
+              setFieldValue("grade", record?.grade);
             }}
             className={styles.transparentBtn}
           >
@@ -78,6 +85,84 @@ const Qualification = () => {
     },
   ];
 
+  const handleAddSubject = () => {
+    const hasValue = !!values.subject && !!values.grade;
+    const alreadyExists = subjects?.some((x) => x.subject === values.subject);
+    if (hasValue && !alreadyExists) {
+      if (isEditingSubject) {
+        let index = subjects?.findIndex(
+          (x) =>
+            x.subject === subjectToEdit?.subject &&
+            x.grade === subjectToEdit?.grade
+        );
+        if (index !== -1) {
+          subjects[index].subject = values.subject;
+          subjects[index].grade = values.grade;
+        }
+        setIsEditingSubject(false);
+      } else {
+        setSubjects([
+          ...subjects,
+          {
+            subject: values.subject,
+            grade: values.grade,
+          },
+        ]);
+        setFieldValue("subject", "");
+        setFieldValue("grade", "");
+      }
+    }
+  };
+
+  const handleAddQualification = () => {
+    if (isEditingQualification) {
+      let index = qualification?.findIndex(
+        (x) =>
+          x.qualificationType === qualificationToEdit?.qualificationType &&
+          x.examNumber === qualificationToEdit?.examNumber
+      );
+      if (index !== -1) {
+        setQualification((prev) => {
+          prev[index].qualificationType = values.qualificationType;
+          prev[index].examNumber = values.examNumber;
+          prev[index].subjects = subjects;
+          return prev;
+        });
+        setIsEditingQualification(false);
+      }
+    } else {
+      setQualification((prev) => [
+        ...prev,
+        {
+          qualificationType: values.qualificationType,
+          examNumber: values.examNumber,
+          subjects: subjects,
+        },
+      ]);
+      setFieldValue("qualificationType", "");
+      setFieldValue("examNumber", "");
+      setFieldValue("subject", "");
+      setFieldValue("grade", "");
+      setSubjects([]);
+    }
+  };
+
+  const handleEditQualification = (record: Qualification) => {
+    setIsEditingQualification(true);
+    setQualificationToEdit(record);
+    setFieldValue("qualificationType", record?.qualificationType);
+    setFieldValue("examNumber", record?.examNumber);
+    setSubjects(record?.subjects);
+  };
+
+  const handleDeleteQualification = (record: Qualification) => {
+    setQualification(
+      qualification?.filter(
+        (x) => x.qualificationType !== record.qualificationType
+      )
+    );
+  };
+
   return (
     <>
       <section className={styles.section}>
@@ -87,6 +172,32 @@ const Qualification = () => {
       </section>
       <hr />
       <div className={styles.section}>
+        {qualification?.length > 0 &&
+          qualification?.map((x) => (
+            <section key={x.examNumber} className="space-between">
+              <div>
+                <h5>{x.qualificationType}</h5>
+                <small>{x.examNumber}</small>
+              </div>
+              <div className="small-gap">
+                <button
+                  onClick={() => handleEditQualification(x)}
+                  type="button"
+                  className={styles.transparentBtn}
+                >
+                  <Edit />
+                </button>
+                <button
+                  onClick={() => handleDeleteQualification(x)}
+                  type="button"
+                  className={styles.transparentBtn}
+                >
+                  <Trash />
+                </button>
+              </div>
+            </section>
+          ))}
+        <br />
         <Input
           name="qualificationType"
           label="Qualification Type"
@@ -97,62 +208,18 @@ const Qualification = () => {
           label="Exam Number"
           placeholder="Enter exam number"
         />
-        <FieldArray name="subjects">
-          {({ push, remove }) => (
-            <section>
-              {values?.subjects.map((_: any, index: number) => (
-                <section className={styles.grid} key={index}>
-                  <Input
-                    name={`subjects.${index}.subject`}
-                    label="Subject"
-                    placeholder="Subject"
-                  />
-                  <Input
-                    name={`subjects.${index}.grade`}
-                    label="Grade"
-                    placeholder="Enter grade"
-                  />
-                </section>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  const hasValue = !!formSubject && !!formGrade;
-                  const alreadyExists = subjects?.some(
-                    (x) => x.subject === formSubject && x.grade === formGrade
-                  );
-                  if (hasValue && !alreadyExists) {
-                    if (isEditing) {
-                      let index = subjects?.findIndex(
-                        (x) =>
-                          x.subject === subjectToEdit?.subject &&
-                          x.grade === subjectToEdit?.grade
-                      );
-                      if (index !== -1) {
-                        subjects[index].subject = formSubject;
-                        subjects[index].grade = formGrade;
-                      }
-                      setIsEditing(false);
-                    } else {
-                      setSubjects([
-                        ...subjects,
-                        {
-                          subject: values?.subjects[0]?.subject,
-                          grade: values?.subjects[0]?.grade,
-                        },
-                      ]);
-                      setFieldValue("subjects", initState);
-                    }
-                  }
-                }}
-                className={styles.addSubject}
-              >
-                <span>+</span>
-                <span>{isEditing ? "Save" : "Add"} Subject</span>
-              </button>
-            </section>
-          )}
-        </FieldArray>
+        <section className={styles.grid}>
+          <Input name="subject" label="Subject" placeholder="Subject" />
+          <Input name="grade" label="Grade" placeholder="Enter grade" />
+        </section>
+        <button
+          type="button"
+          onClick={handleAddSubject}
+          className={styles.addSubject}
+        >
+          <span>+</span>
+          <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
+        </button>
         <br />
         {subjects?.length > 0 && (
           <Table
@@ -163,12 +230,19 @@ const Qualification = () => {
           />
         )}
         <br />
-        <Upload label="Upload Certificate" />
+        <Upload name="upload" label="Upload Certificate" />
         <br />
-        <button className={styles.addSubject}>
-          <span>+</span>
+        <button
+          onClick={handleAddQualification}
+          className={styles.addQualification}
+        >
+          <div>
+            <span>+</span>
+          </div>
           <span>
-            <b>Add Qualification</b>
+            <b>
+              {isEditingQualification ? "Save Changes" : "Add Qualification"}
+            </b>
           </span>
         </button>
       </div>
