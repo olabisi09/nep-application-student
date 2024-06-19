@@ -1,6 +1,6 @@
 import { Field, FormikProvider, FormikValues, useFormik } from "formik";
 import { ReactComponent as Plus } from "../../../assets/+.svg";
-import styles from "./styles.module.scss";
+import styles from "../dashboardPage.module.scss";
 import Input from "../../../custom/mainInput/input";
 import Checkbox from "../../../custom/checkbox/checkbox";
 import Upload from "../../../custom/upload/upload";

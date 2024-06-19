@@ -1,5 +1,5 @@
 import { ReactComponent as Plus } from "../../../assets/+.svg";
-import styles from "./styles.module.scss";
+import styles from "../dashboardPage.module.scss";
 import Button from "../../../custom/button/button";
 import AddForm from "./addForm";
 import { useState } from "react";

@@ -6,7 +6,7 @@ import { ReactComponent as Print } from "../../../assets/Print.svg";
 import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
-import styles from "./styles.module.scss";
+import styles from "../dashboardPage.module.scss";
 import { Modal, Table } from "antd";
 import { data } from "../payments/data";
 import FilterSelect from "../../../custom/filterSelect/filterSelect";

@@ -6,7 +6,7 @@ import { ReactComponent as View } from "../../../assets/view.svg";
 import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
-import styles from "./styles.module.scss";
+import styles from "../dashboardPage.module.scss";
 import { Modal, Table } from "antd";
 import { data } from "../payments/data";
 import FilterSelect from "../../../custom/filterSelect/filterSelect";
@@ -74,8 +74,11 @@ const Institute = () => {
         }
        
       >
+       
  
-        <Table
+       
+      </PageLayout>
+      <Table
           columns={column}
           dataSource={data}
           className={styles.row}
@@ -84,7 +87,7 @@ const Institute = () => {
           //   pagination={{ current: currentPage, pageSize: pageSize, onChange: handlePaginationChange, position: ["bottomCenter"] }}
           pagination={false}
         />
-      </PageLayout>
+    
       <Modal
         open={showModal}
         footer=""

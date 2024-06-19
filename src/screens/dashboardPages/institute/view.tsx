@@ -6,7 +6,7 @@ import { ReactComponent as Delete } from "../../../assets/Delete.svg";
 import { ReactComponent as Print } from "../../../assets/Print.svg";
 import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Document } from "../../../assets/Group (5).svg";
-import styles from "./styles.module.scss";
+import styles from "../dashboardPage.module.scss";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 
 const Institute = () => {

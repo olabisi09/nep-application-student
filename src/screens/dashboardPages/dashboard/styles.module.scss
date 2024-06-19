@@ -6,6 +6,9 @@
   display: flex;
   justify-content: space-between;
   margin-block-end: 2rem;
+  @media (max-width: 540px) {
+    width: 100% !important;
+  }
 }
 .pending {
   background-color: #fef6e7;

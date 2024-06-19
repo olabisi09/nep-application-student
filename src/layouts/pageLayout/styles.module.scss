@@ -7,7 +7,7 @@
 .header {
   flex: 0 0 auto;
   line-height: 2rem;
-  padding-block-end:2rem ;
+  padding-block-end: 2rem;
 }
 
 .mainContent {
@@ -23,7 +23,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  // padding-block-end: 1rem;
+
+  @media screen and (max-width: 540px) {
+    flex-direction: column;
+    // justify-content: start;
+    // align-items: start;
+    gap: 1rem;
+  }
 }
 .footerSection {
   display: flex;
@@ -31,7 +37,6 @@
   align-items: center;
   padding-block: 2rem;
 }
-
 
 .headerContent {
   display: flex;
@@ -48,10 +53,30 @@
   font-size: 1.6rem;
   color: #000000;
   font-weight: 700;
-
 }
 
 .actions {
   display: flex;
   gap: 1rem;
 }
+
+// /* Media query for small screens */
+// @media (max-width: 540px) {
+//   .headerContent {
+//     display: flex;
+//     flex-direction: row;
+//     justify-content: space-between;
+//     align-items: center;
+//     width: 100%;
+//   }
+
+//   .heading {
+//     font-size: 2rem; /* Adjust as needed */
+//   }
+
+//   .actions {
+//     display: flex;
+//     flex-direction: row;
+//     gap: 0.5rem;
+//   }
+// }
