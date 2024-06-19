@@ -15,12 +15,16 @@ const Stepper = ({
       {Array.from({ length: noOfSteps }, (_, index) => (
         <div key={index} className={styles.step}>
           <div className={styles.flex}>
-            <span
-              className={classNames(
-                styles.stepLine,
-                index !== 0 && index + 1 <= currentStep ? styles.invisible : ""
-              )}
-            ></span>
+            {index !== 0 ? (
+              <span
+                className={classNames(
+                  styles.stepLine,
+                  index !== 0 && index + 1 <= currentStep
+                    ? styles.invisible
+                    : ""
+                )}
+              ></span>
+            ) : null}
             <span
               className={classNames(
                 currentStep >= index + 1
@@ -32,7 +36,12 @@ const Stepper = ({
               {index + 1}
             </span>
           </div>
-          <span className={currentStep < index + 1 ? styles.notReached : ""}>
+          <span
+            className={classNames(
+              currentStep < index + 1 ? styles.notReached : "",
+              styles.responsiveLg
+            )}
+          >
             {titles[index]}
           </span>
         </div>

@@ -1,4 +1,4 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
@@ -10,6 +10,7 @@ import { ReactComponent as Twitter } from "../../assets/twitter.svg";
 import { ReactComponent as Instagram } from "../../assets/instagram.svg";
 import styles from "./styles.module.scss";
 import { Fragment } from "react/jsx-runtime";
+import classNames from "classnames";
 
 const ClientLayout = () => {
   const footerLinks = [
@@ -53,36 +54,83 @@ const ClientLayout = () => {
     <main className={styles.container}>
       <header>
         <nav className={styles.header}>
-          <Logo />
+          <Link to={"/"}>
+            <Logo />
+          </Link>
           <ul className={styles.links}>
             <li>
-              <span>Admission</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/admission"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Admission</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Apply</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/apply"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Apply</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Student Life</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/student-life"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Student Life</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>About Us</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/about-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>About Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
             <li>
-              <span>Contact Us</span>
-              <span className={styles.linkLine}></span>
+              <NavLink to={"/contact-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Contact Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
             </li>
-            <div className={styles.search}>
-              <Magnifier />
-              <input type="text" placeholder="Type here..." />
-            </div>
           </ul>
+          <div className={styles.search}>
+            <Magnifier />
+            <input type="text" placeholder="Type here..." />
+          </div>
         </nav>
         <nav className={styles.contact}>
-          <section className="small-gap">
+          <section className={styles.smallGap}>
             <p>Any questions?</p>
             <div className="small-gap">
               <Envelope />
@@ -103,7 +151,9 @@ const ClientLayout = () => {
         <Outlet />
       </div>
       <footer className={styles.footer}>
-        <section className="space-between flex-start">
+        <section
+          className={classNames(styles.footerLinks, "space-between flex-start")}
+        >
           {footerLinks.map((link) => (
             <div key={link.title}>
               <h4>{link.title}</h4>

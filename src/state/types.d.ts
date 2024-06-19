@@ -7,7 +7,8 @@ interface Subject {
 interface Qualification {
   qualificationType: string,
   examNumber: string,
-  subjects: Subject[]
+  subjects: Subject[],
+  certificate: string
 }
 
 interface Institution {

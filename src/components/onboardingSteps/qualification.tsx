@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Table } from "antd";
 import { useAtom } from "jotai";
 import { qualificationAtom } from "../../state";
+import { fileToBinaryString } from "../../utils/fileToBinary";
 
 interface Subject {
   subject: string;
@@ -26,10 +27,12 @@ const Qualification = () => {
       qualificationType: "",
       examNumber: "",
       subjects: [],
+      certificate: "",
     }
   );
   const [isEditingQualification, setIsEditingQualification] = useState(false);
   const [isEditingSubject, setIsEditingSubject] = useState(false);
+  const [file, setFile] = useState<string>("");
   const { values, setFieldValue } = useFormikContext<FormikValues>();
 
   const columns = [
@@ -128,6 +131,10 @@ const Qualification = () => {
           prev[index].subjects = subjects;
           return prev;
         });
+        setFieldValue("qualificationType", "");
+        setFieldValue("examNumber", "");
+        setFieldValue("subject", "");
+        setFieldValue("grade", "");
         setIsEditingQualification(false);
       }
     } else {
@@ -137,6 +144,7 @@ const Qualification = () => {
           qualificationType: values.qualificationType,
           examNumber: values.examNumber,
           subjects: subjects,
+          certificate: file,
         },
       ]);
       setFieldValue("qualificationType", "");
@@ -161,6 +169,18 @@ const Qualification = () => {
         (x) => x.qualificationType !== record.qualificationType
       )
     );
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      try {
+        const binaryString = await fileToBinaryString(file);
+        setFile(binaryString);
+      } catch (error) {
+        console.log(error);
+      }
+    }
   };
 
   return (
@@ -230,10 +250,15 @@ const Qualification = () => {
           />
         )}
         <br />
-        <Upload name="upload" label="Upload Certificate" />
+        <Upload
+          onChange={handleFileChange}
+          name="upload"
+          label="Upload Certificate"
+        />
         <br />
         <button
           onClick={handleAddQualification}
+          type="button"
           className={styles.addQualification}
         >
           <div>
