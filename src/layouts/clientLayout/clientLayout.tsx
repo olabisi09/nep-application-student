@@ -10,6 +10,7 @@ import { ReactComponent as Twitter } from "../../assets/twitter.svg";
 import { ReactComponent as Instagram } from "../../assets/instagram.svg";
 import styles from "./styles.module.scss";
 import { Fragment } from "react/jsx-runtime";
+import classNames from "classnames";
 
 const ClientLayout = () => {
   const footerLinks = [
@@ -53,7 +54,9 @@ const ClientLayout = () => {
     <main className={styles.container}>
       <header>
         <nav className={styles.header}>
-          <Logo />
+          <Link to={"/"}>
+            <Logo />
+          </Link>
           <ul className={styles.links}>
             <li>
               <NavLink to={"/admission"}>
@@ -120,14 +123,14 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
-            <div className={styles.search}>
-              <Magnifier />
-              <input type="text" placeholder="Type here..." />
-            </div>
           </ul>
+          <div className={styles.search}>
+            <Magnifier />
+            <input type="text" placeholder="Type here..." />
+          </div>
         </nav>
         <nav className={styles.contact}>
-          <section className="small-gap">
+          <section className={styles.smallGap}>
             <p>Any questions?</p>
             <div className="small-gap">
               <Envelope />
@@ -148,7 +151,9 @@ const ClientLayout = () => {
         <Outlet />
       </div>
       <footer className={styles.footer}>
-        <section className="space-between flex-start">
+        <section
+          className={classNames(styles.footerLinks, "space-between flex-start")}
+        >
           {footerLinks.map((link) => (
             <div key={link.title}>
               <h4>{link.title}</h4>

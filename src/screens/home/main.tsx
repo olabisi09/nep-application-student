@@ -86,7 +86,7 @@ const Home = () => {
           <span className="underline"></span>
         </div>
         <br />
-        <div className="small-gap">
+        <div className={styles.smallGap}>
           <div className={styles.why}>
             <Handshake />
             <h3>EXPERTISE</h3>

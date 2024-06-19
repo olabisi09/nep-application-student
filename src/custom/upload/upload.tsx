@@ -56,7 +56,7 @@ const Upload: React.FC<UploadProps> = ({
               <span>{allowedFormats?.join(", ")}</span>
             )}
           </label>
-          
+
           {meta?.touched && !!meta?.error && (
             <div className={styles.error}>{`${meta?.error}`}</div>
           )}

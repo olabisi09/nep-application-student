@@ -30,7 +30,7 @@ const Select: React.FC<ComponentProps> = (props) => {
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={styles.container}>
-          <label>
+          <label className={styles.uploadLabel}>
             {asterisk === true ? (
               <span>
                 {label}
