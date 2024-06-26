@@ -3,17 +3,14 @@ import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
 import { Form, Formik } from "formik";
 import { Button } from "../../custom";
-import PersonalInfo from "../../components/onboardingSteps/personalInfo";
 import { useState } from "react";
-import Qualification from "../../components/onboardingSteps/qualification";
 import * as Yup from "yup";
-import Institution from "../../components/onboardingSteps/institution";
-import Review from "../../components/onboardingSteps/review";
+import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
   const [activeStep, setActiveStep] = useState(4);
   const isFinalStep = activeStep === 5;
-  const nextStep = () => setActiveStep((prev) => (prev < 4 ? prev + 1 : prev));
+  const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const validationRules = [
@@ -63,6 +60,8 @@ const Onboarding = () => {
       case 3:
         return <Institution />;
       case 4:
+        return <WorkHistory />;
+      case 5:
         return <Review />;
       default:
         return <PersonalInfo />;
@@ -119,6 +118,9 @@ const Onboarding = () => {
           subject: "",
           grade: "",
           certificate: "",
+          upload: "",
+          company: "",
+          position: "",
         }}
         onSubmit={() => {
           if (isFinalStep) {

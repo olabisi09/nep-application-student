@@ -1,10 +1,17 @@
 .checkAndLabel {
   display: flex;
-  // align-items: center;
-  // gap: 0.5rem;
-  // color: green;
-  // border-color: green;
-  margin: 0 !important;
+  align-items: center;
+  gap: 0.5rem;
+  color: green;
+  border-color: green;
+
+  & input {
+    margin: 0;
+  }
+
+  & label {
+    font-size: 1.2rem;
+  }
 }
 .check {
   cursor: pointer;
@@ -24,4 +31,4 @@
   font-size: 1rem;
   color: red;
 }
-// 
+//

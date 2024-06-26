@@ -25,5 +25,6 @@ export const bioDataAtom = atomWithStorage<BioData>("edu-biodata", {
   description: "",
 })
 
-export const qualificationAtom = atomWithStorage<Qualification[]>("edu-qualifications", [])
-export const institutionAtom = atomWithStorage<Institution[]>("edu-institutions", [])
+export const qualificationAtom = atomWithStorage<Qualification[]>("edu-qualifications", []);
+export const institutionAtom = atomWithStorage<Institution[]>("edu-institutions", []);
+export const WorkHistoryAtom = atomWithStorage<WorkHistory[]>("edu-work-history", []);
