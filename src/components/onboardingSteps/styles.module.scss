@@ -105,6 +105,7 @@
     text-decoration: underline;
   }
 }
+
 .addQualification {
   border: none;
   outline: none;
@@ -166,7 +167,7 @@
 
 .reviewContainer > div > div:last-child {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
 
   & > div:first-child {
     display: flex;
@@ -178,10 +179,12 @@
 .divider {
   border-color: #000000;
   height: 90%;
+  border-width: 2px;
 }
 
 .dashedDivider {
   border-color: #000000;
+  border-width: 2px !important;
   height: 10%;
 }
 
@@ -212,4 +215,21 @@
 .result > div > div {
   display: flex;
   justify-content: space-between;
+}
+
+.docStyle {
+  display: flex;
+  flex-direction: column;
+
+  & p:first-child, p:nth-of-type(2) {
+    font-weight: 600;
+  }
+
+  & p:first-child {
+    margin-block-end: 1rem;
+  }
+}
+
+.checkbox {
+  width: 5%;
 }

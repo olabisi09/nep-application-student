@@ -1,5 +1,6 @@
 import { Divider, Image } from "antd";
 import styles from "./styles.module.scss";
+import { ReactComponent as FileIcon } from "../../assets/file.svg";
 
 const Review = () => {
   return (
@@ -197,18 +198,14 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                <div>
-                  <p>Company:</p>
-                  <p>Cyberspace Limited</p>
-                </div>
-                <div>
-                  <p>Role:</p>
-                  <p>Designer</p>
-                </div>
-                <div>
-                  <p>Duration:</p>
-                  <p>2022-2023</p>
-                </div>
+                {documentData.map((item, index) => (
+                  <div className={styles.docStyle} key={index}>
+                    <p>{item.type}</p>
+                    <FileIcon />
+                    <p>{item.name}</p>
+                    <p>{item.size}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -219,3 +216,8 @@ const Review = () => {
 };
 
 export default Review;
+
+const documentData = [
+  { type: "Evidence of Employment", name: "Doc.pdf", size: "911kb"},
+  { type: "Transcript", name: "Doc.pdf", size: "911kb"},
+];
