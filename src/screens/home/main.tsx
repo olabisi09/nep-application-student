@@ -8,8 +8,27 @@ import { ReactComponent as Badge } from "../../assets/badge.svg";
 import { ReactComponent as Support } from "../../assets/support.svg";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { Link, useNavigate } from "react-router-dom";
+import { useQueries } from "@tanstack/react-query";
+import api from "../../utils/api";
+import { GetCategoriesResponse, GetProgramsResponse } from "./types";
 
 const Home = () => {
+  const [facultyQuery, programQuery] = useQueries({
+    queries: [
+      {
+        queryKey: ["get-faculties"],
+        queryFn: async () =>
+          (await api.get("/Academics/GetAllCategoryAsync"))
+            ?.data as GetCategoriesResponse,
+      },
+      {
+        queryKey: ["get-programs"],
+        queryFn: async () =>
+          (await api.get("/Academics/GetAllProgramAsync"))
+            ?.data as GetProgramsResponse,
+      },
+    ],
+  });
   const navigate = useNavigate();
   const courses = [
     "Management & Social Sciences",
