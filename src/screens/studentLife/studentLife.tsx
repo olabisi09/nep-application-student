@@ -1,20 +1,36 @@
 import { Image } from "antd";
 import styles from "./styles.module.scss";
 import { Button, Card } from "../../custom";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Accordion } from "../../components";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { getOverviewByStudentLifeId, getStudentLife } from "../../request";
+import { number } from "yup";
 
 const StudentLife = () => {
+  const { id } = useParams();
+  const results = useQueries({
+    queries: [
+      {
+        queryKey: ["get-StudentLife"],
+        queryFn: getStudentLife,
+      },
+      {
+        queryKey: ["get-OverViewByStudentLifeId"],
+        queryFn: () => getOverviewByStudentLifeId(id),
+      },
+    ],
+  });
+
+  const getCurrentStudentLife = data?.data[data?.data?.length - 1];
+
   return (
     <div>
       <section className={styles.studentLife}>
         <div>
           <div>
             <h2>STUDENT LIFE</h2>
-            <p>
-              Building life-long friendships with fellow students who share your
-              passions interests and perspectives.
-            </p>
+            <p>{getCurrentStudentLife?.description}</p>
 
             <div>
               <Button text="Register" />
