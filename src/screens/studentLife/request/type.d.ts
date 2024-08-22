@@ -1,0 +1,54 @@
+interface Response {
+  statusCode: number;
+  message: string;
+}
+
+interface StudentLife {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface StudentLifeResponse extends Response {
+  data: StudentLife[];
+}
+
+interface StudentLife {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface AboutUs {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface OverViewResponse extends Response {
+  data: Overview[];
+}
+
+interface Overview extends StudentLife {
+  imageUrl: string;
+}
+
+interface SchoolSummaryResponse extends Response {
+  data: SchoolSummary[];
+}
+
+interface SchoolSummary {
+  id: number;
+  title: string;
+  figure: string;
+  activeStatus: boolean;
+  studentLifeId: number;
+  isDeleted: boolean;
+}
