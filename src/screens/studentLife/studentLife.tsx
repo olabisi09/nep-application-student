@@ -1,28 +1,53 @@
 import { Image } from "antd";
 import styles from "./styles.module.scss";
 import { Button, Card } from "../../custom";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Accordion } from "../../components";
-import { useQueries, useQuery } from "@tanstack/react-query";
-import { getOverviewByStudentLifeId, getStudentLife } from "../../request";
-import { number } from "yup";
+import { useQueries } from "@tanstack/react-query";
+import {
+  getOverviewByStudentLifeId,
+  getSchoolSummaryByStudentLifeId,
+  getStudentLife,
+} from "./request";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
+import { useEffect, useState } from "react";
 
 const StudentLife = () => {
-  const { id } = useParams();
-  const results = useQueries({
+  const [studentLifeId, setStudentLifeId] = useState("");
+  const queries = useQueries({
     queries: [
       {
         queryKey: ["get-StudentLife"],
         queryFn: getStudentLife,
       },
       {
-        queryKey: ["get-OverViewByStudentLifeId"],
-        queryFn: () => getOverviewByStudentLifeId(id),
+        queryKey: ["get-overview-studentLife-id"],
+        queryFn: () => getOverviewByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
+      },
+      {
+        queryKey: ["get-school-summary"],
+        queryFn: () => getSchoolSummaryByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
       },
     ],
   });
 
-  const getCurrentStudentLife = data?.data[data?.data?.length - 1];
+  const studentLifeQuery = queries[0];
+  const overviewQuery = queries[1];
+  const schoolSummaryQuery = queries[2];
+
+  const studentLifeData = studentLifeQuery?.data?.data ?? [];
+  const overviewData = overviewQuery?.data?.data ?? [];
+  const schoolSummaryData = schoolSummaryQuery?.data?.data ?? [];
+
+  const overviewToDisplay = overviewData[overviewData?.length - 1];
+
+  const id = studentLifeData[0]?.id?.toString();
+
+  useEffect(() => {
+    setStudentLifeId(id);
+  }, [id]);
 
   return (
     <div className={styles.container}>
@@ -30,7 +55,11 @@ const StudentLife = () => {
         <div>
           <div>
             <h2>STUDENT LIFE</h2>
-            <p>{getCurrentStudentLife?.description}</p>
+            <div
+              dangerouslySetInnerHTML={sanitizeHtml(
+                studentLifeData[0]?.description
+              )}
+            />
 
             <div>
               <div>
@@ -52,19 +81,12 @@ const StudentLife = () => {
 
       <section className={styles.overview}>
         <div>
-          <h3>Overview</h3>
-          <p>
-            Our university takes full advantage of its location in one of the
-            most vibrant and diverse cities in the world. The Kwararafa mission
-            drives our focus on quality education for all and service to our
-            neighbors in need. Since our founding in 1919, The Kwararafa
-            University has redrawn and redefined the boundaries of intellectual
-            and creative thought as a preeminent academic center. Our rigorous,
-            multidimensional approach to education dissolves walls between
-            disciplines and helps nurture progressive minds. At our university,
-            students have the academic freedom to shape their unique, individual
-            paths for a complex and rapidly changing world.
-          </p>
+          <h3>{overviewToDisplay?.title}</h3>
+          <div
+            dangerouslySetInnerHTML={sanitizeHtml(
+              overviewToDisplay?.description
+            )}
+          />
         </div>
 
         <div>
@@ -74,10 +96,10 @@ const StudentLife = () => {
 
       <section className={styles.summary}>
         <div>
-          {overviewSummary.map((item) => (
+          {schoolSummaryData.map((item) => (
             <div>
-              <h1>{item.total}</h1>
-              <h5>{item.text}</h5>
+              <h1>{item?.figure}</h1>
+              <h5>{item?.title}</h5>
             </div>
           ))}
         </div>
