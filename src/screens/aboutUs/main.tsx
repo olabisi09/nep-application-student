@@ -3,31 +3,52 @@ import { useState } from "react";
 import { Card } from "../../custom";
 import styles from "./main.module.scss";
 import IconLabel from "./iconLabel";
-
 import { ReactComponent as TargetIcon } from "../../assets/target.svg";
 import { ReactComponent as BulbIcon } from "../../assets/bulb.svg";
 import { ReactComponent as NextIcon } from "../../assets/next.svg";
 import { ReactComponent as PreviousIcon } from "../../assets/previous.svg";
+import { useQueries } from "@tanstack/react-query";
+import { getAllAboutUs, getAllHistory, getAllManagement } from "../../requests/aboutUs";
+import DOMPurify from "dompurify";
 
 const AboutUs = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-about-us"],
+        queryFn: getAllAboutUs,
+      },
+      {
+        queryKey: ["get-history"],
+        queryFn: getAllHistory,
+      },
+      {
+        queryKey: ["get-management"],
+        queryFn: getAllManagement,
+      },
+    ],
+  });
+
+  const getAllAboutUsQuery = queries[0];
+  const getAllHistoryQuery = queries[1];
+  const getAllManagementQuery = queries[2];
+
+  const aboutUsData = getAllAboutUsQuery?.data?.data;
+  const historyData = getAllHistoryQuery?.data?.data;
+  const managementData = getAllManagementQuery?.data?.data;
+
   const handlePrevClick = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex < 0 ? prevIndex - 1 : managementData.length - 3
-    );
+    managementData &&
+    setCurrentIndex((prevIndex) => (prevIndex < 0 ? prevIndex - 1 : managementData.length - 3));
   };
 
   const handleNextClick = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex < managementData.length - 3 ? prevIndex + 1 : 0
-    );
+   managementData && setCurrentIndex((prevIndex) => (prevIndex < managementData.length - 3 ? prevIndex + 1 : 0));
   };
 
-  const displayItems =
-    managementData.length < 3
-      ? managementData
-      : managementData.slice(currentIndex, currentIndex + 3);
+  const displayItems = managementData && managementData.length < 3 ? managementData : managementData?.slice(currentIndex, currentIndex + 3);
 
   return (
     <div>
@@ -37,7 +58,26 @@ const AboutUs = () => {
 
       <section className={styles.missionAndVision}>
         <div>
-          <div>
+          {aboutUsData &&
+            aboutUsData?.map(
+              (item) =>
+                item?.activeStatus === true && (
+                  <div key={item?.id}>
+                    <Card className={styles.cardStyle}>
+                      <div className={styles.cardChildren}>
+                        <h3>{item?.title}</h3>
+                        <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.description) }}></p>
+                      </div>
+                    </Card>
+
+                    <IconLabel>
+                      <img src={item?.imageUrl} alt="about-us" className="logos" />
+                      {/* <TargetIcon /> */}
+                    </IconLabel>
+                  </div>
+                )
+            )}
+          {/* <div>
             <Card className={styles.cardStyle}>
               <div className={styles.cardChildren}>
                 <h3>MISSION AND VALUES</h3>
@@ -59,7 +99,6 @@ const AboutUs = () => {
               <TargetIcon />
             </IconLabel>
           </div>
-
           <div>
             <Card className={styles.cardStyle}>
               <div className={styles.cardChildren}>
@@ -77,46 +116,38 @@ const AboutUs = () => {
             <IconLabel>
               <BulbIcon />
             </IconLabel>
-          </div>
+          </div> 
+           <IconLabel>
+              {/* <TargetIcon /> 
+            </IconLabel>
+          */}
         </div>
       </section>
 
       <hr />
 
-      <section className={styles.history}>
-        <div>
-          <img src="/history.png" alt="history" />
-        </div>
+      {historyData &&
+        historyData?.map(
+          (item) =>
+            item?.activeStatus === true && (
+              <section className={styles.history} key={item?.id}>
+                <div>
+                  <img src={item?.imageUrl} alt="history" className={styles.historyImg} />
+                </div>
 
-        <div>
-          <div>
-            <h3>HISTORY</h3>
-            <div className={styles.lineWrapper}>
-              <span className={styles.linkLine}></span>
-            </div>
-          </div>
+                <div>
+                  <div>
+                    <h3>HISTORY</h3>
+                    <div className={styles.lineWrapper}>
+                      <span className={styles.linkLine}></span>
+                    </div>
+                  </div>
 
-          <p>
-            Kwararafa University Wukari was licensed as Wukari Jubilee by the
-            National Universities Commission in 2005. It took off in March, 2006
-            with 61 students as the first community promoted University in
-            Nigeria, the first University in Taraba State and the second private
-            University in the North East Geopolitical zone of Nigeria. Located
-            at Wukari an ancient city that was for a while the headquarters of
-            the historically famous Kwararafa Confederacy, the University
-            officially changed its name from Wukari Jubilee to Kwararafa in
-            February 2012 to reflect the cultural and historical roots of the
-            confederacy which at the zenith of its powers extended to modern
-            Niger, Plateau, Kogi, Nassarawa and Benue States and FCT in the
-            north central geo-political zone, Edo and Cross River in the
-            South-south zone, Kebbi, Kaduna, Kano and Katsina States in the
-            north west zone and Bauchi, Gombe, Yobe and Adamawa States in the
-            north east zone. Kwararafa University enjoys cordial relations with
-            its host community and attracts students from Taraba and 22 other
-            states of the Federation.
-          </p>
-        </div>
-      </section>
+                  <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.description) }}></p>
+                </div>
+              </section>
+            )
+        )}
 
       <hr />
 
@@ -129,20 +160,20 @@ const AboutUs = () => {
         </div>
 
         <div className={styles.cardContainer}>
-          {managementData?.length > 3 && (
+          {managementData && managementData.length > 3 && (
             <div className={styles.prevButton} onClick={handlePrevClick}>
               <PreviousIcon />
             </div>
           )}
 
-          {displayItems.map((item, index) => (
+          {displayItems &&  displayItems.map((item, index) => (
             <div key={index}>
               <Card className={styles.managementCard}>
                 <div>
-                  <img src={item.img} alt={item.name} />
+                  <img src={item.imageUrl} alt="management" className={styles.managementImg}/>
 
                   <div>
-                    <h4>{item.name}</h4>
+                    <h4>{item.title}</h4>
                     <p>{item.description}</p>
                   </div>
                 </div>
@@ -150,7 +181,7 @@ const AboutUs = () => {
             </div>
           ))}
 
-          {managementData.length > 3 && (
+          {managementData && managementData?.length > 3 && (
             <div className={styles.nextButton} onClick={handleNextClick}>
               <NextIcon />
             </div>
@@ -163,41 +194,35 @@ const AboutUs = () => {
 
 export default AboutUs;
 
-const managementData = [
-  {
-    img: "/prof_1.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-  {
-    img: "/prof_2.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-  {
-    img: "/prof_3.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-  {
-    img: "/prof_3.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-  {
-    img: "/prof_1.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-  {
-    img: "/prof_2.png",
-    name: "Prof Austin Agu",
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
-  },
-];
+// const managementData = [
+//   {
+//     img: "/prof_1.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+//   {
+//     img: "/prof_2.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+//   {
+//     img: "/prof_3.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+//   {
+//     img: "/prof_3.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+//   {
+//     img: "/prof_1.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+//   {
+//     img: "/prof_2.png",
+//     name: "Prof Austin Agu",
+//     description: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus.",
+//   },
+// ];
