@@ -56,7 +56,7 @@ const AboutUs = () => {
             </Card>
 
             <IconLabel>
-              <TargetIcon />
+              <TargetIcon className={styles.icon} />
             </IconLabel>
           </div>
 
@@ -75,7 +75,7 @@ const AboutUs = () => {
             </Card>
 
             <IconLabel>
-              <BulbIcon />
+              <BulbIcon className={styles.icon} />
             </IconLabel>
           </div>
         </div>

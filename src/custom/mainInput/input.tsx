@@ -51,7 +51,7 @@ const Input: React.FC<ComponentProps> = (props) => {
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={isRow ? styles.loginContainer : ""}>
-          <label>
+          <label className={styles.label}>
             {props.asterisk === true ? (
               <span>
                 {props.label}
