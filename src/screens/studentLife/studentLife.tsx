@@ -6,7 +6,7 @@ import { Accordion } from "../../components";
 
 const StudentLife = () => {
   return (
-    <div>
+    <div className={styles.container}>
       <section className={styles.studentLife}>
         <div>
           <div>
@@ -17,7 +17,9 @@ const StudentLife = () => {
             </p>
 
             <div>
-              <Button text="Register" />
+              <div>
+                <Button text="Register" />
+              </div>
             </div>
           </div>
 
@@ -31,6 +33,7 @@ const StudentLife = () => {
           </div>
         </div>
       </section>
+
       <section className={styles.overview}>
         <div>
           <h3>Overview</h3>
@@ -135,13 +138,13 @@ const StudentLife = () => {
 
           <div>
             <div>
-              <Image src="/sport_1.png" />
+              <img src="/sport_1.png" alt="sport1" />
             </div>
             <div className={styles.centeredImage}>
-              <Image src="/sport_2.png" />
+              <img src="/sport_2.png" alt="sport2" />
             </div>
             <div>
-              <Image src="/sport_3.png" />
+              <img src="/sport_3.png" alt="sport3" />
             </div>
           </div>
         </div>

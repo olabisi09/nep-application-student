@@ -1,38 +1,38 @@
 .container {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .select {
-    border: 1px solid var(--color-primary);
-    border-radius: 1rem;
-    // height: 4.5rem;
-    padding-inline-start: 1rem;
-    background-color: #eff0ef;
-    padding-inline-end: 2rem;
-    padding-block: 1.5rem;
-    // margin-block-start: 0.5rem;
-    // margin-block-end: 1rem;
-  }
-  
-  .select:hover,
-  .select:focus {
-    border: 1px solid var(--color-primary);
-  }
-  
-  label {
-    color: var(--color-black);
-    font-size: 16px;
-    font-weight: bold;
-    width: 100%;
-    // margin-block-end: 0.5rem;
-    text-align: start !important;
-  }
-  
+  display: flex;
+  flex-direction: column;
+}
 
-  .asterisk {
-    color: red;
-    font-weight: 700;
+.select {
+  border: 1px solid var(--color-primary);
+  border-radius: 1rem;
+  padding-inline-start: 1rem;
+  background-color: #eff0ef;
+  padding-inline-end: 2rem;
+  padding-block: 1rem;
+
+  @media screen and (min-width: 768px) {
+    padding-block: 1.5rem;
   }
-  
-  
+}
+
+.select:hover,
+.select:focus {
+  border: 1px solid var(--color-primary);
+}
+
+.container .label {
+  color: var(--color-black);
+  font-size: 1.2rem;
+  width: 100%;
+  text-align: start !important;
+
+  @media screen and (min-width: 768px) {
+    font-size: 1.6rem;
+  }
+}
+
+.asterisk {
+  color: red;
+  font-weight: 700;
+}
