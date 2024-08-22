@@ -7,29 +7,59 @@ import { ReactComponent as Handshake } from "../../assets/handshake.svg";
 import { ReactComponent as Badge } from "../../assets/badge.svg";
 import { ReactComponent as Support } from "../../assets/support.svg";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
+import { ReactComponent as Arrow } from "../../assets/arrow.svg";
 import { Link, useNavigate } from "react-router-dom";
 import { useQueries } from "@tanstack/react-query";
 import api from "../../utils/api";
-import { GetCategoriesResponse, GetProgramsResponse } from "./types";
+import {
+  GetCategoriesResponse,
+  GetEventsResponse,
+  GetProgramsResponse,
+  Event,
+  GetFaqResponse,
+  Faq,
+} from "./types";
 
 const Home = () => {
-  const [facultyQuery, programQuery] = useQueries({
+  const navigate = useNavigate();
+  const [faqQuery, newsQuery] = useQueries({
     queries: [
+      // {
+      //   queryKey: ["get-faculties"],
+      //   queryFn: async () =>
+      //     (await api.get("/Academics/GetAllCategoryAsync"))
+      //       ?.data as GetCategoriesResponse,
+      // },
+      // {
+      //   queryKey: ["get-programs"],
+      //   queryFn: async () =>
+      //     (await api.get("/Academics/GetAllProgramAsync"))
+      //       ?.data as GetProgramsResponse,
+      // },
+      // {
+      //   queryKey: ["get-why-school"],
+      //   queryFn: async () =>
+      //     (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId"))
+      //       ?.data as GetProgramsResponse,
+      // },
       {
-        queryKey: ["get-faculties"],
+        queryKey: ["get-faq"],
         queryFn: async () =>
-          (await api.get("/Academics/GetAllCategoryAsync"))
-            ?.data as GetCategoriesResponse,
+          (await api.get("/HomePage/homePage/GetFaqItemsByFaqId?Id=3"))
+            ?.data as GetFaqResponse,
       },
       {
-        queryKey: ["get-programs"],
+        queryKey: ["get-news-and-events"],
         queryFn: async () =>
-          (await api.get("/Academics/GetAllProgramAsync"))
-            ?.data as GetProgramsResponse,
+          (await api.get("/HomePage/HomePage/GetAllNewEvent"))
+            ?.data as GetEventsResponse,
       },
     ],
   });
-  const navigate = useNavigate();
+
+  const events = newsQuery.data?.data as Event[];
+  const faqs = faqQuery.data?.data as Faq[];
+
   const courses = [
     "Management & Social Sciences",
     "B.Sc Accounting",
@@ -139,41 +169,30 @@ const Home = () => {
         </div>
       </section>
       <section className={styles.faq}>
-        <div>
-          <h3>Common Questions Students are Asking Us</h3>
+        <div className={styles.faqHeading}>
+          <h2>Frequently asked questions</h2>
           <br />
-          <h4>How to Apply?</h4>
-          <h4>Where is it?</h4>
-          <h4>How much does it cost?</h4>
-          <br />
-          <button className={styles.cta}>View All</button>
+          <p className={styles.faqDescription}>
+            These are the most commonly asked questions about Kwarafa
+            University. Can&apos;t find what you&apos;re looking for?{" "}
+            <a href="/">
+              <u>Contact our friendly team.</u>
+            </a>
+          </p>
         </div>
         <div className={styles.answers}>
-          <p>Our application process is very easy:</p>
-          <ol>
-            <li>
-              You Apply <br /> Tell us a little about yourself and we’ll help
-              with the rest. Our convenient online application tool only takes
-              10 minutes to complete.
-            </li>
-            <br />
-            <li>
-              We Connect <br /> After you submit your application, an admissions
-              representative will contact you and will help you to complete the
-              process.
-            </li>
-            <br />
-            <li>
-              You Get Ready <br /> Once you&apos;ve completed your application
-              and connected with an admissions representative, you’re ready to
-              create your schedule.
-            </li>
-            <br />
-            <p>
-              Find our application form <Link to={"/"}>here</Link>
-            </p>
-          </ol>
-          <Scroll />
+          {faqs &&
+            faqs.length > 0 &&
+            faqs.map((item, index) => (
+              <details open={index === 0} key={item.id}>
+                <summary>
+                  <span>{item.question}</span>
+                  <Arrow />
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          <Scroll className={styles.scroll} />
         </div>
       </section>
       <section className={styles.news}>
@@ -183,42 +202,17 @@ const Home = () => {
         </div>
         <br />
         <div className={styles.posts}>
-          <div>
-            <div className={styles.newsImg}>
-              <img src={news1} alt="" />
-            </div>
-            <h4>4th Workshop “Advanced Materials”</h4>
-            <small>May 23rd, 2023</small>
-            <p>
-              Capacity Building Workshop on Distance Learning Running a capacity
-              building workshop on Distance Learning for Estuar university,
-              jointly organised by the University of London Centre.
-            </p>
-          </div>
-          <div>
-            <div className={styles.newsImg}>
-              <img src={news2} alt="" />
-            </div>
-            <h4>Life as a Distance Learning Student</h4>
-            <small>May 23rd, 2023</small>
-            <p>
-              Effective Time Management Traditionally, most people find the norm
-              in education to involve lectures in physical classrooms.
-              Tutor-student interaction is perceived as being only physical.
-            </p>
-          </div>
-          <div>
-            <div className={styles.newsImg}>
-              <img src={news3} alt="" />
-            </div>
-            <h4>Improve your English and Prepare for College Transfer</h4>
-            <small>May 23rd, 2023</small>
-            <p>
-              Learn English From U.S. Instructors, Locals or Mentors Prospective
-              international students may also want to consider learning American
-              English through a summer program.
-            </p>
-          </div>
+          {events &&
+            events?.map((item) => (
+              <div key={item.id}>
+                <div className={styles.newsImg}>
+                  <img src={news1} alt="" />
+                </div>
+                <h4>{item.title}</h4>
+                <small>May 23rd, 2023</small>
+                <p>{item.description}</p>
+              </div>
+            ))}
         </div>
       </section>
     </div>

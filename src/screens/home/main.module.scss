@@ -99,7 +99,14 @@
 
 .smallGap {
   display: flex;
+  flex-direction: row;
   gap: 0.938rem;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
 }
 
 .whySchool {
@@ -108,12 +115,6 @@
 
   @media (max-width: 1024px) {
     padding-inline: 1.5rem;
-  }
-
-  & .smallGap {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
   }
 }
 
@@ -135,8 +136,9 @@
   padding-inline: 5.167rem;
   padding-block: 3.5rem;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
+  gap: 5rem;
 
   @media (max-width: 1024px) {
     width: 100%;
@@ -146,16 +148,44 @@
   }
 }
 
+.faqHeading {
+  width: 510px;
+}
+
+.faqDescription {
+  font-size: 1.5rem;
+}
+
 .answers {
-  max-width: 728px;
+  width: 780px;
   background-color: #fff;
   font-family: 'Questrial', sans-serif;
   font-size: 1.5rem;
   position: relative;
   padding-inline: 1.25rem;
   padding-block: 2.083rem;
+  display: flex;
+  flex-direction: column;
+  
 
-  & svg {
+  & details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    & svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  & details summary::webkit-details-marker {
+    display: none;
+  }
+
+  & .scroll {
     display: block;
     position: absolute;
     bottom: -25px;
