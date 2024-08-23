@@ -20,3 +20,19 @@ export const getSchoolSummaryByStudentLifeId = async (id: number) => {
     )
   )?.data as SchoolSummaryResponse;
 };
+
+export const getCampusExperienceByStudentLifeId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetCampusExperienceByStudentLifeId?Id=${id}`
+    )
+  )?.data as CampusExperienceResponse;
+};
+
+export const getCampusExperienceItemByCampusExperienceId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetCampusExperienceItemByCampusExperienceId?Id=${id}`
+    )
+  )?.data as CampusExperienceItemResponse;
+};

@@ -52,3 +52,30 @@ interface SchoolSummary {
   studentLifeId: number;
   isDeleted: boolean;
 }
+
+interface CampusExperienceResponse extends Response {
+  data: CampusExperience[];
+}
+
+interface CampusExperience {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+  studentLifeId: number;
+}
+
+interface CampusExperienceItemResponse {
+  statusCode: number;
+  message: string;
+  data: CampusExperienceItem[];
+}
+
+interface CampusExperienceItem {
+  id: number;
+  campusExperienceId: number;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}

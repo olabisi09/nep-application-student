@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { Accordion } from "../../components";
 import { useQueries } from "@tanstack/react-query";
 import {
+  getCampusExperienceByStudentLifeId,
+  getCampusExperienceItemByCampusExperienceId,
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
   getStudentLife,
@@ -14,6 +16,8 @@ import { useEffect, useState } from "react";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
+  const [campusExperienceId, setCampusExperienceId] = useState("");
+
   const queries = useQueries({
     queries: [
       {
@@ -30,24 +34,58 @@ const StudentLife = () => {
         queryFn: () => getSchoolSummaryByStudentLifeId(parseInt(studentLifeId)),
         enabled: !!parseInt(studentLifeId),
       },
+      {
+        queryKey: ["get-campus-experience"],
+        queryFn: () =>
+          getCampusExperienceByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
+      },
+      {
+        queryKey: ["get-campus-experience-id"],
+        queryFn: () =>
+          getCampusExperienceItemByCampusExperienceId(parseInt(campusExperienceId)),
+        enabled: !!parseInt(campusExperienceId),
+      },
     ],
   });
 
   const studentLifeQuery = queries[0];
   const overviewQuery = queries[1];
   const schoolSummaryQuery = queries[2];
+  const campusExperienceQuery = queries[3];
+  const campusExperienceItemQuery = queries[4];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
   const schoolSummaryData = schoolSummaryQuery?.data?.data ?? [];
+  const campusExperienceData = campusExperienceQuery?.data?.data ?? [];
+  const campusExperienceItemData = campusExperienceItemQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
+  const displayStudentActivity =
+    campusExperienceData[campusExperienceData?.length - 1];
 
   const id = studentLifeData[0]?.id?.toString();
+  const campusId = displayStudentActivity?.id?.toString();
+  
+  let currentId = 1;
+
+  const transformCampusExperienceItem = campusExperienceItemData?.map(
+    (item) => {
+      const newData = {
+        number: `${currentId.toString().padStart(2, "0")}.`,
+        content: item?.description,
+      };
+
+      currentId++;
+      return newData;
+    }
+  );
 
   useEffect(() => {
     setStudentLifeId(id);
-  }, [id]);
+    setCampusExperienceId(campusId);
+  }, [id, campusId]);
 
   return (
     <div className={styles.container}>
@@ -107,23 +145,21 @@ const StudentLife = () => {
 
       <section className={styles.campusExperience}>
         <div>
-          <h3>The Campus Experience</h3>
-          <p>
-            Kwararafa’s 55-acre campus is situated just one block from the exact
-            center of New York. Art galleries, sporting events,
-            made-from-scratch meals, live music, a room with a view — everything
-            this city has to offer is less than 3.5 miles away. And usually,
-            it’s right on campus.
-          </p>
+          <h3>{displayStudentActivity?.title}</h3>
+          <div
+            dangerouslySetInnerHTML={sanitizeHtml(
+              displayStudentActivity?.description
+            )}
+          />
         </div>
 
         <div>
           <div>
-            {campusExperienceData.map((item) => (
+            {transformCampusExperienceItem.map((item) => (
               <Card>
                 <div className={styles.card}>
                   <h3>{item.number}</h3>
-                  <p>{item.content}</p>
+                  <div dangerouslySetInnerHTML={sanitizeHtml(item?.content)} />
                 </div>
               </Card>
             ))}
@@ -178,9 +214,11 @@ const StudentLife = () => {
             <div>
               <img src="/sport_1.png" alt="sport1" />
             </div>
+
             <div className={styles.centeredImage}>
               <img src="/sport_2.png" alt="sport2" />
             </div>
+            
             <div>
               <img src="/sport_3.png" alt="sport3" />
             </div>
@@ -293,7 +331,7 @@ const overviewSummary = [
   { total: "2K+", text: "STUDENTS LIVING IN ON-CAMPUS HOUSING" },
 ];
 
-const campusExperienceData = [
+const campusExperienceDatas = [
   {
     number: "01.",
     content:
