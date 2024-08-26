@@ -11,6 +11,7 @@ import {
   getSchoolSummaryByStudentLifeId,
   getStudentLife,
   getSupportGuidanceByStudentLifeId,
+  getSupportItemBySupportGuidanceId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
@@ -35,7 +36,7 @@ const StudentLife = () => {
       {
         queryKey: ["get-school-summary"],
         queryFn: () => getSchoolSummaryByStudentLifeId(parseInt(studentLifeId)),
-        enabled: !!parseInt(studentLifeId),
+        enabled: !!parseInt(supportGuidanceId),
       },
       {
         queryKey: ["get-campus-experience"],
@@ -46,14 +47,22 @@ const StudentLife = () => {
       {
         queryKey: ["get-campus-experience-id"],
         queryFn: () =>
-          getCampusExperienceItemByCampusExperienceId(parseInt(campusExperienceId)),
+          getCampusExperienceItemByCampusExperienceId(
+            parseInt(campusExperienceId)
+          ),
         enabled: !!parseInt(campusExperienceId),
       },
-      {       
+      {
         queryKey: ["get-supportGuidance-studentLife-id"],
         queryFn: () =>
           getSupportGuidanceByStudentLifeId(parseInt(studentLifeId)),
         enabled: !!parseInt(studentLifeId),
+      },
+      {
+        queryKey: ["get-support-guidance-id"],
+        queryFn: () =>
+          getSupportItemBySupportGuidanceId(parseInt(supportGuidanceId)),
+        enabled: !!parseInt(supportGuidanceId),
       },
     ],
   });
@@ -64,6 +73,7 @@ const StudentLife = () => {
   const campusExperienceQuery = queries[3];
   const campusExperienceItemQuery = queries[4];
   const supportGuidanceQuery = queries[5];
+  const supportGuidanceItemQuery = queries[6];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
@@ -71,6 +81,7 @@ const StudentLife = () => {
   const campusExperienceData = campusExperienceQuery?.data?.data ?? [];
   const campusExperienceItemData = campusExperienceItemQuery?.data?.data ?? [];
   const supportGuidanceData = supportGuidanceQuery?.data?.data ?? [];
+  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
   const displayStudentActivity =
@@ -79,7 +90,8 @@ const StudentLife = () => {
 
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
-  
+  const supportId = supportToDisplay?.id.toString();
+
   let currentId = 1;
 
   const transformCampusExperienceItem = campusExperienceItemData?.map(
@@ -97,7 +109,8 @@ const StudentLife = () => {
   useEffect(() => {
     setStudentLifeId(id);
     setCampusExperienceId(campusId);
-  }, [id, campusId]);
+    setSupportGuidanceId(supportId);
+  }, [id, campusId, supportId]);
 
   return (
     <div className={styles.container}>
@@ -230,7 +243,7 @@ const StudentLife = () => {
             <div className={styles.centeredImage}>
               <img src="/sport_2.png" alt="sport2" />
             </div>
-            
+
             <div>
               <img src="/sport_3.png" alt="sport3" />
             </div>
@@ -247,24 +260,29 @@ const StudentLife = () => {
             )}></div>
         </div>
 
-        <div>
-          <Accordion
-            title="Health and well-being support"
-            children={
-              <>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-                  Aenean commodo ligula eget dolor. Aenean massa. Cum sociis
-                  natoque penatibus.{" "}
-                </p>
-              </>
-            }
-          />
-          <Accordion title="Learning and Academic Support" />
+        {supportGuidanceItemData &&
+          supportGuidanceItemData?.map((item) => (
+            <div>
+              <Accordion
+                key={item.id}
+                title={item.title}
+                children={
+                  <>
+                    <div>
+                      {/* Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
+                      Aenean commodo ligula eget dolor. Aenean massa. Cum sociis
+                      natoque penatibus.{" "} */}
+                      {item.description}
+                    </div>
+                  </>
+                }
+              />
+              {/* <Accordion title="Learning and Academic Support" />
           <Accordion title="Support for Care Leavers" />
           <Accordion title="International Students Support" />
-          <Accordion title="Financial Support Team" />
-        </div>
+          <Accordion title="Financial Support Team" /> */}
+            </div>
+          ))}
       </section>
 
       <section className={styles.activities}>

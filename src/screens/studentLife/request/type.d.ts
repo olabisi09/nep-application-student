@@ -92,3 +92,11 @@ interface CampusExperienceItem {
   activeStatus: boolean;
   isDeleted: boolean;
 }
+
+interface SupportGuidanceItemResponse extends Response {
+  data: SupportGuidanceItem[];
+}
+
+interface SupportGuidanceItem extends StudentLife {
+  supportGuidanceId: number;
+}

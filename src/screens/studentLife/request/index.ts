@@ -30,7 +30,9 @@ export const getCampusExperienceByStudentLifeId = async (id: number) => {
   )?.data as CampusExperienceResponse;
 };
 
-export const getCampusExperienceItemByCampusExperienceId = async (id: number) => {
+export const getCampusExperienceItemByCampusExperienceId = async (
+  id: number
+) => {
   return (
     await api.get(
       `/StudentLife/studentlife/GetCampusExperienceItemByCampusExperienceId?Id=${id}`
@@ -44,4 +46,12 @@ export const getSupportGuidanceByStudentLifeId = async (id: number) => {
       `/StudentLife/studentlife/GetSupportGuidanceByStudentLifeId?Id=${id}`
     )
   )?.data as SupportGuidanceResponse;
+};
+
+export const getSupportItemBySupportGuidanceId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetSupportItemBySupportGuidanceId?Id=${id}`
+    )
+  )?.data as SupportGuidanceItemResponse;
 };
