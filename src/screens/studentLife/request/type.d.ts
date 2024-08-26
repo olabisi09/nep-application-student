@@ -52,3 +52,16 @@ interface SchoolSummary {
   studentLifeId: number;
   isDeleted: boolean;
 }
+
+interface SupportGuidanceResponse extends Response {
+  data: SupportGuidance[];
+}
+
+interface SupportGuidance {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+  studentLifeId: number;
+}

@@ -8,12 +8,16 @@ import {
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
   getStudentLife,
+  getSupportGuidanceByStudentLifeId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
+
+  const [supportGuidanceId, setSupportGuidanceId] = useState("");
+
   const queries = useQueries({
     queries: [
       {
@@ -30,18 +34,27 @@ const StudentLife = () => {
         queryFn: () => getSchoolSummaryByStudentLifeId(parseInt(studentLifeId)),
         enabled: !!parseInt(studentLifeId),
       },
+      {
+        queryKey: ["get-supportGuidance-studentLife-id"],
+        queryFn: () =>
+          getSupportGuidanceByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
+      },
     ],
   });
 
   const studentLifeQuery = queries[0];
   const overviewQuery = queries[1];
   const schoolSummaryQuery = queries[2];
+  const supportGuidanceQuery = queries[3];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
   const schoolSummaryData = schoolSummaryQuery?.data?.data ?? [];
+  const supportGuidanceData = supportGuidanceQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
+  const supportToDisplay = supportGuidanceData[supportGuidanceData?.length - 1];
 
   const id = studentLifeData[0]?.id?.toString();
 
@@ -190,23 +203,11 @@ const StudentLife = () => {
 
       <section className={styles.support}>
         <div>
-          <h3>Support & Guidance</h3>
-          <p>
-            We can help with a range of topics. Find out about the guidance and
-            support you’ll get if you need a helping hand with academic life –
-            or life in general – when you study with us. Need support now with
-            applying to uni or student finance? See our guides on{" "}
-            <Link to="" className={styles.link}>
-              how to apply
-            </Link>{" "}
-            or{" "}
-            <Link to="" className={styles.link}>
-              tuition and fees
-            </Link>
-             . <br /> Need support now with applying to uni or student finance?
-            See our guides on how to apply and fees and finance or our
-            information for international students.
-          </p>
+          <h3>{supportToDisplay?.title}</h3>
+          <div
+            dangerouslySetInnerHTML={sanitizeHtml(
+              supportToDisplay?.description
+            )}></div>
         </div>
 
         <div>
