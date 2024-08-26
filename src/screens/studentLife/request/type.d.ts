@@ -66,6 +66,19 @@ interface CampusExperience {
   studentLifeId: number;
 }
 
+interface SupportGuidanceResponse extends Response {
+  data: SupportGuidance[];
+}
+
+interface SupportGuidance {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+  studentLifeId: number;
+}
+
 interface CampusExperienceItemResponse {
   statusCode: number;
   message: string;
