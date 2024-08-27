@@ -100,3 +100,17 @@ interface SupportGuidanceItemResponse extends Response {
 interface SupportGuidanceItem extends StudentLife {
   supportGuidanceId: number;
 }
+
+interface StudentActivityResponse extends Response {
+  data: StudentActivity[];
+}
+
+interface StudentActivity extends SupportGuidance {}
+
+interface StudentActivityItemResponse extends Response {
+  data: StudentActivityItem[];
+}
+
+interface StudentActivityItem extends AboutUs {
+  studentActivityId: number;
+}

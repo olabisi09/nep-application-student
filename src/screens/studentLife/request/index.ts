@@ -55,3 +55,19 @@ export const getSupportItemBySupportGuidanceId = async (id: number) => {
     )
   )?.data as SupportGuidanceItemResponse;
 };
+
+export const getStudentActivityByStudentLifeId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetStudentActivityByStudentLifeId?Id=${id}`
+    )
+  )?.data as StudentActivityResponse;
+};
+
+export const getStudentActivityItemByStudentActivityId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetStudentActivityItemByStudentActivityId?Id=${id}`
+    )
+  )?.data as StudentActivityItemResponse;
+};
