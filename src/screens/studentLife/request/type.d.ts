@@ -98,3 +98,24 @@ interface FitnessAthleticsResponse {
 }
 
 interface FitnessAthletics extends CampusExperience {}
+interface SupportGuidanceItemResponse extends Response {
+  data: SupportGuidanceItem[];
+}
+
+interface SupportGuidanceItem extends StudentLife {
+  supportGuidanceId: number;
+}
+
+interface StudentActivityResponse extends Response {
+  data: StudentActivity[];
+}
+
+interface StudentActivity extends SupportGuidance {}
+
+interface StudentActivityItemResponse extends Response {
+  data: StudentActivityItem[];
+}
+
+interface StudentActivityItem extends AboutUs {
+  studentActivityId: number;
+}

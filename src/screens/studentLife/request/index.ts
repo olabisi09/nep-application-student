@@ -53,4 +53,28 @@ export const getFitnessAthleticsByStudentLifeId = async (id: number) => {
       `/StudentLife/studentlife/GetFitnessAthleticsByStudentLifeId?Id=${id}`
     )
   )?.data as FitnessAthleticsResponse;
+}
+
+export const getSupportItemBySupportGuidanceId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetSupportItemBySupportGuidanceId?Id=${id}`
+    )
+  )?.data as SupportGuidanceItemResponse;
+};
+
+export const getStudentActivityByStudentLifeId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetStudentActivityByStudentLifeId?Id=${id}`
+    )
+  )?.data as StudentActivityResponse;
+};
+
+export const getStudentActivityItemByStudentActivityId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetStudentActivityItemByStudentActivityId?Id=${id}`
+    )
+  )?.data as StudentActivityItemResponse;
 };

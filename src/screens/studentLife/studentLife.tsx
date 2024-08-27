@@ -9,17 +9,23 @@ import {
   getCampusExperienceItemByCampusExperienceId,
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
+  getStudentActivityByStudentLifeId,
+  getStudentActivityItemByStudentActivityId,
   getStudentLife,
   getSupportGuidanceByStudentLifeId,
+  getSupportItemBySupportGuidanceId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
+
   const [campusExperienceId, setCampusExperienceId] = useState("");
 
   const [supportGuidanceId, setSupportGuidanceId] = useState("");
+
+  const [studentActivityId, setStudentActivityId] = useState("");
 
   const queries = useQueries({
     queries: [
@@ -35,7 +41,7 @@ const StudentLife = () => {
       {
         queryKey: ["get-school-summary"],
         queryFn: () => getSchoolSummaryByStudentLifeId(parseInt(studentLifeId)),
-        enabled: !!parseInt(studentLifeId),
+        enabled: !!parseInt(supportGuidanceId),
       },
       {
         queryKey: ["get-campus-experience"],
@@ -57,6 +63,26 @@ const StudentLife = () => {
           getSupportGuidanceByStudentLifeId(parseInt(studentLifeId)),
         enabled: !!parseInt(studentLifeId),
       },
+      {
+        queryKey: ["get-support-guidance-id"],
+        queryFn: () =>
+          getSupportItemBySupportGuidanceId(parseInt(supportGuidanceId)),
+        enabled: !!parseInt(supportGuidanceId),
+      },
+      {
+        queryKey: ["get-student-activity-id"],
+        queryFn: () =>
+          getStudentActivityByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
+      },
+      {
+        queryKey: ["get-student-item-id"],
+        queryFn: () =>
+          getStudentActivityItemByStudentActivityId(
+            parseInt(studentActivityId)
+          ),
+        enabled: !!parseInt(studentActivityId),
+      },
     ],
   });
 
@@ -66,6 +92,9 @@ const StudentLife = () => {
   const campusExperienceQuery = queries[3];
   const campusExperienceItemQuery = queries[4];
   const supportGuidanceQuery = queries[5];
+  const supportGuidanceItemQuery = queries[6];
+  const studentActivityQuery = queries[7];
+  const studentActivityItemQuery = queries[8];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
@@ -73,14 +102,24 @@ const StudentLife = () => {
   const campusExperienceData = campusExperienceQuery?.data?.data ?? [];
   const campusExperienceItemData = campusExperienceItemQuery?.data?.data ?? [];
   const supportGuidanceData = supportGuidanceQuery?.data?.data ?? [];
+  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data ?? [];
+  const studentActivityData = studentActivityQuery?.data?.data ?? [];
+  const studentActivityItemData = studentActivityItemQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
+
   const displayStudentActivity =
     campusExperienceData[campusExperienceData?.length - 1];
+
   const supportToDisplay = supportGuidanceData[supportGuidanceData?.length - 1];
+
+  const studentActivityToDisplay =
+    studentActivityData[studentActivityData?.length - 1];
 
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
+  const supportId = supportToDisplay?.id.toString();
+  const activityId = studentActivityToDisplay?.id.toString();
 
   let currentId = 1;
 
@@ -99,7 +138,9 @@ const StudentLife = () => {
   useEffect(() => {
     setStudentLifeId(id);
     setCampusExperienceId(campusId);
-  }, [id, campusId]);
+    setSupportGuidanceId(supportId);
+    setStudentActivityId(activityId);
+  }, [id, campusId, supportId, activityId]);
 
   return (
     <div className={styles.container}>
@@ -251,34 +292,29 @@ const StudentLife = () => {
         </div>
 
         <div>
-          <Accordion
-            title="Health and well-being support"
-            children={
-              <>
-                <p>
-                  Lorem ipsum dolor sit amet, consectetuer adipiscing elit.
-                  Aenean commodo ligula eget dolor. Aenean massa. Cum sociis
-                  natoque penatibus.{" "}
-                </p>
-              </>
-            }
-          />
-          <Accordion title="Learning and Academic Support" />
-          <Accordion title="Support for Care Leavers" />
-          <Accordion title="International Students Support" />
-          <Accordion title="Financial Support Team" />
+          {supportGuidanceItemData.map((item) => (
+            <Accordion
+              key={item.id}
+              title={item.title}
+              children={
+                <>
+                  <div
+                    dangerouslySetInnerHTML={sanitizeHtml(item.description)}
+                  />
+                </>
+              }
+            />
+          ))}
         </div>
       </section>
 
       <section className={styles.activities}>
-        <h3>Student Activities</h3>
-        <p>
-          At Kwararafa, students take part in a broad range of academic,
-          cultural, social, and political organizations. Write for the school
-          newspaper, work with university leaders through student government,
-          make your debut with visual and performing arts groups, and lend a
-          hand in community service.
-        </p>
+        <h3>{studentActivityToDisplay?.title}</h3>
+        <div
+          dangerouslySetInnerHTML={sanitizeHtml(
+            studentActivityToDisplay?.description
+          )}
+        />
 
         <div>
           <div>
