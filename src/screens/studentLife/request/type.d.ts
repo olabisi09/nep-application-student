@@ -92,3 +92,9 @@ interface CampusExperienceItem {
   activeStatus: boolean;
   isDeleted: boolean;
 }
+
+interface FitnessAthleticsResponse {
+  data: FitnessAthletics[];
+}
+
+interface FitnessAthletics extends CampusExperience {}

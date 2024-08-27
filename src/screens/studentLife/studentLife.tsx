@@ -46,10 +46,12 @@ const StudentLife = () => {
       {
         queryKey: ["get-campus-experience-id"],
         queryFn: () =>
-          getCampusExperienceItemByCampusExperienceId(parseInt(campusExperienceId)),
+          getCampusExperienceItemByCampusExperienceId(
+            parseInt(campusExperienceId)
+          ),
         enabled: !!parseInt(campusExperienceId),
       },
-      {       
+      {
         queryKey: ["get-supportGuidance-studentLife-id"],
         queryFn: () =>
           getSupportGuidanceByStudentLifeId(parseInt(studentLifeId)),
@@ -79,7 +81,7 @@ const StudentLife = () => {
 
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
-  
+
   let currentId = 1;
 
   const transformCampusExperienceItem = campusExperienceItemData?.map(
@@ -230,7 +232,7 @@ const StudentLife = () => {
             <div className={styles.centeredImage}>
               <img src="/sport_2.png" alt="sport2" />
             </div>
-            
+
             <div>
               <img src="/sport_3.png" alt="sport3" />
             </div>
@@ -244,7 +246,8 @@ const StudentLife = () => {
           <div
             dangerouslySetInnerHTML={sanitizeHtml(
               supportToDisplay?.description
-            )}></div>
+            )}
+          ></div>
         </div>
 
         <div>
@@ -324,30 +327,6 @@ const StudentLife = () => {
 };
 
 export default StudentLife;
-
-const overviewSummary = [
-  { total: "20+", text: "STUDENT ORGANIZATIONS AND CLUBS ON CAMPUS" },
-  { total: "80+", text: "PUBLIC PROGRAMS EVERY YEAR" },
-  { total: "2K+", text: "STUDENTS LIVING IN ON-CAMPUS HOUSING" },
-];
-
-const campusExperienceDatas = [
-  {
-    number: "01.",
-    content:
-      "Increase the on-campus international student population and introduce further measures to enhance the international environment at Kempbelle University.",
-  },
-  {
-    number: "02.",
-    content:
-      "Upgrade student living areas on campus to an international standard. Creative spaces in the studying and living area ",
-  },
-  {
-    number: "03.",
-    content:
-      "Provide flexible housing solutions to meet student circumstances and individual needs.",
-  },
-];
 
 const newsData = [
   {

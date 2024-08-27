@@ -1,4 +1,3 @@
-import { number } from "yup";
 import api from "../../../utils/api";
 
 export const getStudentLife = async () => {
@@ -30,7 +29,9 @@ export const getCampusExperienceByStudentLifeId = async (id: number) => {
   )?.data as CampusExperienceResponse;
 };
 
-export const getCampusExperienceItemByCampusExperienceId = async (id: number) => {
+export const getCampusExperienceItemByCampusExperienceId = async (
+  id: number
+) => {
   return (
     await api.get(
       `/StudentLife/studentlife/GetCampusExperienceItemByCampusExperienceId?Id=${id}`
@@ -44,4 +45,12 @@ export const getSupportGuidanceByStudentLifeId = async (id: number) => {
       `/StudentLife/studentlife/GetSupportGuidanceByStudentLifeId?Id=${id}`
     )
   )?.data as SupportGuidanceResponse;
+};
+
+export const getFitnessAthleticsByStudentLifeId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetFitnessAthleticsByStudentLifeId?Id=${id}`
+    )
+  )?.data as FitnessAthleticsResponse;
 };
