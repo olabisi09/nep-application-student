@@ -1,8 +1,40 @@
 import { Form, Formik } from "formik";
 import { Button, Card, Input, Select } from "../../custom";
 import styles from "./styles.module.scss";
+import { useQueries } from "@tanstack/react-query";
+import api from "../../utils/api";
 
 const ContactUs = () => {
+
+
+  const [titleQuery] = useQueries({
+    queries: [
+      {
+        queryKey: ["get-title"],
+        queryFn: async () =>
+          (await api.get('/Utilities/Utilities/GetAllTitle'))
+            ?.data as TitleResponse,
+      },
+     
+    ],
+  });
+  const TitleOptions =
+  titleQuery?.data?.data &&
+  titleQuery?.data?.data?.length > 0 ?(
+  titleQuery?.data?.data ?.map((item: Title, index: number) => (
+    
+    <option value={item?.id} key={index}>
+      {item?.titleName}
+    </option>
+  ))
+  ):(
+  <option disabled>
+  {titleQuery?.isLoading ? "loading" : "error"}
+</option>
+);
+
+
+
   return (
     <div>
       <section className={styles.banner}>
@@ -28,7 +60,7 @@ const ContactUs = () => {
                       return (
                         <Form>
                           <div className={styles.formStyle}>
-                            <Select name="title" label="Title" />
+                            <Select name="title" label="Title" placeholder="Title" options={TitleOptions}/>
                             <Input
                               name="firstName"
                               label="First Name:"
