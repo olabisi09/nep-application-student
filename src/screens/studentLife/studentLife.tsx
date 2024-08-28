@@ -116,6 +116,9 @@ const StudentLife = () => {
   const studentActivityToDisplay =
     studentActivityData[studentActivityData?.length - 1];
 
+  const studentActivityItemToDisplay =
+    studentActivityItemData[studentActivityItemData?.length - 1];
+
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
   const supportId = supportToDisplay?.id.toString();
@@ -312,31 +315,23 @@ const StudentLife = () => {
             studentActivityToDisplay?.description
           )}
         />
-        {/* At Kwararafa, students take part in a broad range of academic,
-          cultural, social, and political organizations. Write for the school
-          newspaper, work with university leaders through student government,
-          make your debut with visual and performing arts groups, and lend a
-          hand in community service. */}
 
         <div>
           <div>
-            <h3>Public Programs</h3>
-            <p>
-              Through more than 1,300 events each year, students get a front-row
-              seat to history as it’s being made. Like a student at Taraba State
-              University you will have access to workshops, lectures,
-              performances, interviews, and more. Through more than 1,300 events
-              each year, students get a front-row seat to history as it’s being
-              made. Like a student at Taraba State University you will have
-              access to workshops, lectures, performances, interviews, and more.
-            </p>
+            <h3>{studentActivityItemToDisplay?.title}</h3>
+
+            <div
+              dangerouslySetInnerHTML={sanitizeHtml(
+                studentActivityItemToDisplay?.description
+              )}
+            />
           </div>
 
           <div>
             <Image
               width="100%"
               height={400}
-              src="/activities.png"
+              src="http://174.142.93.40:3030/SchoolDocuments/738fe55a-6ebb-442e-a7de-f43304f95c78.png"
               alt="activities"
             />
           </div>
@@ -372,7 +367,7 @@ const overviewSummary = [
   { total: "2K+", text: "STUDENTS LIVING IN ON-CAMPUS HOUSING" },
 ];
 
-const campusExperienceDatas = [
+const campusExperienceData = [
   {
     number: "01.",
     content:
