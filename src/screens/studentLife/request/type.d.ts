@@ -93,6 +93,11 @@ interface CampusExperienceItem {
   isDeleted: boolean;
 }
 
+interface FitnessAthleticsResponse {
+  data: FitnessAthletics[];
+}
+
+interface FitnessAthletics extends CampusExperience {}
 interface SupportGuidanceItemResponse extends Response {
   data: SupportGuidanceItem[];
 }

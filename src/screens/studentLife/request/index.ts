@@ -1,4 +1,3 @@
-import { number } from "yup";
 import api from "../../../utils/api";
 
 export const getStudentLife = async () => {
@@ -47,6 +46,14 @@ export const getSupportGuidanceByStudentLifeId = async (id: number) => {
     )
   )?.data as SupportGuidanceResponse;
 };
+
+export const getFitnessAthleticsByStudentLifeId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetFitnessAthleticsByStudentLifeId?Id=${id}`
+    )
+  )?.data as FitnessAthleticsResponse;
+}
 
 export const getSupportItemBySupportGuidanceId = async (id: number) => {
   return (

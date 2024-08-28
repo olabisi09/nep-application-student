@@ -290,7 +290,8 @@ const StudentLife = () => {
           <div
             dangerouslySetInnerHTML={sanitizeHtml(
               supportToDisplay?.description
-            )}></div>
+            )}
+          ></div>
         </div>
 
         <div>
@@ -300,7 +301,9 @@ const StudentLife = () => {
               title={item.title}
               children={
                 <>
-                  <div>{item.description}</div>
+                  <div
+                    dangerouslySetInnerHTML={sanitizeHtml(item.description)}
+                  />
                 </>
               }
             />
@@ -360,30 +363,6 @@ const StudentLife = () => {
 };
 
 export default StudentLife;
-
-const overviewSummary = [
-  { total: "20+", text: "STUDENT ORGANIZATIONS AND CLUBS ON CAMPUS" },
-  { total: "80+", text: "PUBLIC PROGRAMS EVERY YEAR" },
-  { total: "2K+", text: "STUDENTS LIVING IN ON-CAMPUS HOUSING" },
-];
-
-const campusExperienceData = [
-  {
-    number: "01.",
-    content:
-      "Increase the on-campus international student population and introduce further measures to enhance the international environment at Kempbelle University.",
-  },
-  {
-    number: "02.",
-    content:
-      "Upgrade student living areas on campus to an international standard. Creative spaces in the studying and living area ",
-  },
-  {
-    number: "03.",
-    content:
-      "Provide flexible housing solutions to meet student circumstances and individual needs.",
-  },
-];
 
 const newsData = [
   {
