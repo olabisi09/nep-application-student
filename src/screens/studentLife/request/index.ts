@@ -53,7 +53,7 @@ export const getFitnessAthleticsByStudentLifeId = async (id: number) => {
       `/StudentLife/studentlife/GetFitnessAthleticsByStudentLifeId?Id=${id}`
     )
   )?.data as FitnessAthleticsResponse;
-}
+};
 
 export const getSupportItemBySupportGuidanceId = async (id: number) => {
   return (
@@ -77,4 +77,14 @@ export const getStudentActivityItemByStudentActivityId = async (id: number) => {
       `/StudentLife/studentlife/GetStudentActivityItemByStudentActivityId?Id=${id}`
     )
   )?.data as StudentActivityItemResponse;
+};
+
+export const registerUser = async (payload: RegisterPayload) => {
+  return (await api.post(`/Authorization/register`, payload))
+    ?.data as RegisterResponse;
+};
+
+export const loginUser = async (payload: LoginPayload) => {
+  return (await api.post(`/Authorization/login`, payload))
+    ?.data as LoginResponse;
 };

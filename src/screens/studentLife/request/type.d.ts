@@ -119,3 +119,23 @@ interface StudentActivityItemResponse extends Response {
 interface StudentActivityItem extends AboutUs {
   studentActivityId: number;
 }
+
+interface RegisterResponse extends Response {
+  data: any;
+}
+
+interface LoginResponse extends RegisterResponse {}
+
+interface RegisterPayload {
+  email: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  password: string;
+  confirmPassword: string;
+}
+
+interface LoginPayload {
+  email: string;
+  password: string;
+}
