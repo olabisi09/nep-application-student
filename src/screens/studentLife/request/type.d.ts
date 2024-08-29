@@ -120,22 +120,41 @@ interface StudentActivityItem extends AboutUs {
   studentActivityId: number;
 }
 
-interface RegisterResponse extends Response {
-  data: any;
+interface FitnessAthleticsItemResponse extends Response {
+  data: FitnessAthleticsItem[];
 }
 
-interface LoginResponse extends RegisterResponse {}
-
-interface RegisterPayload {
-  email: string;
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  password: string;
-  confirmPassword: string;
+interface FitnessAthleticsItem {
+  id: number;
+  title: string;
+  description: string;
+  activeStatus: boolean;
+  fitnessId: number;
+  isDeleted: boolean;
 }
 
-interface LoginPayload {
-  email: string;
-  password: string;
+interface FitnessAthleticsImageResponse extends Response {
+  data: FitnessAthleticsImage[];
+}
+
+interface FitnessAthleticsImage {
+  id: number;
+  imagePath: string;
+  image: null;
+  fitnessId: number;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface CampusExperienceImageResponse extends Response {
+  data: CampusExperienceImage[];
+}
+
+interface CampusExperienceImage {
+  id: number;
+  campusExperienceId: number;
+  imageUrl: string;
+  image: null;
+  activeStatus: boolean;
+  isDeleted: boolean;
 }

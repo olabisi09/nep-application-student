@@ -4,18 +4,20 @@ import styles from "./styles.module.scss";
 import { Link, useNavigate } from "react-router-dom";
 import { App } from "antd";
 import { useMutation } from "@tanstack/react-query";
-import api from "../../utils/api";
 import * as Yup from "yup";
-import { registerUser } from "../studentLife/request";
+import { registerUser } from "../../utils/auth_request";
+import { validator } from "../../utils/validator";
+import { routes } from "../../routes";
 
 const Register = () => {
   const { notification } = App.useApp();
   const navigate = useNavigate();
 
-  const RegisterMutation = useMutation({
+  const registerMutation = useMutation({
     mutationKey: ["register"],
     mutationFn: registerUser,
   });
+
   const handleRegister = async (
     values: FormikValues
     // resetForm: () => void
@@ -29,14 +31,14 @@ const Register = () => {
       confirmPassword: values.confirmPassword,
     };
     try {
-      await RegisterMutation.mutateAsync(payload, {
+      await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {
           notification.success({
             message: "Success",
             description: data?.message,
           });
 
-          navigate("/login");
+          navigate(routes.auth.login);
           // resetForm();
         },
       });
@@ -47,24 +49,14 @@ const Register = () => {
       });
     }
   };
+
   const validationSchema = Yup.object().shape({
-    email: Yup.string()
-      .email("Invalid email Address")
-      .required("Email Address  is required"),
-    firstName: Yup.string().required("First Name is required"),
-    lastName: Yup.string().required("Last Name is required"),
-    phone: Yup.string().required("phone is required"),
-    password: Yup.string()
-      .required("Password is required")
-      .max(20, "Password must have a maximum length of 20 characters")
-      .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}/,
-        "Password must have Upper case, Lower case and number "
-      ),
-    confirmPassword: Yup.string()
-      .required("confirm password is required")
-      .oneOf([Yup.ref("password")], "Passwords must match")
-      .required("confirm password is required"),
+    email: validator.email,
+    firstName: validator.firstName,
+    lastName: validator.lastName,
+    phone: validator.phone,
+    password: validator.password,
+    confirmPassword: validator.confirmPassword,
   });
 
   return (
@@ -92,7 +84,8 @@ const Register = () => {
                     handleRegister(values);
                   }}
                   enableReinitialize={true}
-                  validationSchema={validationSchema}>
+                  validationSchema={validationSchema}
+                >
                   {(props) => {
                     return (
                       <Form>
@@ -102,14 +95,14 @@ const Register = () => {
                           <Input name="email" label="Email:" />
                           <Input name="phone" label="Phone Number:" />
                           <Input
-                            // type="password"
+                            type="password"
                             name="password"
                             label="Password:"
                           />
                           <Input
                             name="confirmPassword"
                             label="Confirm Password:"
-                            // type="password"
+                            type="password"
                           />
                         </div>
 
@@ -118,11 +111,9 @@ const Register = () => {
                             <Button
                               type="submit"
                               text="SIGN-UP"
-                              disabled={RegisterMutation.isPending}>
-                              {RegisterMutation?.isPending
-                                ? "SIGNING-UP"
-                                : "SIGN-UP"}
-                            </Button>
+                              disabled={registerMutation.isPending}
+                              isLoading={registerMutation?.isPending}
+                            />
                           </div>
                         </div>
                       </Form>
@@ -137,7 +128,7 @@ const Register = () => {
             <Link to="">
               <p>Forgot Password?</p>
             </Link>
-            <Link to="">
+            <Link to={routes.auth.login}>
               <p>Already have an account? Login</p>
             </Link>
           </div>

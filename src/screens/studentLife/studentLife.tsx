@@ -1,12 +1,15 @@
 import { Image } from "antd";
 import styles from "./styles.module.scss";
 import { Button, Card } from "../../custom";
-import { Link } from "react-router-dom";
 import { Accordion } from "../../components";
 import { useQueries } from "@tanstack/react-query";
 import {
   getCampusExperienceByStudentLifeId,
+  getCampusExperienceImageByCampusExperienceId,
   getCampusExperienceItemByCampusExperienceId,
+  getFitnessAthleticsByStudentLifeId,
+  getFitnessAthleticsImageByFitnessId,
+  getFitnessAthleticsItemByFitnessId,
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
   getStudentActivityByStudentLifeId,
@@ -20,17 +23,15 @@ import { useEffect, useState } from "react";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
-
   const [campusExperienceId, setCampusExperienceId] = useState("");
-
   const [supportGuidanceId, setSupportGuidanceId] = useState("");
-
   const [studentActivityId, setStudentActivityId] = useState("");
+  const [fitnessAthleticsId, setFitnessAthleticsId] = useState("");
 
   const queries = useQueries({
     queries: [
       {
-        queryKey: ["get-StudentLife"],
+        queryKey: ["get-student-life"],
         queryFn: getStudentLife,
       },
       {
@@ -83,6 +84,43 @@ const StudentLife = () => {
           ),
         enabled: !!parseInt(studentActivityId),
       },
+      {
+        queryKey: ["get-fitness-athletics-id"],
+        queryFn: () =>
+          getFitnessAthleticsByStudentLifeId(parseInt(studentLifeId)),
+        enabled: !!parseInt(studentLifeId),
+      },
+      {
+        queryKey: ["get-fitness-athletics-item-id"],
+        queryFn: () =>
+          getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
+        enabled: !!parseInt(fitnessAthleticsId),
+      },
+      {
+        queryKey: ["get-fitness-athletics-item-id"],
+        queryFn: () =>
+          getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
+        enabled: !!parseInt(fitnessAthleticsId),
+      },
+    ],
+  });
+
+  const secondQuery = useQueries({
+    queries: [
+      {
+        queryKey: ["get-fitness-athletics-image-id"],
+        queryFn: () =>
+          getFitnessAthleticsImageByFitnessId(parseInt(fitnessAthleticsId)),
+        enabled: !!parseInt(fitnessAthleticsId),
+      },
+      {
+        queryKey: ["get-campus-experience-image-id"],
+        queryFn: () =>
+          getCampusExperienceImageByCampusExperienceId(
+            parseInt(campusExperienceId)
+          ),
+        enabled: !!parseInt(campusExperienceId),
+      },
     ],
   });
 
@@ -95,6 +133,11 @@ const StudentLife = () => {
   const supportGuidanceItemQuery = queries[6];
   const studentActivityQuery = queries[7];
   const studentActivityItemQuery = queries[8];
+  const fitnessAthleticsQuery = queries[9];
+  const fitnessAthleticsItemQuery = queries[10];
+
+  const fitnessAthleticsImageQuery = secondQuery[0];
+  const campusExperienceImageQuery = queries[1];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
@@ -105,6 +148,11 @@ const StudentLife = () => {
   const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data ?? [];
   const studentActivityData = studentActivityQuery?.data?.data ?? [];
   const studentActivityItemData = studentActivityItemQuery?.data?.data ?? [];
+  const fitnessAthleticsData = fitnessAthleticsQuery?.data?.data ?? [];
+  const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data ?? [];
+  const fitnessAthleticsImageData =
+    fitnessAthleticsImageQuery?.data?.data ?? [];
+    const campusExperienceImageData = campusExperienceImageQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
 
@@ -119,10 +167,26 @@ const StudentLife = () => {
   const studentActivityItemToDisplay =
     studentActivityItemData[studentActivityItemData?.length - 1];
 
+  const fitnessAthleticsToDisplay =
+    fitnessAthleticsData[fitnessAthleticsData?.length - 1];
+
+  const firstFitnessImage =
+    fitnessAthleticsImageData[fitnessAthleticsImageData?.length - 3]?.imagePath;
+  const secondFitnessImage =
+    fitnessAthleticsImageData[fitnessAthleticsImageData?.length - 2]?.imagePath;
+  const thirdFitnessImage =
+    fitnessAthleticsImageData[fitnessAthleticsImageData?.length - 1]?.imagePath;
+
+  const firstCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 4]?.imageUrl;
+  const secondCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 3]?.imageUrl;
+  const thirdCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 2]?.imageUrl;
+  const fourthCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 1]?.imageUrl;
+
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
-  const supportId = supportToDisplay?.id.toString();
-  const activityId = studentActivityToDisplay?.id.toString();
+  const supportId = supportToDisplay?.id?.toString();
+  const activityId = studentActivityToDisplay?.id?.toString();
+  const fitnessId = fitnessAthleticsToDisplay?.id?.toString();
 
   let currentId = 1;
 
@@ -143,7 +207,8 @@ const StudentLife = () => {
     setCampusExperienceId(campusId);
     setSupportGuidanceId(supportId);
     setStudentActivityId(activityId);
-  }, [id, campusId, supportId, activityId]);
+    setFitnessAthleticsId(fitnessId);
+  }, [id, campusId, supportId, activityId, fitnessId]);
 
   return (
     <div className={styles.container}>
@@ -225,60 +290,47 @@ const StudentLife = () => {
 
           <div className={styles.imageGrid}>
             <div>
-              <Image src="/campus_1.png" />
-              <Image src="/campus_3.png" />
+              <Image src={firstCampusImage} />
+              <Image src={secondCampusImage} />
             </div>
 
             <div>
-              <Image src="/campus_2.png" />
-              <Image src="/campus_4.png" />
+              <Image src={thirdCampusImage} />
+              <Image src={fourthCampusImage} />
             </div>
           </div>
         </div>
       </section>
 
       <section className={styles.fitness}>
-        <h3>Fitness & Athletics</h3>
-        <div>
-          <p>
-            With nearly a hundred student organisations and societies on campus,
-            you will never be short of the opportunities to meet like-minded
-            students, make friends, or get involved in events and activities
-            that interest you.
-          </p>
-        </div>
+        <h3>{fitnessAthleticsToDisplay?.title}</h3>
+        <div
+          dangerouslySetInnerHTML={sanitizeHtml(
+            fitnessAthleticsToDisplay?.description
+          )}
+        />
 
         <div>
-          <h5>Fitness</h5>
-          <p>
-            At the Kwararafa Campus Fitness Center, our programs are designed to
-            provide you with information and guidance to maximize your health
-            potential. We offer a variety of services to help you achieve your
-            fitness goals and maintain a healthy lifestyle. With fully trained
-            fitness professionals, we are ready to assist you in meeting your
-            health goals.
-          </p>
+          {fitnessAthleticsItemData?.map((item) => (
+            <div key={item?.id}>
+              <h5>{item?.title}</h5>
+              <div dangerouslySetInnerHTML={sanitizeHtml(item?.description)} />
+            </div>
+          ))}
         </div>
 
         <div className={styles.athletics}>
-          <h5>Athletics</h5>
-          <p>
-            We aim to win while also focusing on how sports can enhance health,
-            build character, and create community. Baseball, Basketball, Cross
-            Country, Soccer, Tennis, Golf.
-          </p>
-
           <div>
             <div>
-              <img src="/sport_1.png" alt="sport1" />
+              <img src={firstFitnessImage} alt="sport1" />
             </div>
 
             <div className={styles.centeredImage}>
-              <img src="/sport_2.png" alt="sport2" />
+              <img src={secondFitnessImage} alt="sport2" />
             </div>
 
             <div>
-              <img src="/sport_3.png" alt="sport3" />
+              <img src={thirdFitnessImage} alt="sport3" />
             </div>
           </div>
         </div>
@@ -334,7 +386,7 @@ const StudentLife = () => {
             <Image
               width="100%"
               height={400}
-              src="http://174.142.93.40:3030/SchoolDocuments/738fe55a-6ebb-442e-a7de-f43304f95c78.png"
+              src={studentActivityItemToDisplay?.imageUrl}
               alt="activities"
             />
           </div>

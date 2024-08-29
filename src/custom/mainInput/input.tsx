@@ -36,9 +36,9 @@ const Input: React.FC<ComponentProps> = (props) => {
     case isRow:
       inputClassName = styles.input;
       break;
-    case type === inputType[0]:
-      inputClassName = styles.password;
-      break;
+    // case type === inputType[0]:
+    //   inputClassName = styles.password;
+    //   break;
     // case type === inputType[1]:
     //   inputClassName = styles.textarea;
     //   break;

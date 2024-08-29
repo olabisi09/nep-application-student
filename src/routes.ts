@@ -1,10 +1,11 @@
 export const routes = {
   auth: {
+    landing: "/",
     login: "/login",
     register: "/register",
   },
   main: {
-    home: "/",
+    home: "/home",
     contactUs: "/contact-us",
     studentLife: "/student-life",
     courseDetails: "/course-details",
