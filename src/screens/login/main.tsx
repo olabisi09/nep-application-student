@@ -8,6 +8,8 @@ import { App } from "antd";
 import { loginUser } from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
+import { useSetAtom } from "jotai";
+import { userAtom } from "../../utils/store";
 
 const validationSchema = Yup.object().shape({
   email: validator.email,
@@ -15,6 +17,8 @@ const validationSchema = Yup.object().shape({
 });
 
 const Login = () => {
+  const setUser = useSetAtom(userAtom);
+
   const { notification } = App.useApp();
   const navigate = useNavigate();
 
@@ -39,7 +43,15 @@ const Login = () => {
             description: data?.message,
           });
 
-          navigate(routes.dashboard.dashboard);
+          setUser({
+            token: data?.data?.token,
+            isNewUser: data?.data?.isNewUser,
+            applicantId: data?.data?.applicantId,
+          });
+
+          setTimeout(() => {
+            navigate(routes.onboarding);
+          }, 2000);
           // resetForm();
         },
       });
@@ -78,7 +90,12 @@ const Login = () => {
                       <Form>
                         <div className={styles.formStyle}>
                           <Input name="email" label="Email:" isRow />
-                          <Input name="password" type="password" label="Password:" isRow />
+                          <Input
+                            name="password"
+                            type="password"
+                            label="Password:"
+                            isRow
+                          />
                         </div>
 
                         <div>

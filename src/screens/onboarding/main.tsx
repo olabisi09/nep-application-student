@@ -3,12 +3,12 @@ import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
 import { Form, Formik } from "formik";
 import { Button } from "../../custom";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import * as Yup from "yup";
 import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(4);
+  const [activeStep, setActiveStep] = useState(1);
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
@@ -51,10 +51,14 @@ const Onboarding = () => {
     }),
   ];
 
+  const handlePrevState = useCallback(() => {
+    prevStep();
+  }, []);
+
   const steps = () => {
     switch (activeStep) {
       case 1:
-        return <PersonalInfo />;
+        return <PersonalInfo onClick={handlePrevState} />;
       case 2:
         return <Qualification />;
       case 3:
@@ -64,7 +68,7 @@ const Onboarding = () => {
       case 5:
         return <Review />;
       default:
-        return <PersonalInfo />;
+        return <PersonalInfo onClick={handlePrevState} />;
     }
   };
 
@@ -137,10 +141,7 @@ const Onboarding = () => {
             <div className={styles.card}>
               {steps()}
               <br />
-              <div className={styles.buttonGroup}>
-                <Button type="button" onClick={prevStep} text="Previous" />
-                <Button type="submit" text="Save & Continue" />
-              </div>
+              
             </div>
           </Form>
         )}
