@@ -93,3 +93,17 @@ export interface Faq {
   activeStatus: boolean;
   isDeleted: boolean;
 }
+
+export interface GetWhyUsResponse extends Response {
+  data: WhyUs[];
+}
+
+export interface WhyUs {
+  id: number;
+  whyId: number;
+  name: string;
+  description: string;
+  iconUrl: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}

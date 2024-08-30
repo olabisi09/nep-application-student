@@ -18,11 +18,13 @@ import {
   Event,
   GetFaqResponse,
   Faq,
+  GetWhyUsResponse,
+  WhyUs,
 } from "./types";
 
 const Home = () => {
   const navigate = useNavigate();
-  const [faqQuery, newsQuery] = useQueries({
+  const [whyQuery, faqQuery, newsQuery] = useQueries({
     queries: [
       // {
       //   queryKey: ["get-faculties"],
@@ -36,12 +38,12 @@ const Home = () => {
       //     (await api.get("/Academics/GetAllProgramAsync"))
       //       ?.data as GetProgramsResponse,
       // },
-      // {
-      //   queryKey: ["get-why-school"],
-      //   queryFn: async () =>
-      //     (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId"))
-      //       ?.data as GetProgramsResponse,
-      // },
+      {
+        queryKey: ["get-why-school"],
+        queryFn: async () =>
+          (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"))
+            ?.data as GetWhyUsResponse,
+      },
       {
         queryKey: ["get-faq"],
         queryFn: async () =>
@@ -57,6 +59,7 @@ const Home = () => {
     ],
   });
 
+  const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
   const faqs = faqQuery.data?.data as Faq[];
 
@@ -136,7 +139,16 @@ const Home = () => {
         </div>
         <br />
         <div className={styles.smallGap}>
-          <div className={styles.why}>
+          {whys &&
+            whys?.length > 0 &&
+            whys?.map((item) => (
+              <div className={styles.why} key={item.id}>
+                <img src={item.iconUrl} alt="icon" className={styles.whyIcon} />
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          {/* <div className={styles.why}>
             <Handshake />
             <h3>EXPERTISE</h3>
             <p>
@@ -165,7 +177,7 @@ const Home = () => {
               necessitatibus fugit, vitae unde, tempora molestiae quam quia quae
               odit ipsa omnis!
             </p>
-          </div>
+          </div> */}
         </div>
       </section>
       <section className={styles.faq}>
