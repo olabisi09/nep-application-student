@@ -8,7 +8,7 @@ import * as Yup from "yup";
 import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeStep, setActiveStep] = useState(3);
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
@@ -58,7 +58,7 @@ const Onboarding = () => {
   const steps = () => {
     switch (activeStep) {
       case 1:
-        return <PersonalInfo onClick={handlePrevState} />;
+        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
       case 2:
         return <Qualification />;
       case 3:
@@ -68,7 +68,7 @@ const Onboarding = () => {
       case 5:
         return <Review />;
       default:
-        return <PersonalInfo onClick={handlePrevState} />;
+        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
     }
   };
 
@@ -91,7 +91,7 @@ const Onboarding = () => {
         currentStep={activeStep}
       />
       <br />
-      <Formik
+      {/* <Formik
         initialValues={{
           subjects: [
             {
@@ -137,15 +137,15 @@ const Onboarding = () => {
         validationSchema={validationRules[activeStep - 1]}
       >
         {() => (
-          <Form>
+          <Form> */}
             <div className={styles.card}>
               {steps()}
               <br />
               
             </div>
-          </Form>
+          {/* </Form>
         )}
-      </Formik>
+      </Formik> */}
     </main>
   );
 };
