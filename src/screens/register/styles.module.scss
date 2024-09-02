@@ -62,7 +62,13 @@
 
   & p {
     font-size: 1.6rem;
-    text-decoration: underline;
+    // text-decoration: underline;
     color: #ce9938;
   }
 }
+
+
+Link > p{
+  text-decoration: none;
+}
+

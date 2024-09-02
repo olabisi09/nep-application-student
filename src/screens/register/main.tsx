@@ -137,7 +137,7 @@ const Register = () => {
             <Link to="">
               <p>Forgot Password?</p>
             </Link>
-            <Link to="">
+            <Link to="/login">
               <p>Already have an account? Login</p>
             </Link>
           </div>
