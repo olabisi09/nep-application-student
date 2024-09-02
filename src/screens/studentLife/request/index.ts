@@ -55,6 +55,22 @@ export const getFitnessAthleticsByStudentLifeId = async (id: number) => {
   )?.data as FitnessAthleticsResponse;
 };
 
+export const getFitnessAthleticsItemByFitnessId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetFitnessAthleticsItemByFitnessId?Id=${id}`
+    )
+  )?.data as FitnessAthleticsItemResponse;
+};
+
+export const getFitnessAthleticsImageByFitnessId = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetFitnessImageByFitnessAthleticsId?Id=${id}`
+    )
+  )?.data as FitnessAthleticsImageResponse;
+};
+
 export const getSupportItemBySupportGuidanceId = async (id: number) => {
   return (
     await api.get(
@@ -79,12 +95,12 @@ export const getStudentActivityItemByStudentActivityId = async (id: number) => {
   )?.data as StudentActivityItemResponse;
 };
 
-export const registerUser = async (payload: RegisterPayload) => {
-  return (await api.post(`/Authorization/register`, payload))
-    ?.data as RegisterResponse;
-};
-
-export const loginUser = async (payload: LoginPayload) => {
-  return (await api.post(`/Authorization/login`, payload))
-    ?.data as LoginResponse;
+export const getCampusExperienceImageByCampusExperienceId = async (
+  id: number
+) => {
+  return (
+    await api.get(
+      `/StudentLife/studentlife/GetCampusExperienceImageByCampusExperienceId?Id=${id}`
+    )
+  )?.data as CampusExperienceImageResponse;
 };

@@ -10,6 +10,8 @@
   background-color: #eff0ef;
   padding-inline-end: 2rem;
   padding-block: 1rem;
+  font-size: 1.4rem;
+  margin-block: 1rem;
 
   @media screen and (min-width: 768px) {
     padding-block: 1.5rem;
@@ -35,4 +37,9 @@
 .asterisk {
   color: red;
   font-weight: 700;
+}
+
+.error {
+  font-size: 1rem;
+  color: red;
 }

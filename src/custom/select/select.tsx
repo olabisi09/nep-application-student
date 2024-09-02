@@ -11,7 +11,7 @@ interface ComponentProps {
   bg?: string;
   value?: string;
   asterisk?: boolean;
-  onChange?: ChangeEventHandler<HTMLInputElement> | undefined;
+  onChange?: ChangeEventHandler<HTMLSelectElement> | undefined;
   options?: React.ReactNode;
   placeholder?: string;
 }
@@ -23,6 +23,7 @@ const Select: React.FC<ComponentProps> = (props) => {
     disabled,
     options,
     placeholder,
+    onChange,
     asterisk = false,
   } = props;
 
@@ -41,7 +42,7 @@ const Select: React.FC<ComponentProps> = (props) => {
             )}
           </label>
 
-          <select {...field} disabled={disabled} className={styles.select}>
+          <select {...field} disabled={disabled} className={styles.select} onChange={onChange}>
             {!meta.value && <option value="">{placeholder}</option>}
             {options}
           </select>

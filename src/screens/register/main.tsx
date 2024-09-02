@@ -1,21 +1,28 @@
 import { Form, Formik, FormikValues } from "formik";
-import { Button, Card, Input } from "../../custom";
+import { Button, Card, Input, Select } from "../../custom";
 import styles from "./styles.module.scss";
 import { Link, useNavigate } from "react-router-dom";
-import { App } from "antd";
-import { useMutation } from "@tanstack/react-query";
-import api from "../../utils/api";
+import { App, Spin } from "antd";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import * as Yup from "yup";
-import { registerUser } from "../studentLife/request";
+import {
+  getAllApplicationBatch,
+  getAllModeOfStudy,
+  getAllPrograms,
+  registerUser,
+} from "../../utils/auth_request";
+import { validator } from "../../utils/validator";
+import { routes } from "../../routes";
 
 const Register = () => {
   const { notification } = App.useApp();
   const navigate = useNavigate();
 
-  const RegisterMutation = useMutation({
+  const registerMutation = useMutation({
     mutationKey: ["register"],
     mutationFn: registerUser,
   });
+
   const handleRegister = async (
     values: FormikValues
     // resetForm: () => void
@@ -27,16 +34,19 @@ const Register = () => {
       phoneNumber: values.phone,
       password: values.password,
       confirmPassword: values.confirmPassword,
+      programId: values.selectProgram,
+      modeOfStudyId: values.selectModeOfStudy,
+      applicationBatchId: values.selectApplication,
     };
     try {
-      await RegisterMutation.mutateAsync(payload, {
+      await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {
           notification.success({
             message: "Success",
             description: data?.message,
           });
 
-          navigate("/login");
+          navigate(routes.auth.login);
           // resetForm();
         },
       });
@@ -47,24 +57,66 @@ const Register = () => {
       });
     }
   };
+
+  const quaries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-application-batch"],
+        queryFn: getAllApplicationBatch,
+        retry: 1,
+      },
+
+      {
+        queryKey: ["get-mode-of-study"],
+        queryFn: getAllModeOfStudy,
+        retry: 1,
+      },
+      {
+        queryKey: ["get-programs"],
+        queryFn: getAllPrograms,
+        retry: 1,
+      },
+    ],
+  });
+
+  const applicationBatchDataQuery = quaries[0];
+  const modeOfStudyDataQuery = quaries[1];
+  const programDataQuery = quaries[2];
+
+  const applicationBatchData = applicationBatchDataQuery?.data?.data ?? [];
+
+  const modeOfStudyData = modeOfStudyDataQuery?.data?.data ?? [];
+
+  const programData = programDataQuery?.data?.data ?? [];
+
+  const applicationBatchOptions = applicationBatchData?.map((item) => (
+    <option key={item?.id} value={item.id}>
+      {item.batchName}
+    </option>
+  ));
+
+  const modeOfStudyOptions = modeOfStudyData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
+
+  const programOptions = programData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
+
   const validationSchema = Yup.object().shape({
-    email: Yup.string()
-      .email("Invalid email Address")
-      .required("Email Address  is required"),
-    firstName: Yup.string().required("First Name is required"),
-    lastName: Yup.string().required("Last Name is required"),
-    phone: Yup.string().required("phone is required"),
-    password: Yup.string()
-      .required("Password is required")
-      .max(20, "Password must have a maximum length of 20 characters")
-      .matches(
-        /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9]).{8,}/,
-        "Password must have Upper case, Lower case and number "
-      ),
-    confirmPassword: Yup.string()
-      .required("confirm password is required")
-      .oneOf([Yup.ref("password")], "Passwords must match")
-      .required("confirm password is required"),
+    email: validator.email,
+    firstName: validator.firstName,
+    lastName: validator.lastName,
+    phone: validator.phone,
+    password: validator.password,
+    confirmPassword: validator.confirmPassword,
+    selectProgram: validator.selectProgram,
+    selectModeOfStudy: validator.selectModeOfStudy,
+    selectApplication: validator.selectApplication,
   });
 
   return (
@@ -87,29 +139,56 @@ const Register = () => {
                     lastName: "",
                     password: "",
                     confirmPassword: "",
+                    selectApplication: "",
+                    selectModeOfStudy: "",
+                    selectProgram: "",
                   }}
                   onSubmit={(values, resetForm) => {
                     handleRegister(values);
                   }}
                   enableReinitialize={true}
                   validationSchema={validationSchema}>
-                  {(props) => {
+                  {({ handleChange }) => {
                     return (
                       <Form>
                         <div className={styles.formStyle}>
+                          <Select
+                            name="selectApplication"
+                            placeholder="Select Application Batch"
+                            label="Select Application Batch:"
+                            options={applicationBatchOptions}
+                            onChange={handleChange}
+                          />
+
                           <Input name="firstName" label="First Name:" />
                           <Input name="lastName" label="Last Name:" />
                           <Input name="email" label="Email:" />
                           <Input name="phone" label="Phone Number:" />
                           <Input
-                            // type="password"
+                            type="password"
                             name="password"
                             label="Password:"
                           />
                           <Input
                             name="confirmPassword"
                             label="Confirm Password:"
-                            // type="password"
+                            type="password"
+                          />
+
+                          <Select
+                            label="Select Mode of Study:"
+                            name="selectModeOfStudy"
+                            placeholder="Select Mode Of Study"
+                            options={modeOfStudyOptions}
+                            onChange={handleChange}
+                          />
+
+                          <Select
+                            label="Select Program:"
+                            name="selectProgram"
+                            placeholder="Select Program"
+                            options={programOptions}
+                            onChange={handleChange}
                           />
                         </div>
 
@@ -118,11 +197,9 @@ const Register = () => {
                             <Button
                               type="submit"
                               text="SIGN-UP"
-                              disabled={RegisterMutation.isPending}>
-                              {RegisterMutation?.isPending
-                                ? "SIGNING-UP"
-                                : "SIGN-UP"}
-                            </Button>
+                              disabled={registerMutation.isPending}
+                              isLoading={registerMutation?.isPending}
+                            />
                           </div>
                         </div>
                       </Form>
@@ -137,7 +214,7 @@ const Register = () => {
             <Link to="">
               <p>Forgot Password?</p>
             </Link>
-            <Link to="/login">
+            <Link to={routes.auth.login}>
               <p>Already have an account? Login</p>
             </Link>
           </div>

@@ -19,6 +19,7 @@ import ViewInstitute from "./screens/dashboardPages/institute/view";
 import Dashboard from "./screens/dashboardPages/dashboard/main";
 import CourseDetails from "./screens/courseDetails/main";
 import Onboarding from "./screens/onboarding/main";
+import LandingPage from "./screens/landingPage/landingPage";
 
 function App() {
   const authRoute = [
@@ -29,6 +30,10 @@ function App() {
     {
       path: routes.auth.register,
       element: <Register />,
+    },
+    {
+      path: routes.auth.landing,
+      element: <LandingPage />,
     },
   ];
 
