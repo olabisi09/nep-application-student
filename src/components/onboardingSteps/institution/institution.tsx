@@ -1,8 +1,7 @@
 import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import styles from "../styles.module.scss";
-import { useAtom, useAtomValue } from "jotai";
-import { institutionAtom } from "../../../state";
+import { useAtomValue } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -35,9 +34,6 @@ const Institution = () => {
   }, [data?.data]);
 
   const [formVisible, setFormVisible] = useState(institutionData.length === 0);
-  const [editFormVisible, setEditFormVisible] = useState(
-    institutionData?.length === 0
-  );
 
   useEffect(() => {
     if (institutionData?.length === 0) {
@@ -117,7 +113,6 @@ const Institution = () => {
   const handleEdit = (index: number, id: number) => {
     setEditIndex((prevIndex) => (prevIndex === index ? null : index));
     setActiveInstitutionId(id);
-    setEditFormVisible((prevState) => !prevState);
     setFormVisible(false);
   };
 

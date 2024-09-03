@@ -1,33 +1,133 @@
-import { useAtom } from "jotai";
-import { FormikValues, useFormikContext } from "formik";
+import { useAtom, useAtomValue } from "jotai";
+import { FormikValues } from "formik";
 
-import { CheckBox, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
 import { WorkHistoryAtom } from "../../../state";
 
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
+import { userAtom } from "../../../utils/store";
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { App, Spin } from "antd";
+import { createUpdateWorkHistory, getWorkHistoryByApplicantId } from "../request";
+import { format } from "date-fns";
+import WorkHistoryForm from "./form";
 
 const WorkHistory = () => {
   const [workHistory, setWorkHistory] = useAtom(WorkHistoryAtom);
-  const { values, setFieldValue } = useFormikContext<FormikValues>();
+  const user = useAtomValue(userAtom);
+  // const [institution, setInstitution] = useAtom(institutionAtom);
 
-  const handleAddInstitution = () => {
-    setWorkHistory((prev) => [
-      ...prev,
-      {
-        company: values.company,
-        position: values.position,
-        startDate: values.startDate,
-        endDate: values.endDate,
-      },
-    ]);
-    setFieldValue("institution", "");
-    setFieldValue("discipline", "");
-    setFieldValue("grade", "");
-    setFieldValue("startDate", "");
-    setFieldValue("endDate", "");
+  const [editIndex, setEditIndex] = useState<number | null>(null);
+  const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
+
+  const queryClient = useQueryClient();
+
+  const { notification } = App.useApp();
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["get-work-history"],
+    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+  });
+
+  const institutionData = useMemo(() => {
+    return data?.data ?? [];
+  }, [data?.data]);
+
+  const [formVisible, setFormVisible] = useState(institutionData.length === 0);
+
+  useEffect(() => {
+    if (institutionData?.length === 0) {
+      setFormVisible(true);
+    }
+  }, [institutionData]);
+
+  const createUpdateWorkHistoryMutation = useMutation({
+    mutationFn: createUpdateWorkHistory,
+  });
+
+  const formatDate = (date: string) => {
+    const convertToDateObject = new Date(date);
+    const formattedDate = format(convertToDateObject, "yyyy-MM-dd");
+
+    return formattedDate;
   };
+
+  const institution = institutionData?.map((item) => {
+    return {
+      institution: item?.institutionName,
+      discipline: item?.discipline,
+      grade: item?.cgpa,
+      startDate: formatDate(item?.startDate),
+      endDate: formatDate(item?.endDate),
+      upload: null,
+    };
+  });
+
+  // const handleAddInstitution = (values: Institution) => {
+  //   const updatedInstitutions: Institution[] = [...institution];
+  //   if (editIndex !== null) {
+  //     updatedInstitutions[editIndex] = values;
+  //   } else {
+  //     updatedInstitutions.push(values);
+  //   }
+
+  //   setInstitution(updatedInstitutions);
+  //   setFormVisible(false);
+  //   setEditIndex(null);
+  // };
+
+  const handleCreateUpdateWorkHistory = async (values: FormikValues) => {
+    const formData = new FormData();
+
+    formData.append("Id", activeWorkHistoryId.toString());
+    formData.append("ApplicantId", user.applicantId);
+    formData.append("CompanyName", values.company);
+    formData.append("Position", values.position);
+    formData.append("IsCurrentJob", values.currentJob);
+    formData.append("StartDate", values.startDate);
+    formData.append("EndDate", values.endDate);
+    if (values.upload) {
+      formData.append("Emplyment", values.upload);
+    }
+
+    try {
+      await createUpdateWorkHistoryMutation.mutateAsync(formData, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-work-history"]})
+          // handleAddInstitution(values);
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleEdit = (index: number, id: number) => {
+    setEditIndex((prevIndex) => (prevIndex === index ? null : index));
+    setActiveWorkHistoryId(id);
+    setFormVisible(false);
+  };
+
+  const handleAddMore = () => {
+    setFormVisible(true);
+    setEditIndex(null);
+    setActiveWorkHistoryId(0);
+  };
+
+  if (isLoading) {
+    return <Spin size="large" />;
+  }
+
 
   return (
     <>
@@ -61,30 +161,18 @@ const WorkHistory = () => {
           ))}
         <br />
 
-        <div>
-          <Input name="company" label="Company" placeholder="Enter company" />
-          <div className={styles.checkbox}>
-            <CheckBox label="Current Job" />
-          </div>
-        </div>
-
-        <br />
-
-        <Input name="position" label="Position" placeholder="Enter position" />
-
-        <br />
-
-        <section className={styles.grid}>
-          <Input name="startDate" label="Start Date" placeholder="Enter date" />
-          <Input name="endDate" label="End Date" placeholder="Enter date" />
-        </section>
-
-        <br />
-        <Upload name="upload" label="Evidence of Employment" />
-        <br />
+        {formVisible && (
+          <WorkHistoryForm
+            editIndex={editIndex}
+            institution={institution}
+            buttonText="Create"
+            isLoading={createUpdateWorkHistoryMutation?.isPending}
+            onSubmit={handleCreateUpdateWorkHistory}
+          />
+        )}
 
         <button
-          onClick={handleAddInstitution}
+          onClick={handleAddMore}
           className={styles.addQualification}
         >
           <div>
