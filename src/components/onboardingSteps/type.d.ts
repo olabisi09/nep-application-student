@@ -46,3 +46,21 @@ interface Institution {
   endDate: string;
   upload?: File | null; // If you have an upload field
 }
+
+interface InstitutionResponse {
+  statusCode: number;
+  message: string;
+  data: InstitutionData[];
+}
+
+interface InstitutionData {
+  id: number;
+  applicantId: string;
+  institutionName: string;
+  discipline: string;
+  cgpa: string;
+  startDate: string;
+  endDate: string;
+  certificateUrl: string;
+  isDeleted: boolean;
+}

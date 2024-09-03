@@ -1,12 +1,12 @@
 import { useAtom } from "jotai";
 import { FormikValues, useFormikContext } from "formik";
 
-import { CheckBox, Input, Upload } from "../../custom";
-import styles from "./styles.module.scss";
-import { WorkHistoryAtom } from "../../state";
+import { CheckBox, Input, Upload } from "../../../custom";
+import styles from "../styles.module.scss";
+import { WorkHistoryAtom } from "../../../state";
 
-import { ReactComponent as TrashIcon } from "../../assets/trash.svg";
-import { ReactComponent as EditIcon } from "../../assets/pencil-paper.svg";
+import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
+import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
 
 const WorkHistory = () => {
   const [workHistory, setWorkHistory] = useAtom(WorkHistoryAtom);
