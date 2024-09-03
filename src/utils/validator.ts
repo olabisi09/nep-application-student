@@ -18,4 +18,8 @@ export const validator = {
     .required("confirm password is required")
     .oneOf([ref("password")], "Passwords must match")
     .required("confirm password is required"),
+
+  selectProgram: string().required("Program is required"),
+  selectModeOfStudy: string().required("Mode of Study is required"),
+  selectApplication: string().required("Application Batch is required"),
 };

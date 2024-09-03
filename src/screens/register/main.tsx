@@ -1,11 +1,16 @@
 import { Form, Formik, FormikValues } from "formik";
-import { Button, Card, Input } from "../../custom";
+import { Button, Card, Input, Select } from "../../custom";
 import styles from "./styles.module.scss";
 import { Link, useNavigate } from "react-router-dom";
-import { App } from "antd";
-import { useMutation } from "@tanstack/react-query";
+import { App, Spin } from "antd";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import * as Yup from "yup";
-import { registerUser } from "../../utils/auth_request";
+import {
+  getAllApplicationBatch,
+  getAllModeOfStudy,
+  getAllPrograms,
+  registerUser,
+} from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
 
@@ -29,6 +34,9 @@ const Register = () => {
       phoneNumber: values.phone,
       password: values.password,
       confirmPassword: values.confirmPassword,
+      programId: values.selectProgram,
+      modeOfStudyId: values.selectModeOfStudy,
+      applicationBatchId: values.selectApplication,
     };
     try {
       await registerMutation.mutateAsync(payload, {
@@ -50,6 +58,55 @@ const Register = () => {
     }
   };
 
+  const quaries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-application-batch"],
+        queryFn: getAllApplicationBatch,
+        retry: 1,
+      },
+
+      {
+        queryKey: ["get-mode-of-study"],
+        queryFn: getAllModeOfStudy,
+        retry: 1,
+      },
+      {
+        queryKey: ["get-programs"],
+        queryFn: getAllPrograms,
+        retry: 1,
+      },
+    ],
+  });
+
+  const applicationBatchDataQuery = quaries[0];
+  const modeOfStudyDataQuery = quaries[1];
+  const programDataQuery = quaries[2];
+
+  const applicationBatchData = applicationBatchDataQuery?.data?.data ?? [];
+
+  const modeOfStudyData = modeOfStudyDataQuery?.data?.data ?? [];
+
+  const programData = programDataQuery?.data?.data ?? [];
+
+  const applicationBatchOptions = applicationBatchData?.map((item) => (
+    <option key={item?.id} value={item.id}>
+      {item.batchName}
+    </option>
+  ));
+
+  const modeOfStudyOptions = modeOfStudyData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
+
+  const programOptions = programData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
+
   const validationSchema = Yup.object().shape({
     email: validator.email,
     firstName: validator.firstName,
@@ -57,6 +114,9 @@ const Register = () => {
     phone: validator.phone,
     password: validator.password,
     confirmPassword: validator.confirmPassword,
+    selectProgram: validator.selectProgram,
+    selectModeOfStudy: validator.selectModeOfStudy,
+    selectApplication: validator.selectApplication,
   });
 
   return (
@@ -79,17 +139,27 @@ const Register = () => {
                     lastName: "",
                     password: "",
                     confirmPassword: "",
+                    selectApplication: "",
+                    selectModeOfStudy: "",
+                    selectProgram: "",
                   }}
                   onSubmit={(values, resetForm) => {
                     handleRegister(values);
                   }}
                   enableReinitialize={true}
-                  validationSchema={validationSchema}
-                >
-                  {(props) => {
+                  validationSchema={validationSchema}>
+                  {({ handleChange }) => {
                     return (
                       <Form>
                         <div className={styles.formStyle}>
+                          <Select
+                            name="selectApplication"
+                            placeholder="Select Application Batch"
+                            label="Select Application Batch:"
+                            options={applicationBatchOptions}
+                            onChange={handleChange}
+                          />
+
                           <Input name="firstName" label="First Name:" />
                           <Input name="lastName" label="Last Name:" />
                           <Input name="email" label="Email:" />
@@ -103,6 +173,22 @@ const Register = () => {
                             name="confirmPassword"
                             label="Confirm Password:"
                             type="password"
+                          />
+
+                          <Select
+                            label="Select Mode of Study:"
+                            name="selectModeOfStudy"
+                            placeholder="Select Mode Of Study"
+                            options={modeOfStudyOptions}
+                            onChange={handleChange}
+                          />
+
+                          <Select
+                            label="Select Program:"
+                            name="selectProgram"
+                            placeholder="Select Program"
+                            options={programOptions}
+                            onChange={handleChange}
                           />
                         </div>
 

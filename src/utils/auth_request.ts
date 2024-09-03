@@ -9,3 +9,18 @@ export const loginUser = async (payload: LoginPayload) => {
   return (await api.post(`/Authorization/login`, payload))
     ?.data as LoginResponse;
 };
+
+export const getAllApplicationBatch = async () => {
+  return (await api.get(`/Utilities/Utilities/GetAllApplicationBatch`))
+    .data as applicationBatchResponse;
+};
+
+export const getAllModeOfStudy = async () => {
+  return (await api.get(`/Utilities/Utilities/GetAllModeOfStudy`))
+    ?.data as modeOfStudyResponse;
+};
+
+export const getAllPrograms = async () => {
+  return (await api.get(`/Academics/GetAllProgramAsync`))
+    ?.data as getAllProgramResponse;
+};
