@@ -4,21 +4,22 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./screens/home/main";
 import ClientLayout from "./layouts/clientLayout/clientLayout";
 import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
-import BioData from "./screens/bioData/main";
+import BioData from "./screens/dashboardPages/bioData/main";
 import AuthLayout from "./layouts/authLayout.tsx/authLayout";
 import { routes } from "./routes";
 import { AboutUs, ContactUs, Login, Register, StudentLife } from "./screens";
-import WorkHistory from "./screens/workHistory/main";
-import Institute from "./screens/institute/main";
-import Payments from "./screens/payments/main";
-import Qualification from "./screens/qualification/main";
-import ViewQualification from "./screens/qualification/view";
-import ViewWorkHistory from "./screens/workHistory/view";
-import ViewInstitute from "./screens/institute/view";
+import WorkHistory from "./screens/dashboardPages/workHistory/main";
+import Institute from "./screens/dashboardPages/institute/main";
+import Payments from "./screens/dashboardPages/payments/main";
+import Qualification from "./screens/dashboardPages/qualification/main";
+import ViewQualification from "./screens/dashboardPages/qualification/view";
+import ViewWorkHistory from "./screens/dashboardPages/workHistory/view";
+import ViewInstitute from "./screens/dashboardPages/institute/view";
 
-import Dashboard from "./screens/dashboard/main";
+import Dashboard from "./screens/dashboardPages/dashboard/main";
 import CourseDetails from "./screens/courseDetails/main";
 import Onboarding from "./screens/onboarding/main";
+import LandingPage from "./screens/landingPage/landingPage";
 
 function App() {
   const authRoute = [
@@ -29,6 +30,10 @@ function App() {
     {
       path: routes.auth.register,
       element: <Register />,
+    },
+    {
+      path: routes.auth.landing,
+      element: <LandingPage />,
     },
   ];
 

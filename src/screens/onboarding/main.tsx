@@ -3,17 +3,14 @@ import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
 import { Form, Formik } from "formik";
 import { Button } from "../../custom";
-import PersonalInfo from "../../components/onboardingSteps/personalInfo";
-import { useState } from "react";
-import Qualification from "../../components/onboardingSteps/qualification";
+import { useCallback, useState } from "react";
 import * as Yup from "yup";
-import Institution from "../../components/onboardingSteps/institution";
-import Review from "../../components/onboardingSteps/review";
+import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(4);
+  const [activeStep, setActiveStep] = useState(3);
   const isFinalStep = activeStep === 5;
-  const nextStep = () => setActiveStep((prev) => (prev < 4 ? prev + 1 : prev));
+  const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const validationRules = [
@@ -54,18 +51,24 @@ const Onboarding = () => {
     }),
   ];
 
+  const handlePrevState = useCallback(() => {
+    prevStep();
+  }, []);
+
   const steps = () => {
     switch (activeStep) {
       case 1:
-        return <PersonalInfo />;
+        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
       case 2:
         return <Qualification />;
       case 3:
         return <Institution />;
       case 4:
+        return <WorkHistory />;
+      case 5:
         return <Review />;
       default:
-        return <PersonalInfo />;
+        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
     }
   };
 
@@ -88,7 +91,7 @@ const Onboarding = () => {
         currentStep={activeStep}
       />
       <br />
-      <Formik
+      {/* <Formik
         initialValues={{
           subjects: [
             {
@@ -119,6 +122,9 @@ const Onboarding = () => {
           subject: "",
           grade: "",
           certificate: "",
+          upload: "",
+          company: "",
+          position: "",
         }}
         onSubmit={() => {
           if (isFinalStep) {
@@ -131,18 +137,15 @@ const Onboarding = () => {
         validationSchema={validationRules[activeStep - 1]}
       >
         {() => (
-          <Form>
+          <Form> */}
             <div className={styles.card}>
               {steps()}
               <br />
-              <div className={styles.buttonGroup}>
-                <Button type="button" onClick={prevStep} text="Previous" />
-                <Button type="submit" text="Save & Continue" />
-              </div>
+              
             </div>
-          </Form>
+          {/* </Form>
         )}
-      </Formik>
+      </Formik> */}
     </main>
   );
 };

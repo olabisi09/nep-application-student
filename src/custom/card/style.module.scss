@@ -1,6 +1,10 @@
 .container {
   background-color: var(--color-white);
-  padding: 3rem;
+  padding: 2.5rem;
   border-radius: 0.1rem;
   box-shadow: 0px 4px 15px #00000040;
+
+  @media screen and (min-width: 768px) {
+    padding: 3rem;
+  }
 }

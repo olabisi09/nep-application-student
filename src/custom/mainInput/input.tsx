@@ -36,9 +36,9 @@ const Input: React.FC<ComponentProps> = (props) => {
     case isRow:
       inputClassName = styles.input;
       break;
-    case type === inputType[0]:
-      inputClassName = styles.password;
-      break;
+    // case type === inputType[0]:
+    //   inputClassName = styles.password;
+    //   break;
     // case type === inputType[1]:
     //   inputClassName = styles.textarea;
     //   break;
@@ -51,7 +51,7 @@ const Input: React.FC<ComponentProps> = (props) => {
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={isRow ? styles.loginContainer : ""}>
-          <label>
+          <label className={styles.label}>
             {props.asterisk === true ? (
               <span>
                 {props.label}

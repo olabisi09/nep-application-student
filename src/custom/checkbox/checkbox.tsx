@@ -14,7 +14,7 @@ const Checkbox: React.FC<CheckboxProps & FieldHookConfig<string> & any> = ({
   return (
     <div className={styles.checkAndLabel}>
       <input className={styles.check} {...field} type="checkbox" />
-      <label htmlFor={rest.id || rest.name}>{label}</label>
+      <label htmlFor={rest.id || rest.name} className={styles.label}>{label}</label>
     </div>
   );
 };

@@ -11,10 +11,15 @@ input {
   border: 1px solid #000000b2;
   border-radius: 1rem;
   padding-inline-start: 1rem;
-  margin-block-start: 0.5rem;
-  margin-block-end: 1rem;
-  padding-block: 1.5rem;
-  width: 75%;
+  // padding-block: 1rem;
+  margin-block: 1rem;
+  width: 85%;
+  font-size: 1.4rem;
+
+  @media screen and (min-width: 768px) {
+    padding-block: 1.5rem;
+    width: 75%;
+  }
 }
 
 .inputTwo {
@@ -42,15 +47,19 @@ input:focus-visible {
   min-height: 10rem;
 }
 
-label {
+.label {
   color: var(--color-black);
-  font-size: 1.6rem;
+  font-size: 1.2rem;
   font-weight: 400;
   //   width: 100%;
   margin-bottom: 0px;
   text-align: end !important;
   white-space: nowrap;
   width: 25%;
+
+  @media screen and (min-width: 768px) {
+    font-size: 1.6rem;
+  }
 }
 
 .error {

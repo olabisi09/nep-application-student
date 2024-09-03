@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 2.5rem;
-  row-gap: 2.875rem;
+  row-gap: 2rem;
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
@@ -10,7 +10,22 @@
   }
 }
 
+.noGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-block: 2rem;
+}
+
+.headerSection {
+  padding-inline: 2.813rem;
+  padding-block: 2.125rem;
+}
+
 .section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   padding-inline: 2.813rem;
   padding-block: 2.125rem;
 }
@@ -110,6 +125,7 @@
     text-decoration: underline;
   }
 }
+
 .addQualification {
   border: none;
   outline: none;
@@ -123,7 +139,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #11643C;
+    border: 1px solid #11643c;
     border-radius: 4px;
     width: 2.286rem;
     height: 2.286rem;
@@ -171,7 +187,7 @@
 
 .reviewContainer > div > div:last-child {
   display: flex;
-  gap: 0.5rem;
+  gap: 1rem;
 
   & > div:first-child {
     display: flex;
@@ -183,10 +199,12 @@
 .divider {
   border-color: #000000;
   height: 90%;
+  border-width: 2px;
 }
 
 .dashedDivider {
   border-color: #000000;
+  border-width: 2px !important;
   height: 10%;
 }
 
@@ -217,4 +235,54 @@
 .result > div > div {
   display: flex;
   justify-content: space-between;
+}
+
+.docStyle {
+  display: flex;
+  flex-direction: column;
+
+  & p:first-child,
+  p:nth-of-type(2) {
+    font-weight: 600;
+  }
+
+  & p:first-child {
+    margin-block-end: 1rem;
+  }
+}
+
+.checkbox {
+  width: 5%;
+}
+
+.buttonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2.143rem;
+  padding-inline: 2.813rem;
+
+  & button {
+    width: auto;
+  }
+
+  & button:first-child {
+    color: var(--color-primary);
+    background-color: #fff !important;
+    border: 1px solid var(--color-primary);
+  }
+}
+
+.cancel {
+  padding: 0;
+  color: #000000;
+  width: 0;
+}
+
+.buttonWrapper {
+  display: flex;
+}
+
+.buttonSize {
+ width: 25%;
 }

@@ -9,10 +9,10 @@ const AuthLayout = () => {
       <header className={styles.header}>
         <div>
           <div>
-            <LogoIcon />
-            <h3>
+            <LogoIcon height="70" />
+            <h4>
               KWARARAFA <br /> UNIVERSITY WUKARI
-            </h3>
+            </h4>
           </div>
         </div>
       </header>

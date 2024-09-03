@@ -46,6 +46,9 @@
   @media (min-width: 2000px) {
     padding-inline-start: 15rem;
   }
+  @media (max-width: 540px) {
+    padding-inline: 1.69rem;
+  }
 
   // @media (max-width: 1024px) {
   //   padding-inline-start: 1rem;

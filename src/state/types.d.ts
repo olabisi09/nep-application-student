@@ -1,7 +1,7 @@
 // where all the types and interfaces go...every last one of them!
 interface Subject {
-  subject: string, 
-  grade: string
+  subject: string;
+  grade: string;
 }
 
 interface Qualification {
@@ -12,29 +12,36 @@ interface Qualification {
 }
 
 interface Institution {
-  institution: string,
-  discipline: string,
-  grade: string,
-  startDate: string,
-  endDate: string,
+  institution: string;
+  discipline: string;
+  grade: string;
+  startDate: string;
+  endDate: string;
 }
 
 interface BioData {
-  firstName: string,
-  middleName: string,
-  lastName: string,
-  gender: string,
-  maritalStatus: string,
-  religion: string,
-  dob: string,
-  phoneNumber: string,
-  stateOfOrigin: string,
-  lga: string,
-  email: string,
-  address: string,
-  country: string,
-  city: string,
-  zipCode: string,
-  disability: string,
-  description: string,
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  gender: string;
+  maritalStatus: string;
+  religion: string;
+  dob: string;
+  phoneNumber: string;
+  stateOfOrigin: string;
+  lga: string;
+  email: string;
+  address: string;
+  country: string;
+  city: string;
+  zipCode: string;
+  disability: string;
+  description: string;
+}
+
+interface WorkHistory {
+  company: string;
+  position: string;
+  startDate: string;
+  endDate: string;
 }
