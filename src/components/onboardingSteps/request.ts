@@ -2,9 +2,13 @@ import api from "../../utils/api";
 
 export const createUpdatePersonalInfo = async (payload: FormData) => {
   return (
-    await api.post("/studentlife/CreateUpdatePersonalInfo", payload, {
-      headers: { "Content-Type": "multipart/form-data" },
-    })
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdatePersonalInfo",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
   )?.data as Response;
 };
 
@@ -25,8 +29,20 @@ export const getAllMaritalStatus = async () => {
 
 export const createUpdateInstitution = async (payload: FormData) => {
   return (
-    await api.post("/studentlife/CreateUpdateInstitution", payload, {
-      headers: { "Content-Type": "multipart/form-data" },
-    })
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdateInstitution",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
   )?.data as Response;
+};
+
+export const getInstitutionByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetInstitutionByApplicantId?Id=${id}`
+    )
+  )?.data as InstitutionResponse;
 };

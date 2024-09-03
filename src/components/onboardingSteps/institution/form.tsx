@@ -1,23 +1,43 @@
 import { Form, Formik } from "formik";
 import { Button, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
+import { ReactComponent as Image } from "../../../assets/image.svg";
 
 interface ComponentProps {
-  editIndex: number;
+  editIndex: number | null;
   institution: Institution[];
   isLoading: boolean;
-  onSubmit: (values: Institution) => void
+  buttonText: string;
+  certificateUrl?: string;
+  onSubmit: (values: Institution) => void;
 }
 
-const InstitutionForm: FC<ComponentProps> = ({ editIndex, institution, isLoading, onSubmit }) => {
+const InstitutionForm: FC<ComponentProps> = ({
+  buttonText,
+  certificateUrl,
+  editIndex,
+  institution,
+  isLoading,
+  onSubmit,
+}) => {
+  const [imageUrl, setImageUrl] = useState("");
+
+  useEffect(() => {
+    setImageUrl(certificateUrl ?? "");
+  }, [certificateUrl]);
+
+  const handleRemoveImageUrl = () => {
+    setImageUrl("");
+  };
+
   return (
     <Formik<Institution>
       initialValues={
         editIndex !== null
           ? institution[editIndex]
           : {
-              institution: "Jimi" ?? "",
+              institution: "",
               discipline: "",
               grade: "",
               startDate: "",
@@ -30,8 +50,6 @@ const InstitutionForm: FC<ComponentProps> = ({ editIndex, institution, isLoading
       }}
     >
       {({ setFieldValue, values }) => {
-        console.log(values);
-
         return (
           <Form>
             <Input
@@ -62,24 +80,41 @@ const InstitutionForm: FC<ComponentProps> = ({ editIndex, institution, isLoading
             </section>
 
             <br />
-            <Upload
-              name="upload"
-              label="Upload Certificate"
-              fileName={values.upload ? values.upload.name : ""}
-              onChange={(e) => {
-                const file = e.target.files;
-                if (file) {
-                  setFieldValue("upload", file[0]);
-                }
-              }}
-            />
+
+            {certificateUrl ? (
+              <div className="small-gap">
+                <Image />
+                <span>{imageUrl}</span>
+                <Button
+                  onClick={handleRemoveImageUrl}
+                  text="x"
+                  className={styles.cancel}
+                />
+              </div>
+            ) : (
+              <Upload
+                name="upload"
+                label="Upload Certificate"
+                fileName={values.upload ? values.upload.name : ""}
+                onChange={(e) => {
+                  const file = e.target.files;
+                  if (file) {
+                    setFieldValue("upload", file[0]);
+                  }
+                }}
+              />
+            )}
+
             <br />
 
-            <Button
-              type="submit"
-              text={editIndex !== null ? "Update" : "Create"}
-              isLoading={isLoading}
-            />
+            <div className={styles.buttonWrapper}>
+              <Button
+                type="submit"
+                text={buttonText}
+                isLoading={isLoading}
+                className={styles.buttonSize}
+              />
+            </div>
           </Form>
         );
       }}
