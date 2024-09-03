@@ -39,17 +39,15 @@ interface MaritalStatus {
 }
 
 interface Institution {
-  institution: string;
+  institutionName: string;
   discipline: string;
-  grade: string;
+  cgpa: string;
   startDate: string;
   endDate: string;
   upload?: File | null; // If you have an upload field
 }
 
-interface InstitutionResponse {
-  statusCode: number;
-  message: string;
+interface InstitutionResponse extends Response {
   data: InstitutionData[];
 }
 
@@ -68,11 +66,21 @@ interface InstitutionData {
 interface WorkHistory {
   company: string;
   position: string;
+  currentJob: boolean;
   startDate: string;
   endDate: string;
+  upload: File | null;
 }
 
-interface RootObject {
+interface WorkHistoryResponse extends Response {
+  data: WorkHistoryData[];
+}
+
+interface WorkHistoryByIdResponse extends Response {
+  data: WorkHistoryData;
+}
+
+interface WorkHistoryData {
   id: number;
   applicantId: string;
   companyName: string;

@@ -14,9 +14,9 @@ export const routes = {
   dashboard: {
     bioData: "/bio-data",
     workHistory: "/work-history",
-    viewWorkHistory: "/view-work-history",
+    viewWorkHistory: "/view-work-history/:id",
     institute: "/institute",
-    viewInstitute: "/view-institute",
+    viewInstitute: "/view-institute/:id",
     payments: "/payments",
     qualification: "/qualification",
     viewQualification: "/view-qualification",

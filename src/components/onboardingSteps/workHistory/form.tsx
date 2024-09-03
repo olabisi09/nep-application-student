@@ -6,18 +6,18 @@ import { ReactComponent as Image } from "../../../assets/image.svg";
 
 interface ComponentProps {
   editIndex: number | null;
-  institution: Institution[];
+  workHistory: WorkHistory[];
   isLoading: boolean;
   buttonText: string;
   certificateUrl?: string;
-  onSubmit: (values: FormikValues) => void;
+  onSubmit: (values: WorkHistory) => void;
 }
 
 const WorkHistoryForm: FC<ComponentProps> = ({
   buttonText,
   certificateUrl,
   editIndex,
-  institution,
+  workHistory,
   isLoading,
   onSubmit,
 }) => {
@@ -32,14 +32,14 @@ const WorkHistoryForm: FC<ComponentProps> = ({
   };
 
   return (
-    <Formik
-      initialValues={{
+    <Formik<WorkHistory>
+      initialValues={editIndex !== null ? workHistory[editIndex] : {
         company: "",
         position: "",
-        currentJob: "",
+        currentJob: false,
         startDate: "",
         endDate: "",
-        upload: File,
+        upload: null,
       }}
       onSubmit={(values) => {
         onSubmit(values);
@@ -56,8 +56,9 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                 label="Company"
                 placeholder="Enter company"
               />
+
               <div className={styles.checkbox}>
-                <CheckBox name="currentJob" label="Current Job" />
+                <CheckBox name="currentJob" label="Current Job" isChecked={values.currentJob} />
               </div>
             </div>
 

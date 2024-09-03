@@ -6,7 +6,7 @@ import { ReactComponent as Image } from "../../../assets/image.svg";
 
 interface ComponentProps {
   editIndex: number | null;
-  institution: Institution[];
+  institution?: Institution[];
   isLoading: boolean;
   buttonText: string;
   certificateUrl?: string;
@@ -34,12 +34,12 @@ const InstitutionForm: FC<ComponentProps> = ({
   return (
     <Formik<Institution>
       initialValues={
-        editIndex !== null
+        editIndex !== null && institution
           ? institution[editIndex]
           : {
-              institution: "",
+              institutionName: "",
               discipline: "",
-              grade: "",
+              cgpa: "",
               startDate: "",
               endDate: "",
               upload: null,
@@ -53,7 +53,7 @@ const InstitutionForm: FC<ComponentProps> = ({
         return (
           <Form>
             <Input
-              name="institution"
+              name="institutionName"
               label="Institution attended"
               placeholder="Enter institution"
             />
@@ -62,7 +62,7 @@ const InstitutionForm: FC<ComponentProps> = ({
               label="Discipline"
               placeholder="Enter discipline"
             />
-            <Input name="grade" label="CGPA" placeholder="Enter CGPA" />
+            <Input name="cgpa" label="CGPA" placeholder="Enter CGPA" />
 
             <section className={styles.grid}>
               <Input
@@ -71,6 +71,7 @@ const InstitutionForm: FC<ComponentProps> = ({
                 label="Start Date"
                 placeholder="Enter date"
               />
+
               <Input
                 name="endDate"
                 type="date"

@@ -10,7 +10,7 @@ import {
   getAllMaritalStatus,
   getCountries,
   getStateByCountryId,
-} from "./request";
+} from "../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
 import { App } from "antd";

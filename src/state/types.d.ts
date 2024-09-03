@@ -12,9 +12,9 @@ interface Qualification {
 }
 
 interface Institution {
-  institution: string;
+  institutionName: string;
   discipline: string;
-  grade: string;
+  cgpa: string;
   startDate: string;
   endDate: string;
 }

@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
   getInstitutionByApplicantId,
-} from "../request";
+} from "../../../utils/request";
 import { userAtom } from "../../../utils/store";
 import { App, Spin } from "antd";
 import InstitutionForm from "./form";
@@ -15,7 +15,6 @@ import { format } from "date-fns";
 
 const Institution = () => {
   const user = useAtomValue(userAtom);
-  // const [institution, setInstitution] = useAtom(institutionAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
@@ -33,7 +32,7 @@ const Institution = () => {
     return data?.data ?? [];
   }, [data?.data]);
 
-  const [formVisible, setFormVisible] = useState(institutionData.length === 0);
+  const [formVisible, setFormVisible] = useState(institutionData?.length === 0);
 
   useEffect(() => {
     if (institutionData?.length === 0) {
@@ -54,36 +53,23 @@ const Institution = () => {
 
   const institution = institutionData?.map((item) => {
     return {
-      institution: item?.institutionName,
+      institutionName: item?.institutionName,
       discipline: item?.discipline,
-      grade: item?.cgpa,
+      cgpa: item?.cgpa,
       startDate: formatDate(item?.startDate),
       endDate: formatDate(item?.endDate),
       upload: null,
     };
   });
 
-  // const handleAddInstitution = (values: Institution) => {
-  //   const updatedInstitutions: Institution[] = [...institution];
-  //   if (editIndex !== null) {
-  //     updatedInstitutions[editIndex] = values;
-  //   } else {
-  //     updatedInstitutions.push(values);
-  //   }
-
-  //   setInstitution(updatedInstitutions);
-  //   setFormVisible(false);
-  //   setEditIndex(null);
-  // };
-
   const handleCreateUpdateInstitution = async (values: Institution) => {
     const formData = new FormData();
 
     formData.append("Id", activeInstitutionId.toString());
     formData.append("ApplicantId", user.applicantId);
-    formData.append("InstitutionName", values.institution);
+    formData.append("InstitutionName", values.institutionName);
     formData.append("Discipline", values.discipline);
-    formData.append("CGPA", values.grade);
+    formData.append("CGPA", values.cgpa);
     formData.append("StartDate", values.startDate);
     formData.append("EndDate", values.endDate);
     if (values.upload) {
@@ -99,7 +85,6 @@ const Institution = () => {
           });
 
           queryClient.refetchQueries({ queryKey: ["get-institution"]})
-          // handleAddInstitution(values);
         },
       });
     } catch (error: any) {

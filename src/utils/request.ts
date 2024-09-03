@@ -1,4 +1,4 @@
-import api from "../../utils/api";
+import api from "./api";
 
 export const createUpdatePersonalInfo = async (payload: FormData) => {
   return (
@@ -52,7 +52,7 @@ export const getWorkHistoryByApplicantId = async (id: string) => {
     await api.get(
       `/StudentInfo/StudentInfo/GetWorkHistoryByApplicantId?Id=${id}`
     )
-  )?.data as InstitutionResponse;
+  )?.data as WorkHistoryResponse;
 };
 
 export const createUpdateWorkHistory = async (payload: FormData) => {
@@ -65,4 +65,20 @@ export const createUpdateWorkHistory = async (payload: FormData) => {
       }
     )
   )?.data as Response;
+};
+
+export const getInstitutionById = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetInstitutionById?Id=${id}`
+    )
+  )?.data as InstitutionByIdResponse;
+};
+
+export const getWorkHistoryById = async (id: number) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetWorkHistoryById?Id=${id}`
+    )
+  )?.data as WorkHistoryByIdResponse;
 };
