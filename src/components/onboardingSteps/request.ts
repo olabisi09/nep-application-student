@@ -46,3 +46,23 @@ export const getInstitutionByApplicantId = async (id: string) => {
     )
   )?.data as InstitutionResponse;
 };
+
+export const getWorkHistoryByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetWorkHistoryByApplicantId?Id=${id}`
+    )
+  )?.data as InstitutionResponse;
+};
+
+export const createUpdateWorkHistory = async (payload: FormData) => {
+  return (
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdateWorkHistory",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
+  )?.data as Response;
+};

@@ -64,3 +64,22 @@ interface InstitutionData {
   certificateUrl: string;
   isDeleted: boolean;
 }
+
+interface WorkHistory {
+  company: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+}
+
+interface RootObject {
+  id: number;
+  applicantId: string;
+  companyName: string;
+  position: string;
+  startDate: string;
+  endDate: string;
+  isCurrentJob: boolean;
+  employmentUrl: string;
+  isDeleted: boolean;
+}
