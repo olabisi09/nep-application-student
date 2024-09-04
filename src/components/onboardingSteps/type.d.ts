@@ -83,3 +83,21 @@ interface RootObject {
   employmentUrl: string;
   isDeleted: boolean;
 }
+
+interface DisabilityResponse extends Response  {
+  data: DisabilityData[];
+}
+
+interface getDisability {
+  id: number;
+  name: string;
+  isActive: boolean;
+}
+
+interface ReligionResponse{
+
+}
+
+interface getReligion{
+  
+}

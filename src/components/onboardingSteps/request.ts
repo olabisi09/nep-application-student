@@ -66,3 +66,14 @@ export const createUpdateWorkHistory = async (payload: FormData) => {
     )
   )?.data as Response;
 };
+
+
+export const getAllDisability = async () => {
+  return (await api.get(`/Utilities/Utilities/GetAllDisability`))
+    ?.data as DisabilityResponse;
+};
+
+// export const getAllReligion = async () => {
+//   return (await api.get(``))
+//     ?.data as ReligionResponse;
+// };

@@ -14,7 +14,7 @@ import {
 } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(4);
+  const [activeStep, setActiveStep] = useState(1);
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
