@@ -94,3 +94,17 @@ export const deleteInstitution = async (id: number) => {
     await api.delete(`/StudentInfo/StudentInfo/DeleteInstitution?Id=${id}`)
   )?.data as Response;
 };
+
+export const getAllDisability = async () => {
+  return (await api.get(`/Utilities/Utilities/GetAllDisability`))
+    ?.data as DisabilityResponse;
+};
+
+export const getAllReligion = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllReligion"))
+    ?.data as ReligionResponse;
+};
+
+export const getDashboardStatus = async (id: string) => {
+  return (await api.get(`/StudentInfo/StudentInfo/Dashboard?Id=${id}`))?.data as DashboardStatusResponse
+};

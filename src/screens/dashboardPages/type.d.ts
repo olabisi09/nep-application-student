@@ -26,3 +26,14 @@ interface InstitutionData {
   certificateUrl: string;
   isDeleted: boolean;
 }
+
+interface DashboardStatusResponse extends Response {
+  data: DashboardStatus;
+}
+
+interface DashboardStatus {
+  isPersonalInfoSubmitted: boolean;
+  isQualificationSubmitted: boolean;
+  isInstitutionSubmitted: boolean;
+  isWorkHistorySubmitted: boolean;
+}

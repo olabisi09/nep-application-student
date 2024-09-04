@@ -1,6 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
+  gap: 0rem;
 }
 
 .select {
@@ -11,7 +12,7 @@
   padding-inline-end: 2rem;
   padding-block: 1rem;
   font-size: 1.4rem;
-  margin-block: 1rem;
+  margin-block: 0rem;
 
   @media screen and (min-width: 768px) {
     padding-block: 1.5rem;

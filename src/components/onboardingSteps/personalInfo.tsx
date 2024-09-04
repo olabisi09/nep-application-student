@@ -7,13 +7,16 @@ import React, { FC, useRef, useState } from "react";
 import { useMutation, useQueries } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
+  getAllDisability,
   getAllMaritalStatus,
+  getAllReligion,
   getCountries,
   getStateByCountryId,
 } from "../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
 import { App } from "antd";
+import { log } from "console";
 
 interface ComponentProps {
   onPrevClick: () => void;
@@ -38,16 +41,23 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
         enabled: !!countryId,
       },
       { queryKey: ["get-marital-status"], queryFn: getAllMaritalStatus },
+
+      { queryKey: ["get-disability"], queryFn: getAllDisability },
+      { queryKey: ["get-religion"], queryFn: getAllReligion },
     ],
   });
 
   const countriesQuery = queries[0];
   const stateQuery = queries[1];
   const maritalStatusQuery = queries[2];
+  const disabilityQuery = queries[3];
+  const religionQuery = queries[4];
 
   const countryData = countriesQuery?.data?.data ?? [];
   const stateData = stateQuery?.data?.data ?? [];
   const maritalStatusData = maritalStatusQuery?.data?.data ?? [];
+  const disabilityData = disabilityQuery?.data?.data ?? [];
+  const religionData = religionQuery?.data?.data ?? [];
 
   const createUpdatePersonalInfoMutation = useMutation({
     mutationFn: createUpdatePersonalInfo,
@@ -60,22 +70,23 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
   const handlePersonalInfo = async (values: FormikValues) => {
     const formData = new FormData();
 
-    formData.append("Id", "");
+    formData.append("Id", "0");
     formData.append("ApplicantId", user?.applicantId);
     formData.append("FName", values.firstName);
-    formData.append("MNane", values.middleName);
+    formData.append("MName", values.middleName);
     formData.append("LName", values.lastName);
-    formData.append("Gender", values.gender);
-    formData.append("MaritalStatus", values.maritalStatus);
-    formData.append("Religion", values.religion);
+    formData.append("GenderId", values.gender);
+    formData.append("MaritalStatusId", values.maritalStatus);
+    formData.append("ReligionId", values.religion);
     formData.append("PhoneNo", values.phoneNumber);
     formData.append("DateOfBirth", values.dob);
-    formData.append("LGA", values.lga);
-    formData.append("StateOfOrigin", stateName);
+    formData.append("CountryId", values.country);
+    formData.append("LGAId", values.lga);
+    formData.append("StateOfOriginId", values.stateOfOrigin);
     formData.append("Address", values.address);
     formData.append("Email", values.email);
     formData.append("ZipCode", values.zipCode);
-    formData.append("Disability", values.disability);
+    formData.append("DisabilityId", values.disability);
     formData.append("DescribeDisability", values.description);
     if (uploadedImage) {
       formData.append("Image", uploadedImage);
@@ -124,7 +135,7 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
   ));
 
   const maritalStatusOptions = maritalStatusData?.map((item) => (
-    <option key={item?.id} value={item?.statusName}>
+    <option key={item?.id} value={item?.id}>
       {item?.statusName}
     </option>
   ));
@@ -132,6 +143,18 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
   const findCountrySelected = countryData?.find(
     (item) => item?.id === countryId
   );
+
+  const disabilityOptions = disabilityData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
+
+  const religionOptions = religionData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
 
   return (
     <>
@@ -206,6 +229,7 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
           }}
         >
           {({ handleChange, setFieldValue, values }) => {
+            console.log(values);
             return (
               <Form>
                 <section className={styles.grid}>
@@ -249,10 +273,15 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
                       setFieldValue("maritalStatus", e.target.value);
                     }}
                   />
-                  <Input
+                  <Select
                     name="religion"
                     label="Religion"
                     placeholder="Religion"
+                    options={religionOptions}
+                    onChange={(e) => {
+                      handleChange(e);
+                      setFieldValue("religion", e.target.value);
+                    }}
                   />
 
                   <Input
@@ -308,10 +337,16 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
                     label="Zip Code"
                     placeholder="Enter zip code"
                   />
-                  <Input
+                  <Select
                     name="disability"
                     label="Disability"
                     placeholder="Enter disability"
+                    options={disabilityOptions}
+                    onChange={(e) => {
+                      handleChange(e);
+                      setFieldValue("disability", e.target.value);
+                      setStateId(parseInt(e.target.value));
+                    }}
                   />
                 </section>
 

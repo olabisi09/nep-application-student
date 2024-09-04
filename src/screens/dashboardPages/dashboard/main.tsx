@@ -1,23 +1,67 @@
+import { useQuery } from "@tanstack/react-query";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "./styles.module.scss";
+import { getDashboardStatus } from "../../../utils/request";
+import { useAtomValue } from "jotai";
+import { userAtom } from "../../../utils/store";
 
 const Dashboard = () => {
+  const user = useAtomValue(userAtom);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["dashboard-status"],
+    queryFn: () => getDashboardStatus(user?.applicantId),
+  });
+
+  const dashboardData = data?.data ?? ({} as DashboardStatus);
+
+  const getStatus = (status: boolean) => {
+    if (status) {
+      return "Completed";
+    } else {
+      return "Pending";
+    }
+  };
+
+  const displayStyle = (status: boolean) => {
+    if (status) {
+      return styles.completed;
+    } else {
+      return styles.pending;
+    }
+  };
+
   return (
     <>
-      <PageLayout
-        heading="Dashboard">
+      <PageLayout heading="Dashboard">
         <div className={styles.rectangle}>
           <p>Bio-data</p>
-          <p className={styles.pending}>Pending</p>
+          <p className={displayStyle(dashboardData?.isPersonalInfoSubmitted)}>
+            {getStatus(dashboardData?.isPersonalInfoSubmitted)}
+          </p>
         </div>
+
         <div className={styles.rectangle}>
           <p>Institution</p>
-          <p className={styles.completed}>Completed</p>
+          <p className={displayStyle(dashboardData?.isInstitutionSubmitted)}>
+            {getStatus(dashboardData?.isInstitutionSubmitted)}
+          </p>
         </div>
+
+        <div className={styles.rectangle}>
+          <p>Qualification</p>
+          <p className={displayStyle(dashboardData?.isQualificationSubmitted)}>
+            {getStatus(dashboardData?.isQualificationSubmitted)}
+          </p>
+        </div>
+
         <div className={styles.rectangle}>
           <p>Work History</p>
-          <p className={styles.pending}>Pending</p>
+          <p className={displayStyle(dashboardData?.isWorkHistorySubmitted)}>
+            {getStatus(dashboardData?.isWorkHistorySubmitted)}
+          </p>
         </div>
+
         <div className={styles.rectangle}>
           <p>Payments</p>
           <p className={styles.completed}>Completed</p>

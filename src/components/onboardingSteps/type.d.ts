@@ -91,3 +91,23 @@ interface WorkHistoryData {
   employmentUrl: string;
   isDeleted: boolean;
 }
+
+interface DisabilityResponse extends Response {
+  data: DisabilityData[];
+}
+
+interface getDisability {
+  id: number;
+  name: string;
+  isActive: boolean;
+}
+
+interface ReligionResponse extends Response {
+  data: Religion[];
+}
+
+interface Religion {
+  id: number;
+  name: string;
+  isActive: boolean;
+}
