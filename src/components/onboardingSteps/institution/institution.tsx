@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
+  deleteInstitution,
   getInstitutionByApplicantId,
 } from "../../../utils/request";
 import { userAtom } from "../../../utils/store";
@@ -42,6 +43,10 @@ const Institution = () => {
 
   const createUpdateInstitutionMutation = useMutation({
     mutationFn: createUpdateInstitution,
+  });
+
+  const deleteInstitutionMutation = useMutation({
+    mutationFn: deleteInstitution,
   });
 
   const formatDate = (date: string) => {
@@ -84,7 +89,27 @@ const Institution = () => {
             description: data?.message,
           });
 
-          queryClient.refetchQueries({ queryKey: ["get-institution"]})
+          queryClient.refetchQueries({ queryKey: ["get-institution"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteInstitution = async (id: number) => {
+    try {
+      await deleteInstitutionMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-institution"] });
         },
       });
     } catch (error: any) {
@@ -140,7 +165,11 @@ const Institution = () => {
                   <Edit />
                 </button>
 
-                <button type="button" className={styles.transparentBtn}>
+                <button
+                  type="button"
+                  className={styles.transparentBtn}
+                  onClick={() => handleDeleteInstitution(item?.id)}
+                >
                   <Trash />
                 </button>
               </div>

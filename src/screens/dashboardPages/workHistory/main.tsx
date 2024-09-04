@@ -16,6 +16,7 @@ import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateWorkHistory,
+  deleteWorkHistory,
   getWorkHistoryByApplicantId,
 } from "../../../utils/request";
 import { useAtomValue } from "jotai";
@@ -45,6 +46,10 @@ const WorkHistory = () => {
     mutationFn: createUpdateWorkHistory,
   });
 
+  const deleteWorkHistoryMutation = useMutation({
+    mutationFn: deleteWorkHistory,
+  });
+
   const handleCreateUpdateWorkHistory = async (values: WorkHistory) => {
     const formData = new FormData();
 
@@ -61,6 +66,27 @@ const WorkHistory = () => {
 
     try {
       await createUpdateWorkHistoryMutation.mutateAsync(formData, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          setShowModal(false);
+          queryClient.refetchQueries({ queryKey: ["get-work-history"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteWorkHistory = async (id: number) => {
+    try {
+      await deleteWorkHistoryMutation.mutateAsync(id, {
         onSuccess: (data) => {
           notification.success({
             message: "Success",
@@ -127,7 +153,8 @@ const WorkHistory = () => {
                 }}
                 style={{ marginInlineEnd: "1rem" }}
               />
-              <Delete />
+
+              <Delete onClick={() => handleDeleteWorkHistory(record?.id)} />
             </>
           }
         </span>

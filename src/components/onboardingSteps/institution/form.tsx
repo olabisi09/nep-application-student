@@ -3,6 +3,8 @@ import { Button, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
 import { FC, useEffect, useState } from "react";
 import { ReactComponent as Image } from "../../../assets/image.svg";
+import { object } from "yup";
+import { validator } from "../../../utils/validator";
 
 interface ComponentProps {
   editIndex: number | null;
@@ -31,6 +33,15 @@ const InstitutionForm: FC<ComponentProps> = ({
     setImageUrl("");
   };
 
+  const validationSchema = object().shape({
+    institutionName: validator.institutionName,
+    discipline: validator.discipline,
+    cgpa: validator.cgpa,
+    startDate: validator.startDate,
+    endDate: validator.endDate,
+    upload: validator.upload,
+  })
+
   return (
     <Formik<Institution>
       initialValues={
@@ -45,6 +56,7 @@ const InstitutionForm: FC<ComponentProps> = ({
               upload: null,
             }
       }
+      validationSchema={validationSchema}
       onSubmit={(values) => {
         onSubmit(values);
       }}
@@ -62,7 +74,7 @@ const InstitutionForm: FC<ComponentProps> = ({
               label="Discipline"
               placeholder="Enter discipline"
             />
-            <Input name="cgpa" label="CGPA" placeholder="Enter CGPA" />
+            <Input type="number" name="cgpa" label="CGPA" placeholder="Enter CGPA" />
 
             <section className={styles.grid}>
               <Input

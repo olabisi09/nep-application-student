@@ -3,6 +3,8 @@ import { Button, CheckBox, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
 import { FC, useEffect, useState } from "react";
 import { ReactComponent as Image } from "../../../assets/image.svg";
+import { object } from "yup";
+import { validator } from "../../../utils/validator";
 
 interface ComponentProps {
   editIndex: number | null;
@@ -31,6 +33,14 @@ const WorkHistoryForm: FC<ComponentProps> = ({
     setImageUrl("");
   };
 
+  const validationSchema = object().shape({
+    company: validator.company,
+    position: validator.position,
+    startDate: validator.startDate,
+    endDate: validator.endDate,
+    upload: validator.upload,
+  })
+
   return (
     <Formik<WorkHistory>
       initialValues={editIndex !== null ? workHistory[editIndex] : {
@@ -41,6 +51,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
         endDate: "",
         upload: null,
       }}
+      validationSchema={validationSchema}
       onSubmit={(values) => {
         onSubmit(values);
       }}

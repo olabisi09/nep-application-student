@@ -1,4 +1,19 @@
-import { ref, string } from "yup";
+import { addMethod, date, mixed, number, ref, string } from "yup";
+
+addMethod(date, "beforeOrEqualTo", function (ref, message) {
+  return this.test("beforeOrEqualTo", message, function (value) {
+    const { path, createError } = this;
+    return (
+      !value ||
+      !ref ||
+      new Date(value) <= new Date(ref) ||
+      createError({
+        path,
+        message: message || `Date must be before or equal to ${ref}`,
+      })
+    );
+  });
+});
 
 export const validator = {
   email: string()
@@ -22,4 +37,42 @@ export const validator = {
   selectProgram: string().required("Program is required"),
   selectModeOfStudy: string().required("Mode of Study is required"),
   selectApplication: string().required("Application Batch is required"),
+
+  institutionName: string().required("Institution name is required"),
+  discipline: string().required("Discipline is required"),
+  position: string().required("position is required"),
+  company: string().required("Company name is required"),
+  cgpa: number().required("CGPA is required"),
+  startDate: date()
+    .required("Start date is required")
+    .max(new Date(), "Start date cannot be in the future")
+    .test(
+      "startDateBeforeEndDate",
+      "Start date cannot be after end date",
+      function (value) {
+        const { endDate } = this.parent;
+        return !endDate || new Date(value) <= new Date(endDate);
+      }
+    ),
+  endDate: date()
+    .required("End date is required")
+    .max(new Date(), "End date cannot be in the future")
+    .test(
+      "endDateAfterStartDate",
+      "End date cannot be before start date",
+      function (value) {
+        const { startDate } = this.parent;
+        return !startDate || new Date(value) >= new Date(startDate);
+      }
+    ),
+  upload: mixed()
+    .notRequired()
+    .test("is-pdf", "File must be a PDF", (value: any) => {
+      if (value && value instanceof File && value.name) {
+        const supportedFormats = ["pdf"];
+        const fileExtension = value.name && value?.name?.split(".")?.pop()?.toLowerCase();
+        return supportedFormats.includes(fileExtension ?? '');
+      }
+      return true;
+    }),
 };

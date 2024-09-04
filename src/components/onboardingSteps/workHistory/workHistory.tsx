@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
 import {
   createUpdateWorkHistory,
+  deleteWorkHistory,
   getWorkHistoryByApplicantId,
 } from "../../../utils/request";
 import { format } from "date-fns";
@@ -42,6 +43,10 @@ const WorkHistory = () => {
 
   const createUpdateWorkHistoryMutation = useMutation({
     mutationFn: createUpdateWorkHistory,
+  });
+
+  const deleteWorkHistoryMutation = useMutation({
+    mutationFn: deleteWorkHistory,
   });
 
   const formatDate = (date: string) => {
@@ -85,6 +90,26 @@ const WorkHistory = () => {
           });
 
           setFormVisible(false);
+          queryClient.refetchQueries({ queryKey: ["get-work-history"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteWorkHistory = async (id: number) => {
+    try {
+      await deleteWorkHistoryMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
           queryClient.refetchQueries({ queryKey: ["get-work-history"] });
         },
       });
@@ -140,7 +165,11 @@ const WorkHistory = () => {
                   <EditIcon />
                 </button>
 
-                <button type="button" className={styles.transparentBtn}>
+                <button
+                  type="button"
+                  className={styles.transparentBtn}
+                  onClick={() => handleDeleteWorkHistory(item?.id)}
+                >
                   <TrashIcon />
                 </button>
               </div>

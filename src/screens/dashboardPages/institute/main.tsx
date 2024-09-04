@@ -1,6 +1,5 @@
 import Button from "../../../custom/button/button";
 import { ReactComponent as Add } from "../../../assets/Plus Math.svg";
-import { ReactComponent as Back } from "../../../assets/Left.svg";
 import { ReactComponent as Delete } from "../../../assets/deleteIcon.svg";
 import { ReactComponent as View } from "../../../assets/view.svg";
 import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
@@ -8,13 +7,12 @@ import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "../dashboardPage.module.scss";
 import { App, Modal, Spin, Table } from "antd";
-import { data } from "../payments/data";
-import FilterSelect from "../../../custom/filterSelect/filterSelect";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
+  deleteInstitution,
   getInstitutionByApplicantId,
 } from "../../../utils/request";
 import { useAtomValue } from "jotai";
@@ -41,6 +39,10 @@ const Institute = () => {
     mutationFn: createUpdateInstitution,
   });
 
+  const deleteInstitutionMutation = useMutation({
+    mutationFn: deleteInstitution,
+  });
+
   const handleCreateUpdateInstitution = async (values: Institution) => {
     const formData = new FormData();
 
@@ -65,6 +67,26 @@ const Institute = () => {
 
           queryClient.refetchQueries({ queryKey: ["get-institution"] });
           setShowModal(false);
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteInstitution = async (id: number) => {
+    try {
+      await deleteInstitutionMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-institution"] });
         },
       });
     } catch (error: any) {
@@ -128,7 +150,8 @@ const Institute = () => {
                 }}
                 style={{ marginInlineEnd: "1rem" }}
               />
-              <Delete />
+
+              <Delete onClick={() => handleDeleteInstitution(record?.id)} />
             </>
           }
         </span>
@@ -191,7 +214,7 @@ const Institute = () => {
           <hr />
 
           <br />
-          
+
           <InstitutionForm
             editIndex={null}
             isLoading={createUpdateInstitutionMutation?.isPending}

@@ -82,3 +82,15 @@ export const getWorkHistoryById = async (id: number) => {
     )
   )?.data as WorkHistoryByIdResponse;
 };
+
+export const deleteWorkHistory = async (id: number) => {
+  return (
+    await api.delete(`/StudentInfo/StudentInfo/DeleteWorkHistory?Id=${id}`)
+  )?.data as Response;
+};
+
+export const deleteInstitution = async (id: number) => {
+  return (
+    await api.delete(`/StudentInfo/StudentInfo/DeleteInstitution?Id=${id}`)
+  )?.data as Response;
+};
