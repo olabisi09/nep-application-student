@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { ReactComponent as KwarafaLogo } from "../../assets/logo.svg";
 import { ReactComponent as BioData } from "../../assets/biodata.svg";
 import { ReactComponent as Institute } from "../../assets/institute.svg";
@@ -7,10 +7,19 @@ import { ReactComponent as Payments } from "../../assets/payment.svg";
 import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
 import styles from "./dashboardLayout.module.scss";
-// import { logout } from "../utils/logout";
-// import { useAtomValue } from "jotai";
+import { useResetAtom } from "jotai/utils";
+import { userAtom } from "../../utils/store";
 
 const Sidebar = () => {
+  const resetUser = useResetAtom(userAtom);
+  const navigate = useNavigate();
+
+  const handleUserSignOut = () => {
+    resetUser();
+    localStorage.removeItem("student-info");
+    navigate("/");
+  };
+
   return (
     <>
       <div className={styles.wrapper}>
@@ -22,7 +31,7 @@ const Sidebar = () => {
         </span>
       </div>
       <nav className={styles.sidebarNav}>
-      <NavLink
+        <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/dashboard"}
         >
@@ -79,18 +88,13 @@ const Sidebar = () => {
           Payments
         </NavLink>
 
-        <NavLink
-          className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          to={""}
-          // onClick={logout}
-          style={{ marginBlockStart: "10rem" }}
-        >
+        <span className={styles.logout} onClick={handleUserSignOut}>
           <span>
             {" "}
             <Logout />
           </span>
           Logout
-        </NavLink>
+        </span>
       </nav>
     </>
   );

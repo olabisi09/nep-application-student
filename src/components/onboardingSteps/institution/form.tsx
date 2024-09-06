@@ -3,10 +3,12 @@ import { Button, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
 import { FC, useEffect, useState } from "react";
 import { ReactComponent as Image } from "../../../assets/image.svg";
+import { object } from "yup";
+import { validator } from "../../../utils/validator";
 
 interface ComponentProps {
   editIndex: number | null;
-  institution: Institution[];
+  institution?: Institution[];
   isLoading: boolean;
   buttonText: string;
   certificateUrl?: string;
@@ -31,20 +33,30 @@ const InstitutionForm: FC<ComponentProps> = ({
     setImageUrl("");
   };
 
+  const validationSchema = object().shape({
+    institutionName: validator.institutionName,
+    discipline: validator.discipline,
+    cgpa: validator.cgpa,
+    startDate: validator.startDate,
+    endDate: validator.endDate,
+    upload: validator.upload,
+  })
+
   return (
     <Formik<Institution>
       initialValues={
-        editIndex !== null
+        editIndex !== null && institution
           ? institution[editIndex]
           : {
-              institution: "",
+              institutionName: "",
               discipline: "",
-              grade: "",
+              cgpa: "",
               startDate: "",
               endDate: "",
               upload: null,
             }
       }
+      validationSchema={validationSchema}
       onSubmit={(values) => {
         onSubmit(values);
       }}
@@ -53,7 +65,7 @@ const InstitutionForm: FC<ComponentProps> = ({
         return (
           <Form>
             <Input
-              name="institution"
+              name="institutionName"
               label="Institution attended"
               placeholder="Enter institution"
             />
@@ -62,7 +74,7 @@ const InstitutionForm: FC<ComponentProps> = ({
               label="Discipline"
               placeholder="Enter discipline"
             />
-            <Input name="grade" label="CGPA" placeholder="Enter CGPA" />
+            <Input type="number" name="cgpa" label="CGPA" placeholder="Enter CGPA" />
 
             <section className={styles.grid}>
               <Input
@@ -71,6 +83,7 @@ const InstitutionForm: FC<ComponentProps> = ({
                 label="Start Date"
                 placeholder="Enter date"
               />
+
               <Input
                 name="endDate"
                 type="date"

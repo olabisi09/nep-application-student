@@ -39,17 +39,15 @@ interface MaritalStatus {
 }
 
 interface Institution {
-  institution: string;
+  institutionName: string;
   discipline: string;
-  grade: string;
+  cgpa: string;
   startDate: string;
   endDate: string;
   upload?: File | null; // If you have an upload field
 }
 
-interface InstitutionResponse {
-  statusCode: number;
-  message: string;
+interface InstitutionResponse extends Response {
   data: InstitutionData[];
 }
 
@@ -68,11 +66,21 @@ interface InstitutionData {
 interface WorkHistory {
   company: string;
   position: string;
+  currentJob: boolean;
   startDate: string;
   endDate: string;
+  upload: File | null;
 }
 
-interface RootObject {
+interface WorkHistoryResponse extends Response {
+  data: WorkHistoryData[];
+}
+
+interface WorkHistoryByIdResponse extends Response {
+  data: WorkHistoryData;
+}
+
+interface WorkHistoryData {
   id: number;
   applicantId: string;
   companyName: string;
@@ -84,7 +92,7 @@ interface RootObject {
   isDeleted: boolean;
 }
 
-interface DisabilityResponse extends Response  {
+interface DisabilityResponse extends Response {
   data: DisabilityData[];
 }
 
@@ -94,10 +102,68 @@ interface getDisability {
   isActive: boolean;
 }
 
-interface ReligionResponse{
-
+interface ReligionResponse extends Response {
+  data: Religion[];
 }
 
-interface getReligion{
-  
+interface Religion {
+  id: number;
+  name: string;
+  isActive: boolean;
+}
+
+interface NYSCUpload {
+  nyscUpload: File | null;
+}
+
+interface LGAResponse extends Response {
+  data: LGA[];
+}
+
+interface LGA {
+  id: number;
+  stateId: number;
+  lgaName: string;
+  activeStatus: boolean;
+  stateName: string;
+  isDeleted: boolean;
+}
+
+interface PersonalInfoResponse extends Response {
+  data: PersonalInfo;
+}
+
+interface PersonalInfo {
+  id: number;
+  applicantId: string;
+  fName: string;
+  mNane: string;
+  lName: string;
+  gender: null;
+  genderId: number;
+  maritalStatus: string;
+  maritalStatusId: number;
+  countryId: number;
+  countryName: string;
+  religion: string;
+  religionId: number;
+  phoneNo: string;
+  dateOfBirth: string;
+  lga: string;
+  lgaId: number;
+  stateOfOrigin: string;
+  stateOfOriginId: number;
+  address: string;
+  email: string;
+  zipCode: number;
+  disability: string;
+  disabilityId: number;
+  describeDisability: string;
+  imageUrl: string;
+}
+
+interface ProcessPaymentPayload {
+  amount: number;
+  redirectUrl: string;
+  applicantId: string;
 }

@@ -14,7 +14,7 @@ import {
 } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeStep, setActiveStep] = useState(5);
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
@@ -61,24 +61,34 @@ const Onboarding = () => {
     prevStep();
   }, []);
 
+  const handleNextState = useCallback(() => {
+    nextStep();
+  }, []);
+
   const steps = () => {
     switch (activeStep) {
       case 1:
-        return (
-          <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />
-        );
+        return <PersonalInfo onNextClick={nextStep} />;
       case 2:
         return <Qualification />;
       case 3:
-        return <Institution />;
-      case 4:
-        return <WorkHistory />;
-      case 5:
-        return <Review />;
-      default:
         return (
-          <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />
+          <Institution
+            onNextClick={handleNextState}
+            onPrevClick={handlePrevState}
+          />
         );
+      case 4:
+        return (
+          <WorkHistory
+            onNextClick={handleNextState}
+            onPrevClick={handlePrevState}
+          />
+        );
+      case 5:
+        return <Review onPrevClick={handlePrevState} />;
+      default:
+        return <PersonalInfo onNextClick={handleNextState} />;
     }
   };
 

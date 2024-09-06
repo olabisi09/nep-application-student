@@ -102,6 +102,22 @@
   }
 }
 
+.logout {
+  margin-block-start: 10rem;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+
+  & > span {
+    margin-inline-end: 0.5rem;
+
+    &:hover {
+      padding-inline-start: 0.5rem;
+      padding-block: 0.5rem;
+    }
+  }
+}
+
 .sidebarNav a.activeLink {
   background-color: #ce9938;
   color: #ffffff;

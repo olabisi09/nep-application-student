@@ -1,23 +1,28 @@
-import { useAtom, useAtomValue } from "jotai";
-import { FormikValues } from "formik";
-
+import { useAtomValue } from "jotai";
 import styles from "../styles.module.scss";
-import { WorkHistoryAtom } from "../../../state";
-
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
 import { userAtom } from "../../../utils/store";
-import { useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
-import { createUpdateWorkHistory, getWorkHistoryByApplicantId } from "../request";
+import {
+  createUpdateWorkHistory,
+  deleteWorkHistory,
+  getWorkHistoryByApplicantId,
+} from "../../../utils/request";
 import { format } from "date-fns";
 import WorkHistoryForm from "./form";
+import { formatMonthYear } from "../../../utils/formatDate";
+import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-const WorkHistory = () => {
-  const [workHistory, setWorkHistory] = useAtom(WorkHistoryAtom);
+interface ComponentProps {
+  onPrevClick: () => void;
+  onNextClick: () => void;
+}
+
+const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
-  // const [institution, setInstitution] = useAtom(institutionAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
@@ -31,20 +36,24 @@ const WorkHistory = () => {
     queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
   });
 
-  const institutionData = useMemo(() => {
+  const workHistoryData = useMemo(() => {
     return data?.data ?? [];
   }, [data?.data]);
 
-  const [formVisible, setFormVisible] = useState(institutionData.length === 0);
+  const [formVisible, setFormVisible] = useState(workHistoryData?.length === 0);
 
   useEffect(() => {
-    if (institutionData?.length === 0) {
+    if (workHistoryData?.length === 0) {
       setFormVisible(true);
     }
-  }, [institutionData]);
+  }, [workHistoryData]);
 
   const createUpdateWorkHistoryMutation = useMutation({
     mutationFn: createUpdateWorkHistory,
+  });
+
+  const deleteWorkHistoryMutation = useMutation({
+    mutationFn: deleteWorkHistory,
   });
 
   const formatDate = (date: string) => {
@@ -54,38 +63,25 @@ const WorkHistory = () => {
     return formattedDate;
   };
 
-  const institution = institutionData?.map((item) => {
+  const workHistory = workHistoryData?.map((item) => {
     return {
-      institution: item?.institutionName,
-      discipline: item?.discipline,
-      grade: item?.cgpa,
+      company: item?.companyName,
+      position: item?.position,
+      currentJob: item?.isCurrentJob,
       startDate: formatDate(item?.startDate),
       endDate: formatDate(item?.endDate),
       upload: null,
     };
   });
 
-  // const handleAddInstitution = (values: Institution) => {
-  //   const updatedInstitutions: Institution[] = [...institution];
-  //   if (editIndex !== null) {
-  //     updatedInstitutions[editIndex] = values;
-  //   } else {
-  //     updatedInstitutions.push(values);
-  //   }
-
-  //   setInstitution(updatedInstitutions);
-  //   setFormVisible(false);
-  //   setEditIndex(null);
-  // };
-
-  const handleCreateUpdateWorkHistory = async (values: FormikValues) => {
+  const handleCreateUpdateWorkHistory = async (values: WorkHistory) => {
     const formData = new FormData();
 
     formData.append("Id", activeWorkHistoryId.toString());
     formData.append("ApplicantId", user.applicantId);
     formData.append("CompanyName", values.company);
     formData.append("Position", values.position);
-    formData.append("IsCurrentJob", values.currentJob);
+    formData.append("IsCurrentJob", String(values.currentJob));
     formData.append("StartDate", values.startDate);
     formData.append("EndDate", values.endDate);
     if (values.upload) {
@@ -100,8 +96,28 @@ const WorkHistory = () => {
             description: data?.message,
           });
 
-          queryClient.refetchQueries({ queryKey: ["get-work-history"]})
-          // handleAddInstitution(values);
+          setFormVisible(false);
+          queryClient.refetchQueries({ queryKey: ["get-work-history"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteWorkHistory = async (id: number) => {
+    try {
+      await deleteWorkHistoryMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-work-history"] });
         },
       });
     } catch (error: any) {
@@ -128,61 +144,87 @@ const WorkHistory = () => {
     return <Spin size="large" />;
   }
 
-
   return (
     <>
       <section className={styles.section}>
-        <h2>Work History</h2>
+        <h5>Work History</h5>
         <p>All fields marked with a (*) are required.</p>
       </section>
 
       <hr />
-      <div className={styles.section}>
-        {workHistory?.length > 0 &&
-          workHistory?.map((x) => (
-            <section key={x.company} className="space-between">
+      <div className={styles.docSection}>
+        {workHistoryData?.map((item, index) => (
+          <div key={item?.id}>
+            <section className="space-between">
               <div>
-                <h5>{x.company}</h5>
-                <small>
-                  {x.startDate} - {x.endDate}
-                </small>
+                <h5>{item?.companyName}</h5>
+                <p className={styles.date}>
+                  {formatMonthYear(item?.startDate)} -{" "}
+                  {formatMonthYear(item?.endDate)}
+                </p>
               </div>
 
               <div className="small-gap">
-                <button type="button" className={styles.transparentBtn}>
+                <button
+                  type="button"
+                  className={styles.transparentBtn}
+                  onClick={() => handleEdit(index, item?.id)}
+                >
                   <EditIcon />
                 </button>
 
-                <button type="button" className={styles.transparentBtn}>
+                <button
+                  type="button"
+                  className={styles.transparentBtn}
+                  onClick={() => handleDeleteWorkHistory(item?.id)}
+                >
                   <TrashIcon />
                 </button>
               </div>
             </section>
-          ))}
-        <br />
+
+            {editIndex === index && (
+              <WorkHistoryForm
+                editIndex={editIndex}
+                workHistory={workHistory}
+                buttonText="Update"
+                certificateUrl={item?.employmentUrl}
+                isLoading={createUpdateWorkHistoryMutation?.isPending}
+                onSubmit={handleCreateUpdateWorkHistory}
+              />
+            )}
+          </div>
+        ))}
+
+        <hr />
 
         {formVisible && (
           <WorkHistoryForm
             editIndex={editIndex}
-            institution={institution}
+            workHistory={workHistory}
             buttonText="Create"
             isLoading={createUpdateWorkHistoryMutation?.isPending}
             onSubmit={handleCreateUpdateWorkHistory}
           />
         )}
 
-        <button
-          onClick={handleAddMore}
-          className={styles.addQualification}
-        >
-          <div>
-            <span>+</span>
-          </div>
+        {!formVisible && (
+          <button onClick={handleAddMore} className={styles.addQualification}>
+            <div>
+              <span>+</span>
+            </div>
 
-          <span>
-            <b>Add Work</b>
-          </span>
-        </button>
+            <span>
+              <b>Add Work</b>
+            </span>
+          </button>
+        )}
+
+        <OnboardingButtonGroup
+          onClick={onPrevClick}
+          onNextClick={onNextClick}
+          isLoading={false}
+        />
       </div>
     </>
   );

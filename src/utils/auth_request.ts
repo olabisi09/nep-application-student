@@ -24,4 +24,13 @@ export const getAllPrograms = async () => {
   return (await api.get(`/Academics/GetAllProgramAsync`))
     ?.data as getAllProgramResponse;
 };
- 
+
+export const forgotPassword = async (payload: ForgotPasswordPayload) => {
+  return (await api.post(`/Authorization/ForgotPasswordAsync`, payload))
+    ?.data;
+};
+
+export const resetPassword = async (payload: ResetPasswordPayload) => {
+  return (await api.post(`/Authorization/reset-password`, payload))
+    ?.data;
+};

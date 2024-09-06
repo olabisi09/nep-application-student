@@ -1,0 +1,143 @@
+import api from "./api";
+
+export const createUpdatePersonalInfo = async (payload: FormData) => {
+  return (
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdatePersonalInfo",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
+  )?.data as Response;
+};
+
+export const getCountries = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllCountries"))
+    ?.data as CountryResponse;
+};
+
+export const getStateByCountryId = async (id: number) => {
+  return (await api.get(`/Utilities/Utilities/GetStateByCountryId?id=${id}`))
+    ?.data as StateResponse;
+};
+
+export const getAllMaritalStatus = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllMaritalStatus"))
+    ?.data as MaritalStatusResponse;
+};
+
+export const createUpdateInstitution = async (payload: FormData) => {
+  return (
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdateInstitution",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
+  )?.data as Response;
+};
+
+export const getInstitutionByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetInstitutionByApplicantId?Id=${id}`
+    )
+  )?.data as InstitutionResponse;
+};
+
+export const getWorkHistoryByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetWorkHistoryByApplicantId?Id=${id}`
+    )
+  )?.data as WorkHistoryResponse;
+};
+
+export const createUpdateWorkHistory = async (payload: FormData) => {
+  return (
+    await api.post(
+      "/StudentInfo/StudentInfo/CreateUpdateWorkHistory",
+      payload,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      }
+    )
+  )?.data as Response;
+};
+
+export const getInstitutionById = async (id: number) => {
+  return (await api.get(`/StudentInfo/StudentInfo/GetInstitutionById?Id=${id}`))
+    ?.data as InstitutionByIdResponse;
+};
+
+export const getWorkHistoryById = async (id: number) => {
+  return (await api.get(`/StudentInfo/StudentInfo/GetWorkHistoryById?Id=${id}`))
+    ?.data as WorkHistoryByIdResponse;
+};
+
+export const deleteWorkHistory = async (id: number) => {
+  return (
+    await api.delete(`/StudentInfo/StudentInfo/DeleteWorkHistory?Id=${id}`)
+  )?.data as Response;
+};
+
+export const deleteInstitution = async (id: number) => {
+  return (
+    await api.delete(`/StudentInfo/StudentInfo/DeleteInstitution?Id=${id}`)
+  )?.data as Response;
+};
+
+export const getAllDisability = async () => {
+  return (await api.get(`/Utilities/Utilities/GetAllDisability`))
+    ?.data as DisabilityResponse;
+};
+
+export const getAllReligion = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllReligion"))
+    ?.data as ReligionResponse;
+};
+
+export const getDashboardStatus = async (id: string) => {
+  return (await api.get(`/StudentInfo/StudentInfo/Dashboard?Id=${id}`))
+    ?.data as DashboardStatusResponse;
+};
+
+export const createUpdateUploadNysc = async (payload: FormData) => {
+  return (
+    await api.post("/StudentInfo/StudentInfo/CreateUpdateUploadNysc", payload, {
+      headers: { "Content-Type": "multipart/form-data" },
+    })
+  )?.data as Response;
+};
+
+export const getUploadNyscByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetUploadNyscByApplicantId?Id=${id}`
+    )
+  )?.data as NyscUploadResponse;
+};
+
+export const getLgaByStateId = async (id: number) => {
+  return (await api.get(`/Utilities/Utilities/GetLgaByStateId?id=${id}`))
+    ?.data as LGAResponse;
+};
+
+export const getPersonalInfoByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetPersonalInfoByApplicantId?Id=${id}`
+    )
+  )?.data as PersonalInfoResponse;
+};
+
+export const processPayment = async (payload: ProcessPaymentPayload) => {
+  return (await api.post("/Payment/processPayment", payload))?.data;
+};
+
+export const queryProcessedPayment = async (id: string) => {
+  return (await api.get(`/Payment/QueryProcessedPayment?reference=${id}`))
+    ?.data;
+};

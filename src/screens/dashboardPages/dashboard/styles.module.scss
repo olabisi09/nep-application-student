@@ -1,25 +1,34 @@
 .rectangle {
+  & > p:first-child {
+    font-weight: 600;
+    font-size: 1.9rem;
+  }
+
   width: 80%;
   border: #bde2a7 solid 1px;
   border-radius: 1rem;
   padding: 2rem;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-block-end: 2rem;
+
   @media (max-width: 540px) {
     width: 100% !important;
   }
 }
-.pending {
+
+.pending, .completed {
   background-color: #fef6e7;
   border: #fef6e7 solid 1px;
   padding-inline: 1rem;
   border-radius: 1rem;
+  font-weight: 500;
+  color: #865503;
+  font-size: 1.4rem;
 }
-.completed, pending{
-    background-color: #E7F6EC;
-    border: #E7F6EC solid 1px;
-    padding-inline: 1rem;
-    border-radius: 1rem;
 
+.completed {
+  background-color: #e7f6ec;
+  color: #036B26;
 }

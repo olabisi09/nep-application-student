@@ -20,6 +20,9 @@ import Dashboard from "./screens/dashboardPages/dashboard/main";
 import CourseDetails from "./screens/courseDetails/main";
 import Onboarding from "./screens/onboarding/main";
 import LandingPage from "./screens/landingPage/landingPage";
+import ProtectedRoute from "./hooks/protectedRoute";
+import ForgotPassword from "./screens/forgotPassword/main";
+import ResetPassword from "./screens/resetPassword/main";
 
 function App() {
   const authRoute = [
@@ -34,6 +37,14 @@ function App() {
     {
       path: routes.auth.landing,
       element: <LandingPage />,
+    },
+    {
+      path: routes.auth.forgotPassword,
+      element: <ForgotPassword />,
+    },
+    {
+      path: routes.auth.resetPassword,
+      element: <ResetPassword />,
     },
   ];
 
@@ -103,13 +114,21 @@ function App() {
     <Routes>
       <Route element={<ClientLayout />}>
         {mainRoutes.map((item) => (
-          <Route key={item.path} path={item.path} element={item.element} />
+          <Route
+            key={item.path}
+            path={item.path}
+            element={<ProtectedRoute>{item.element}</ProtectedRoute>}
+          />
         ))}
       </Route>
 
       <Route element={<DashboardLayout />}>
         {dashboardRoutes.map((item) => (
-          <Route key={item.path} path={item.path} element={item.element} />
+          <Route
+            key={item.path}
+            path={item.path}
+            element={<ProtectedRoute>{item.element}</ProtectedRoute>}
+          />
         ))}
       </Route>
 

@@ -9,20 +9,43 @@ import {
   createUpdatePersonalInfo,
   getAllDisability,
   getAllMaritalStatus,
+  getAllReligion,
   getCountries,
+  getLgaByStateId,
+  getPersonalInfoByApplicantId,
   getStateByCountryId,
-} from "./request";
+} from "../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
-import { App } from "antd";
-import { log } from "console";
+import { App, Spin } from "antd";
+import { formatDate } from "../../utils/formatDate";
 
 interface ComponentProps {
-  onPrevClick: () => void;
   onNextClick: () => void;
+  isEdit?: boolean;
 }
 
-const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
+interface PersonalInfoInit {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  gender: string;
+  maritalStatus: string;
+  religion: string;
+  phoneNumber: string;
+  dob: string;
+  stateOfOrigin: string;
+  email: string;
+  address: string;
+  country: string;
+  city: string;
+  zipCode: string;
+  disability: string;
+  description: string;
+  lga: string;
+}
+
+const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
@@ -42,7 +65,16 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
       { queryKey: ["get-marital-status"], queryFn: getAllMaritalStatus },
 
       { queryKey: ["get-disability"], queryFn: getAllDisability },
-      // { queryKey: ["get-religion"], queryFn: getAllReligion },
+      { queryKey: ["get-religion"], queryFn: getAllReligion },
+      {
+        queryKey: ["get-lga-id"],
+        queryFn: () => getLgaByStateId(stateId),
+        enabled: !!stateId,
+      },
+      {
+        queryKey: ["get-personal-info-id"],
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
+      },
     ],
   });
 
@@ -50,21 +82,24 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
   const stateQuery = queries[1];
   const maritalStatusQuery = queries[2];
   const disabilityQuery = queries[3];
-  // const religionQuery = quaries[4];
+  const religionQuery = queries[4];
+  const LGAQuery = queries[5];
+  const personalInfoQuery = queries[6];
 
   const countryData = countriesQuery?.data?.data ?? [];
   const stateData = stateQuery?.data?.data ?? [];
   const maritalStatusData = maritalStatusQuery?.data?.data ?? [];
   const disabilityData = disabilityQuery?.data?.data ?? [];
-  // const religionDate = religionQuery?.data?.data ?? [];
+  const religionData = religionQuery?.data?.data ?? [];
+  const LGAData = LGAQuery?.data?.data ?? [];
+  const personalInfoData =
+    personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
+
+  const isLgaLoading = LGAQuery?.isLoading;
 
   const createUpdatePersonalInfoMutation = useMutation({
     mutationFn: createUpdatePersonalInfo,
   });
-
-  const findStateSelected = stateData?.find((item) => item?.id === stateId);
-
-  const stateName = findStateSelected?.stateName ?? "";
 
   const handlePersonalInfo = async (values: FormikValues) => {
     const formData = new FormData();
@@ -72,7 +107,7 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
     formData.append("Id", "0");
     formData.append("ApplicantId", user?.applicantId);
     formData.append("FName", values.firstName);
-    formData.append("MName", values.middleName);
+    formData.append("MNane", values.middleName);
     formData.append("LName", values.lastName);
     formData.append("GenderId", values.gender);
     formData.append("MaritalStatusId", values.maritalStatus);
@@ -133,15 +168,23 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
     </option>
   ));
 
+  const LGAOptions = LGAData?.map((item) => {
+    if (isLgaLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.id}>
+          {item?.lgaName}
+        </option>
+      );
+    }
+  });
+
   const maritalStatusOptions = maritalStatusData?.map((item) => (
     <option key={item?.id} value={item?.id}>
       {item?.statusName}
     </option>
   ));
-
-  const findCountrySelected = countryData?.find(
-    (item) => item?.id === countryId
-  );
 
   const disabilityOptions = disabilityData?.map((item) => (
     <option key={item?.id} value={item?.id}>
@@ -149,20 +192,21 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
     </option>
   ));
 
-  // const religionOptions = religionData?.map((item) => (
-  //   <option key={item?.id} value={item?.id}>
-  //     {item?.name}
-  //   </option>
-  // ));
+  const religionOptions = religionData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.name}
+    </option>
+  ));
 
   return (
     <>
       <section className={styles.section}>
         <h2>Personal Information</h2>
-        <br />
         <p>All fields marked with a (*) are required.</p>
       </section>
+
       <hr />
+
       <div className={styles.section}>
         <section className={styles.upload}>
           <div>
@@ -186,9 +230,17 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
                 width="100"
                 height="100"
               />
+            ) : personalInfoData?.imageUrl ? (
+              <img
+                src={personalInfoData?.imageUrl}
+                alt="Uploaded"
+                width="100"
+                height="100"
+              />
             ) : (
               <Upload />
             )}
+            
             <div>
               <input
                 type="file"
@@ -203,31 +255,33 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
         </section>
         <br />
 
-        <Formik
+        <Formik<PersonalInfoInit>
           initialValues={{
-            firstName: "",
-            middleName: "",
-            lastName: "",
-            gender: "",
-            maritalStatus: "",
-            religion: "",
-            phoneNumber: "",
-            dob: "",
-            stateOfOrigin: "",
-            email: "",
-            address: "",
-            country: "",
+            firstName: personalInfoData?.fName ?? "",
+            middleName: personalInfoData?.mNane ?? "",
+            lastName: personalInfoData?.lName ?? "",
+            gender: personalInfoData?.genderId?.toString() ?? "",
+            maritalStatus: personalInfoData?.maritalStatusId?.toString() ?? "",
+            religion: personalInfoData?.religionId?.toString() ?? "",
+            phoneNumber: personalInfoData?.phoneNo ?? "",
+            dob: formatDate(personalInfoData?.dateOfBirth) ?? "",
+            stateOfOrigin: personalInfoData?.stateOfOriginId?.toString() ?? "",
+            email: personalInfoData?.email ?? "",
+            address: personalInfoData?.address ?? "",
+            country: personalInfoData?.countryId?.toString() ?? "",
             city: "",
-            zipCode: "",
-            disability: "",
-            description: "",
-            lga: "",
+            zipCode: personalInfoData?.zipCode?.toString() ?? "",
+            disability: personalInfoData?.disabilityId?.toString() ?? "",
+            description: personalInfoData?.describeDisability ?? "",
+            lga: personalInfoData?.lgaId?.toString() ?? "",
           }}
           onSubmit={(values) => {
             handlePersonalInfo(values);
-          }}>
+          }}
+        >
           {({ handleChange, setFieldValue, values }) => {
-            console.log(values);
+            setCountryId(Number(values?.country));
+            setStateId(Number(values?.stateOfOrigin));
             return (
               <Form>
                 <section className={styles.grid}>
@@ -275,9 +329,10 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
                     name="religion"
                     label="Religion"
                     placeholder="Religion"
+                    options={religionOptions}
                     onChange={(e) => {
                       handleChange(e);
-                      setFieldValue("maritalStatus", e.target.value);
+                      setFieldValue("religion", e.target.value);
                     }}
                   />
 
@@ -309,7 +364,17 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
                       setStateId(parseInt(e.target.value));
                     }}
                   />
-                  <Input name="lga" label="LGA" placeholder="LGA" />
+
+                  <Select
+                    name="lga"
+                    label="LGA"
+                    placeholder="LGA"
+                    options={LGAOptions}
+                    onChange={(e) => {
+                      handleChange(e);
+                      setFieldValue("lga", e.target.value);
+                    }}
+                  />
                 </section>
 
                 <div className={styles.noGrid}>
@@ -358,7 +423,9 @@ const PersonalInfo: FC<ComponentProps> = ({ onPrevClick, onNextClick }) => {
 
                 <OnboardingButtonGroup
                   isLoading={createUpdatePersonalInfoMutation.isPending}
-                  onClick={onPrevClick}
+                  onClick={() => {}}
+                  isPrevButton={false}
+                  isEdit={isEdit}
                 />
               </Form>
             );
