@@ -24,3 +24,4 @@ export const getAllPrograms = async () => {
   return (await api.get(`/Academics/GetAllProgramAsync`))
     ?.data as getAllProgramResponse;
 };
+ 
