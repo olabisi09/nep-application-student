@@ -1,37 +1,76 @@
 import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
+import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
 import { useAtomValue } from "jotai";
-import { useEffect, useMemo, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { FC, useEffect, useMemo, useState } from "react";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   createUpdateInstitution,
+  createUpdateUploadNysc,
   deleteInstitution,
   getInstitutionByApplicantId,
+  getUploadNyscByApplicantId,
 } from "../../../utils/request";
 import { userAtom } from "../../../utils/store";
 import { App, Spin } from "antd";
 import InstitutionForm from "./form";
 import { format } from "date-fns";
+import { Form, Formik } from "formik";
+import { Button, Upload } from "../../../custom";
+import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-const Institution = () => {
+interface ComponentProps {
+  onPrevClick: () => void;
+  onNextClick: () => void;
+}
+
+const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
+  const [nyscUrl, setNyscUrl] = useState("");
 
   const queryClient = useQueryClient();
 
   const { notification } = App.useApp();
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["get-institution"],
-    queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-institution"],
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+      },
+      {
+        queryKey: ["get-nysc-upload"],
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId),
+      },
+    ],
   });
 
+  const institutionQuery = queries[0];
+  const nyscUploadQuery = queries[1];
+
+  const isInstitutionLoading = institutionQuery?.isLoading;
+  const isNyscLoading = nyscUploadQuery?.isLoading;
+
+  const nyscUploadData = useMemo(() => {
+    return nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
+  }, [nyscUploadQuery?.data?.data]);
+
+  useEffect(() => {
+    setNyscUrl(nyscUploadData?.nyscUrl);
+  }, [nyscUploadData]);
+
   const institutionData = useMemo(() => {
-    return data?.data ?? [];
-  }, [data?.data]);
+    return institutionQuery?.data?.data ?? [];
+  }, [institutionQuery?.data?.data]);
 
   const [formVisible, setFormVisible] = useState(institutionData?.length === 0);
 
@@ -43,6 +82,10 @@ const Institution = () => {
 
   const createUpdateInstitutionMutation = useMutation({
     mutationFn: createUpdateInstitution,
+  });
+
+  const createUpdateUploadNyscMutation = useMutation({
+    mutationFn: createUpdateUploadNysc,
   });
 
   const deleteInstitutionMutation = useMutation({
@@ -120,6 +163,34 @@ const Institution = () => {
     }
   };
 
+  const handleCreateUpdateUploadNysc = async (values: NYSCUpload) => {
+    const formData = new FormData();
+
+    formData.append("Id", nyscUploadData?.id?.toString() ?? "0");
+    formData.append("ApplicantId", user.applicantId);
+    if (values.nyscUpload) {
+      formData.append("Nysc", values.nyscUpload);
+    }
+
+    try {
+      await createUpdateUploadNyscMutation.mutateAsync(formData, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-nysc-upload"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
   const handleEdit = (index: number, id: number) => {
     setEditIndex((prevIndex) => (prevIndex === index ? null : index));
     setActiveInstitutionId(id);
@@ -132,20 +203,24 @@ const Institution = () => {
     setActiveInstitutionId(0);
   };
 
-  if (isLoading) {
+  const handleRemoveImageUrl = () => {
+    setNyscUrl("");
+  };
+
+  if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
   }
 
   return (
     <>
-      <section className={styles.headerSection}>
-        <h2>Institutions</h2>
-        <br />
+      <section className={styles.section}>
+        <h5>Institutions</h5>
         <p>Input details of your attended institutions (if any)</p>
       </section>
 
       <hr />
-      <div className={styles.section}>
+
+      <div className={styles.docSection}>
         {institutionData?.map((item, index) => (
           <div key={item?.id}>
             <section className="space-between">
@@ -211,6 +286,53 @@ const Institution = () => {
             </span>
           </button>
         )}
+
+        <Formik<NYSCUpload>
+          initialValues={{ nyscUpload: null }}
+          onSubmit={(values) => {
+            handleCreateUpdateUploadNysc(values);
+          }}
+        >
+          {({ setFieldValue, values }) => {
+            return (
+              <Form>
+                {nyscUploadData?.nyscUrl ? (
+                  <div className="small-gap">
+                    <Image />
+                    <span>{nyscUrl}</span>
+                    <Button
+                      onClick={handleRemoveImageUrl}
+                      text="x"
+                      className={styles.cancel}
+                    />
+                  </div>
+                ) : (
+                  <div className={styles.nyscUpload}>
+                    <Upload
+                      name="nyscUpload"
+                      label="Upload Certificate"
+                      fileName={values.nyscUpload ? values.nyscUpload.name : ""}
+                      onChange={(e) => {
+                        const file = e.target.files;
+                        if (file) {
+                          setFieldValue("nyscUpload", file[0]);
+                        }
+                      }}
+                    />
+
+                    <Button type="submit" text="Upload" />
+                  </div>
+                )}
+              </Form>
+            );
+          }}
+        </Formik>
+
+        <OnboardingButtonGroup
+          onClick={onPrevClick}
+          onNextClick={onNextClick}
+          isLoading={false}
+        />
       </div>
     </>
   );

@@ -3,7 +3,7 @@ import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
 import { userAtom } from "../../../utils/store";
-import { useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
 import {
@@ -13,8 +13,15 @@ import {
 } from "../../../utils/request";
 import { format } from "date-fns";
 import WorkHistoryForm from "./form";
+import { formatMonthYear } from "../../../utils/formatDate";
+import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-const WorkHistory = () => {
+interface ComponentProps {
+  onPrevClick: () => void;
+  onNextClick: () => void;
+}
+
+const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
@@ -140,20 +147,21 @@ const WorkHistory = () => {
   return (
     <>
       <section className={styles.section}>
-        <h2>Work History</h2>
+        <h5>Work History</h5>
         <p>All fields marked with a (*) are required.</p>
       </section>
 
       <hr />
-      <div className={styles.section}>
+      <div className={styles.docSection}>
         {workHistoryData?.map((item, index) => (
           <div key={item?.id}>
             <section className="space-between">
               <div>
                 <h5>{item?.companyName}</h5>
-                <small>
-                  {formatDate(item?.startDate)} - {formatDate(item?.endDate)}
-                </small>
+                <p className={styles.date}>
+                  {formatMonthYear(item?.startDate)} -{" "}
+                  {formatMonthYear(item?.endDate)}
+                </p>
               </div>
 
               <div className="small-gap">
@@ -211,6 +219,12 @@ const WorkHistory = () => {
             </span>
           </button>
         )}
+
+        <OnboardingButtonGroup
+          onClick={onPrevClick}
+          onNextClick={onNextClick}
+          isLoading={false}
+        />
       </div>
     </>
   );

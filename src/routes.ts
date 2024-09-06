@@ -3,6 +3,8 @@ export const routes = {
     landing: "/",
     login: "/login",
     register: "/register",
+    forgotPassword: "/forgot-password",
+    resetPassword: "reset-password",
   },
   main: {
     home: "/home",

@@ -4,7 +4,7 @@ interface Institution {
   cgpa: string;
   startDate: string;
   endDate: string;
-  upload?: File | null; // If you have an upload field
+  upload?: File | null; 
 }
 
 interface InstitutionResponse extends Response {
@@ -36,4 +36,15 @@ interface DashboardStatus {
   isQualificationSubmitted: boolean;
   isInstitutionSubmitted: boolean;
   isWorkHistorySubmitted: boolean;
+}
+
+interface NyscUploadResponse {
+  data: NyscUpload;
+}
+
+interface NyscUpload {
+  id: number;
+  applicantId: string;
+  nyscUrl: string;
+  isActive: boolean;
 }

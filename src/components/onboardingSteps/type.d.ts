@@ -111,3 +111,59 @@ interface Religion {
   name: string;
   isActive: boolean;
 }
+
+interface NYSCUpload {
+  nyscUpload: File | null;
+}
+
+interface LGAResponse extends Response {
+  data: LGA[];
+}
+
+interface LGA {
+  id: number;
+  stateId: number;
+  lgaName: string;
+  activeStatus: boolean;
+  stateName: string;
+  isDeleted: boolean;
+}
+
+interface PersonalInfoResponse extends Response {
+  data: PersonalInfo;
+}
+
+interface PersonalInfo {
+  id: number;
+  applicantId: string;
+  fName: string;
+  mNane: string;
+  lName: string;
+  gender: null;
+  genderId: number;
+  maritalStatus: string;
+  maritalStatusId: number;
+  countryId: number;
+  countryName: string;
+  religion: string;
+  religionId: number;
+  phoneNo: string;
+  dateOfBirth: string;
+  lga: string;
+  lgaId: number;
+  stateOfOrigin: string;
+  stateOfOriginId: number;
+  address: string;
+  email: string;
+  zipCode: number;
+  disability: string;
+  disabilityId: number;
+  describeDisability: string;
+  imageUrl: string;
+}
+
+interface ProcessPaymentPayload {
+  amount: number;
+  redirectUrl: string;
+  applicantId: string;
+}

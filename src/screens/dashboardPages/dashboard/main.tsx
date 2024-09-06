@@ -4,6 +4,7 @@ import styles from "./styles.module.scss";
 import { getDashboardStatus } from "../../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../../utils/store";
+import { Spin } from "antd";
 
 const Dashboard = () => {
   const user = useAtomValue(userAtom);
@@ -30,6 +31,10 @@ const Dashboard = () => {
       return styles.pending;
     }
   };
+
+  if (isLoading) {
+    return <Spin size="large" />;
+  }
 
   return (
     <>

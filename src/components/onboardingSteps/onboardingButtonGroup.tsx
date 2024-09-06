@@ -5,13 +5,31 @@ import styles from "./styles.module.scss";
 interface ComponentProps {
   onClick: () => void;
   isLoading: boolean;
+  isEdit?: boolean | undefined;
+  isPrevButton?: boolean;
+  onNextClick?: () => void;
+  isReview?: boolean;
 }
 
-const OnboardingButtonGroup: FC<ComponentProps> = ({ isLoading, onClick }) => {
+const OnboardingButtonGroup: FC<ComponentProps> = ({
+  isLoading,
+  onClick,
+  isPrevButton = true,
+  isEdit,
+  isReview,
+  onNextClick,
+}) => {
   return (
     <div className={styles.buttonGroup}>
-      <Button type="button" onClick={onClick} text="Previous" />
-      <Button type="submit" text="Save & Continue" isLoading={isLoading} />
+      {isPrevButton && (
+        <Button type="button" onClick={onClick} text="Previous" />
+      )}
+      <Button
+        type="button"
+        text={isEdit ? "Edit" : isReview ? "Pay" : "Save & Continue"}
+        isLoading={isLoading}
+        onClick={onNextClick}
+      />
     </div>
   );
 };
