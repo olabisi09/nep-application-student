@@ -8,32 +8,12 @@ import * as Yup from "yup";
 import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(3);
+  const [activeStep, setActiveStep] = useState(2);
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const validationRules = [
-    Yup.object().shape({
-      // uncomment when it's time for API integration
-      // firstName: Yup.string().required("required"),
-      // middleName: Yup.string().required("required"),
-      // lastName: Yup.string().required("required"),
-      // gender: Yup.string().required("required"),
-      // maritalStatus: Yup.string(),
-      // religion: Yup.string().required("required"),
-      // dob: Yup.string().required("required"),
-      // phoneNumber: Yup.string().required("required"),
-      // stateOfOrigin: Yup.string().required("required"),
-      // lga: Yup.string().required("required"),
-      // email: Yup.string().required("required"),
-      // address: Yup.string().required("required"),
-      // country: Yup.string().required("required"),
-      // city: Yup.string().required("required"),
-      // zipCode: Yup.string().required("required"),
-      // disability: Yup.string().required("required"),
-      // description: Yup.string().required("required"),
-    }),
     Yup.object().shape({
       qualificationType: Yup.string(),
       examNumber: Yup.string(),

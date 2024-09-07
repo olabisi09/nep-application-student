@@ -20,11 +20,13 @@ import {
   Faq,
   GetWhyUsResponse,
   WhyUs,
+  GetFaqItemResponse,
+  FaqTitle,
 } from "./types";
 
 const Home = () => {
   const navigate = useNavigate();
-  const [whyQuery, faqQuery, newsQuery] = useQueries({
+  const [whyQuery, faqQuery, faqItemQuery, newsQuery] = useQueries({
     queries: [
       // {
       //   queryKey: ["get-faculties"],
@@ -47,8 +49,14 @@ const Home = () => {
       {
         queryKey: ["get-faq"],
         queryFn: async () =>
-          (await api.get("/HomePage/homePage/GetFaqItemsByFaqId?Id=3"))
+          (await api.get("/HomePage/homePage/GetAllFaq"))
             ?.data as GetFaqResponse,
+      },
+      {
+        queryKey: ["get-faq-items"],
+        queryFn: async () =>
+          (await api.get("/HomePage/homePage/GetFaqItemsByFaqId?Id=3"))
+            ?.data as GetFaqItemResponse,
       },
       {
         queryKey: ["get-news-and-events"],
@@ -61,7 +69,8 @@ const Home = () => {
 
   const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
-  const faqs = faqQuery.data?.data as Faq[];
+  const faqTitle = faqQuery.data?.data as FaqTitle;
+  const faqItems = faqItemQuery.data?.data as Faq[];
 
   const courses = [
     "Management & Social Sciences",
@@ -193,9 +202,9 @@ const Home = () => {
           </p>
         </div>
         <div className={styles.answers}>
-          {faqs &&
-            faqs.length > 0 &&
-            faqs.map((item, index) => (
+          {faqItems &&
+            faqItems.length > 0 &&
+            faqItems.map((item, index) => (
               <details open={index === 0} key={item.id}>
                 <summary>
                   <span>{item.question}</span>

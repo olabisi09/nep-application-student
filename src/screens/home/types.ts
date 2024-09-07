@@ -82,6 +82,18 @@ export interface Event {
 }
 
 export interface GetFaqResponse extends Response {
+  data: FaqTitle;
+}
+
+export interface FaqTitle {
+  id: number;
+  name: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+export interface GetFaqItemResponse extends Response {
   data: Faq[];
 }
 
