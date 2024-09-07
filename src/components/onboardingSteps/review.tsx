@@ -1,12 +1,109 @@
-import { Divider, Image } from "antd";
+import { App, Divider, Spin } from "antd";
 import styles from "./styles.module.scss";
 import { ReactComponent as FileIcon } from "../../assets/file.svg";
+import { useMutation, useQueries } from "@tanstack/react-query";
+import {
+  getInstitutionByApplicantId,
+  getPersonalInfoByApplicantId,
+  getUploadNyscByApplicantId,
+  getWorkHistoryByApplicantId,
+  processPayment,
+} from "../../utils/request";
+import { useAtomValue } from "jotai";
+import { userAtom } from "../../utils/store";
+import { formatDate } from "../../utils/formatDate";
+import OnboardingButtonGroup from "./onboardingButtonGroup";
+import { FC, useEffect } from "react";
 
-const Review = () => {
+interface ComponentProps {
+  onPrevClick: () => void;
+}
+
+const Review: FC<ComponentProps> = ({ onPrevClick }) => {
+  const user = useAtomValue(userAtom);
+
+  const { notification } = App.useApp();
+
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-institution"],
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+      },
+      {
+        queryKey: ["get-work-history"],
+        queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+      },
+      {
+        queryKey: ["get-nysc-upload"],
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId),
+      },
+      {
+        queryKey: ["get-personal-info-id"],
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
+      },
+    ],
+  });
+
+  const institutionQuery = queries[0];
+  const workHistoryQuery = queries[1];
+  const nyscUploadQuery = queries[2];
+  const personalInfoQuery = queries[3];
+  const personalInfoData =
+    personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
+
+  const institutionData = institutionQuery?.data?.data ?? [];
+  const workHistoryData = workHistoryQuery?.data?.data ?? [];
+  const nyscUploadData = nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
+
+  const isInstitutionLoading = institutionQuery?.isLoading;
+  const isWorkHistoryLoading = workHistoryQuery?.isLoading;
+  const isNyscUploadLoading = nyscUploadQuery?.isLoading;
+
+  const processPaymentMutation = useMutation({
+    mutationFn: processPayment,
+  });
+
+  const handleProcessPayment = async () => {
+    const payload: ProcessPaymentPayload = {
+      amount: 0,
+      redirectUrl: "http://localhost:3000/payments",
+      applicantId: user?.applicantId,
+    };
+
+    try {
+      await processPaymentMutation?.mutateAsync(payload, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const paymentReference = processPaymentMutation?.data?.paymentReference;
+
+  useEffect(() => {
+    if (processPaymentMutation?.data?.paymentReference === undefined) return;
+    const redirectUrl = `https://payment.staging.cyberpay.ng/pay?reference=${paymentReference}`;
+    window.location.replace(redirectUrl);
+  }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
+
+  if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
+    return <Spin size="large" />;
+  }
+
   return (
     <div>
       <section className={styles.section}>
-        <h2>Review</h2>
+        <h5>Review</h5>
         <p>Please review your information before you proceed</p>
         <hr />
       </section>
@@ -15,8 +112,8 @@ const Review = () => {
         <section className={styles.reviewContainer}>
           <div>
             <div>
-              <h4>1.</h4>
-              <h4>Bio-data</h4>
+              <h5>1.</h5>
+              <h5>Bio-data</h5>
             </div>
 
             <div>
@@ -30,47 +127,54 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                <Image
-                  width={120}
-                  height={100}
-                  src="/review_image.png"
-                  alt="review"
-                />
-                <div>
-                  <p>First Name:</p>
-                  <p>Stephanie</p>
+                <div className={styles.image}>
+                  <img
+                    width={120}
+                    height={100}
+                    src={personalInfoData?.imageUrl}
+                    alt="review"
+                  />
                 </div>
-                <div>
-                  <p>Middle Name:</p>
-                  <p>Stephanie</p>
-                </div>
-                <div>
-                  <p>Last Name:</p>
-                  <p>Stephanie</p>
-                </div>
-                <div>
-                  <p>Gender:</p>
-                  <p>Female</p>
-                </div>
-                <div>
-                  <p>Phone No:</p>
-                  <p>+234 81 234 5678</p>
-                </div>
-                <div>
-                  <p>Email:</p>
-                  <p>stephanieojouyomi@gmail.com</p>
-                </div>
-                <div>
-                  <p>Address:</p>
-                  <p>25, Mano Lane, Victoria Island, Lekki, Lagos, 200310.</p>
-                </div>
-                <div>
-                  <p>Country:</p>
-                  <p>Nigeria</p>
-                </div>
-                <div>
-                  <p>Date Of Birth:</p>
-                  <p>05/04/1998</p>
+
+                <div className={styles.institutionReview}>
+                  <div>
+                    <p>First Name:</p>
+                    <p>{personalInfoData?.fName}</p>
+                  </div>
+                  <div>
+                    <p>Middle Name:</p>
+                    <p>{personalInfoData?.mNane}</p>
+                  </div>
+                  <div>
+                    <p>Last Name:</p>
+                    <p>{personalInfoData?.lName}</p>
+                  </div>
+                  <div>
+                    <p>Gender:</p>
+                    <p>{personalInfoData?.gender}</p>
+                  </div>
+                  <div>
+                    <p>Phone No:</p>
+                    <p>{personalInfoData?.phoneNo}</p>
+                  </div>
+                  <div>
+                    <p>Email:</p>
+                    <p>{personalInfoData?.email}</p>
+                  </div>
+                  <div>
+                    <p>Address:</p>
+                    <p>
+                      {personalInfoData?.address} {personalInfoData?.zipCode}.
+                    </p>
+                  </div>
+                  <div>
+                    <p>Country:</p>
+                    <p>{personalInfoData?.countryName}</p>
+                  </div>
+                  <div>
+                    <p>Date Of Birth:</p>
+                    <p>{formatDate(personalInfoData?.dateOfBirth)}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -80,8 +184,8 @@ const Review = () => {
         <section className={styles.reviewContainer}>
           <div>
             <div>
-              <h4>2.</h4>
-              <h4>Institution</h4>
+              <h5>2.</h5>
+              <h5>Institution</h5>
             </div>
 
             <div>
@@ -95,26 +199,37 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                <div>
-                  <p>Institution Attended:</p>
-                  <p>Deeper Life High School</p>
-                </div>
-                <div>
-                  <p>Discipline:</p>
-                  <p>Social Science</p>
-                </div>
-                <div>
-                  <p>Year(start date):</p>
-                  <p>05/04/2018</p>
-                </div>
-                <div>
-                  <p>Year(end date):</p>
-                  <p>05/04/2018</p>
-                </div>
-                <div>
-                  <p>Grade:</p>
-                  <p>3.4/5.0</p>
-                </div>
+                {institutionData?.map((item) => (
+                  <div key={item?.id} className={styles.institutionReview}>
+                    <div>
+                      <p>Institution Attended:</p>
+                      <p>{item?.institutionName}</p>
+                    </div>
+                    <div>
+                      <p>Discipline:</p>
+                      <p>{item?.discipline}</p>
+                    </div>
+                    <div>
+                      <p>Year(start date):</p>
+                      <p>{formatDate(item?.startDate)}</p>
+                    </div>
+                    <div>
+                      <p>Year(end date):</p>
+                      <p>{formatDate(item?.endDate)}</p>
+                    </div>
+                    <div>
+                      <p>Grade:</p>
+                      <p>{item?.cgpa}/5.0</p>
+                    </div>
+
+                    <div className={styles.docStyle}>
+                      <FileIcon />
+                      <p>{item?.certificateUrl}</p>
+                      {/* <p>{item.size}</p> */}
+                    </div>
+                  </div>
+                ))}
+
                 <div className={styles.result}>
                   <p>O'level Result:</p>
                   <div>
@@ -148,8 +263,8 @@ const Review = () => {
         <section className={styles.reviewContainer}>
           <div>
             <div>
-              <h4>3.</h4>
-              <h4>Work History</h4>
+              <h5>3.</h5>
+              <h5>Work History</h5>
             </div>
 
             <div>
@@ -163,18 +278,24 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                <div>
-                  <p>Company:</p>
-                  <p>Cyberspace Limited</p>
-                </div>
-                <div>
-                  <p>Role:</p>
-                  <p>Designer</p>
-                </div>
-                <div>
-                  <p>Duration:</p>
-                  <p>2022-2023</p>
-                </div>
+                {workHistoryData?.map((item) => (
+                  <div key={item?.id} className={styles.institutionReview}>
+                    <div>
+                      <p>Company:</p>
+                      <p>{item?.companyName}</p>
+                    </div>
+                    <div>
+                      <p>Role:</p>
+                      <p>{item?.position}</p>
+                    </div>
+                    <div>
+                      <p>Duration:</p>
+                      <p>{`${formatDate(item?.startDate)} - ${formatDate(
+                        item?.endDate
+                      )}`}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -183,8 +304,8 @@ const Review = () => {
         <section className={styles.reviewContainer}>
           <div>
             <div>
-              <h4>4.</h4>
-              <h4>Document Upload</h4>
+              <h5>4.</h5>
+              <h5>Document Upload</h5>
             </div>
 
             <div>
@@ -198,26 +319,27 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                {documentData.map((item, index) => (
-                  <div className={styles.docStyle} key={index}>
-                    <p>{item.type}</p>
-                    <FileIcon />
-                    <p>{item.name}</p>
-                    <p>{item.size}</p>
-                  </div>
-                ))}
+                <div className={styles.docStyle}>
+                  <p>NYSC Document</p>
+
+                  <FileIcon />
+
+                  <p>{nyscUploadData?.nyscUrl}</p>
+                </div>
               </div>
             </div>
           </div>
         </section>
       </div>
+
+      <OnboardingButtonGroup
+        onClick={onPrevClick}
+        onNextClick={handleProcessPayment}
+        isLoading={processPaymentMutation?.isPending}
+        isReview
+      />
     </div>
   );
 };
 
 export default Review;
-
-const documentData = [
-  { type: "Evidence of Employment", name: "Doc.pdf", size: "911kb"},
-  { type: "Transcript", name: "Doc.pdf", size: "911kb"},
-];

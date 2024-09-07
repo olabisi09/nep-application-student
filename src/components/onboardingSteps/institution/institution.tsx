@@ -1,43 +1,78 @@
 import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
+import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
-import { useAtom, useAtomValue } from "jotai";
-import { institutionAtom } from "../../../state";
-import { useEffect, useMemo, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
+import { FC, useEffect, useMemo, useState } from "react";
+import {
+  useMutation,
+  useQueries,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   createUpdateInstitution,
+  createUpdateUploadNysc,
+  deleteInstitution,
   getInstitutionByApplicantId,
-} from "../request";
+  getUploadNyscByApplicantId,
+} from "../../../utils/request";
 import { userAtom } from "../../../utils/store";
 import { App, Spin } from "antd";
 import InstitutionForm from "./form";
 import { format } from "date-fns";
+import { Form, Formik } from "formik";
+import { Button, Upload } from "../../../custom";
+import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-const Institution = () => {
+interface ComponentProps {
+  onPrevClick: () => void;
+  onNextClick: () => void;
+}
+
+const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
-  // const [institution, setInstitution] = useAtom(institutionAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
+  const [nyscUrl, setNyscUrl] = useState("");
 
   const queryClient = useQueryClient();
 
   const { notification } = App.useApp();
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["get-institution"],
-    queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+  const queries = useQueries({
+    queries: [
+      {
+        queryKey: ["get-institution"],
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+      },
+      {
+        queryKey: ["get-nysc-upload"],
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId),
+      },
+    ],
   });
 
-  const institutionData = useMemo(() => {
-    return data?.data ?? [];
-  }, [data?.data]);
+  const institutionQuery = queries[0];
+  const nyscUploadQuery = queries[1];
 
-  const [formVisible, setFormVisible] = useState(institutionData.length === 0);
-  const [editFormVisible, setEditFormVisible] = useState(
-    institutionData?.length === 0
-  );
+  const isInstitutionLoading = institutionQuery?.isLoading;
+  const isNyscLoading = nyscUploadQuery?.isLoading;
+
+  const nyscUploadData = useMemo(() => {
+    return nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
+  }, [nyscUploadQuery?.data?.data]);
+
+  useEffect(() => {
+    setNyscUrl(nyscUploadData?.nyscUrl);
+  }, [nyscUploadData]);
+
+  const institutionData = useMemo(() => {
+    return institutionQuery?.data?.data ?? [];
+  }, [institutionQuery?.data?.data]);
+
+  const [formVisible, setFormVisible] = useState(institutionData?.length === 0);
 
   useEffect(() => {
     if (institutionData?.length === 0) {
@@ -49,6 +84,14 @@ const Institution = () => {
     mutationFn: createUpdateInstitution,
   });
 
+  const createUpdateUploadNyscMutation = useMutation({
+    mutationFn: createUpdateUploadNysc,
+  });
+
+  const deleteInstitutionMutation = useMutation({
+    mutationFn: deleteInstitution,
+  });
+
   const formatDate = (date: string) => {
     const convertToDateObject = new Date(date);
     const formattedDate = format(convertToDateObject, "yyyy-MM-dd");
@@ -58,36 +101,23 @@ const Institution = () => {
 
   const institution = institutionData?.map((item) => {
     return {
-      institution: item?.institutionName,
+      institutionName: item?.institutionName,
       discipline: item?.discipline,
-      grade: item?.cgpa,
+      cgpa: item?.cgpa,
       startDate: formatDate(item?.startDate),
       endDate: formatDate(item?.endDate),
       upload: null,
     };
   });
 
-  // const handleAddInstitution = (values: Institution) => {
-  //   const updatedInstitutions: Institution[] = [...institution];
-  //   if (editIndex !== null) {
-  //     updatedInstitutions[editIndex] = values;
-  //   } else {
-  //     updatedInstitutions.push(values);
-  //   }
-
-  //   setInstitution(updatedInstitutions);
-  //   setFormVisible(false);
-  //   setEditIndex(null);
-  // };
-
   const handleCreateUpdateInstitution = async (values: Institution) => {
     const formData = new FormData();
 
     formData.append("Id", activeInstitutionId.toString());
     formData.append("ApplicantId", user.applicantId);
-    formData.append("InstitutionName", values.institution);
+    formData.append("InstitutionName", values.institutionName);
     formData.append("Discipline", values.discipline);
-    formData.append("CGPA", values.grade);
+    formData.append("CGPA", values.cgpa);
     formData.append("StartDate", values.startDate);
     formData.append("EndDate", values.endDate);
     if (values.upload) {
@@ -102,8 +132,55 @@ const Institution = () => {
             description: data?.message,
           });
 
-          queryClient.refetchQueries({ queryKey: ["get-institution"]})
-          // handleAddInstitution(values);
+          queryClient.refetchQueries({ queryKey: ["get-institution"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteInstitution = async (id: number) => {
+    try {
+      await deleteInstitutionMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-institution"] });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleCreateUpdateUploadNysc = async (values: NYSCUpload) => {
+    const formData = new FormData();
+
+    formData.append("Id", nyscUploadData?.id?.toString() ?? "0");
+    formData.append("ApplicantId", user.applicantId);
+    if (values.nyscUpload) {
+      formData.append("Nysc", values.nyscUpload);
+    }
+
+    try {
+      await createUpdateUploadNyscMutation.mutateAsync(formData, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+
+          queryClient.refetchQueries({ queryKey: ["get-nysc-upload"] });
         },
       });
     } catch (error: any) {
@@ -117,7 +194,6 @@ const Institution = () => {
   const handleEdit = (index: number, id: number) => {
     setEditIndex((prevIndex) => (prevIndex === index ? null : index));
     setActiveInstitutionId(id);
-    setEditFormVisible((prevState) => !prevState);
     setFormVisible(false);
   };
 
@@ -127,20 +203,24 @@ const Institution = () => {
     setActiveInstitutionId(0);
   };
 
-  if (isLoading) {
+  const handleRemoveImageUrl = () => {
+    setNyscUrl("");
+  };
+
+  if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
   }
 
   return (
     <>
-      <section className={styles.headerSection}>
-        <h2>Institutions</h2>
-        <br />
+      <section className={styles.section}>
+        <h5>Institutions</h5>
         <p>Input details of your attended institutions (if any)</p>
       </section>
 
       <hr />
-      <div className={styles.section}>
+
+      <div className={styles.docSection}>
         {institutionData?.map((item, index) => (
           <div key={item?.id}>
             <section className="space-between">
@@ -160,7 +240,11 @@ const Institution = () => {
                   <Edit />
                 </button>
 
-                <button type="button" className={styles.transparentBtn}>
+                <button
+                  type="button"
+                  className={styles.transparentBtn}
+                  onClick={() => handleDeleteInstitution(item?.id)}
+                >
                   <Trash />
                 </button>
               </div>
@@ -202,6 +286,53 @@ const Institution = () => {
             </span>
           </button>
         )}
+
+        <Formik<NYSCUpload>
+          initialValues={{ nyscUpload: null }}
+          onSubmit={(values) => {
+            handleCreateUpdateUploadNysc(values);
+          }}
+        >
+          {({ setFieldValue, values }) => {
+            return (
+              <Form>
+                {nyscUploadData?.nyscUrl ? (
+                  <div className="small-gap">
+                    <Image />
+                    <span>{nyscUrl}</span>
+                    <Button
+                      onClick={handleRemoveImageUrl}
+                      text="x"
+                      className={styles.cancel}
+                    />
+                  </div>
+                ) : (
+                  <div className={styles.nyscUpload}>
+                    <Upload
+                      name="nyscUpload"
+                      label="Upload Certificate"
+                      fileName={values.nyscUpload ? values.nyscUpload.name : ""}
+                      onChange={(e) => {
+                        const file = e.target.files;
+                        if (file) {
+                          setFieldValue("nyscUpload", file[0]);
+                        }
+                      }}
+                    />
+
+                    <Button type="submit" text="Upload" />
+                  </div>
+                )}
+              </Form>
+            );
+          }}
+        </Formik>
+
+        <OnboardingButtonGroup
+          onClick={onPrevClick}
+          onNextClick={onNextClick}
+          isLoading={false}
+        />
       </div>
     </>
   );

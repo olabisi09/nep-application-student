@@ -5,7 +5,13 @@ import { Form, Formik } from "formik";
 import { Button } from "../../custom";
 import { useCallback, useState } from "react";
 import * as Yup from "yup";
-import { Institution, PersonalInfo, Qualification, Review, WorkHistory } from "../../components/onboardingSteps";
+import {
+  Institution,
+  PersonalInfo,
+  Qualification,
+  Review,
+  WorkHistory,
+} from "../../components/onboardingSteps";
 
 const Onboarding = () => {
   const [activeStep, setActiveStep] = useState(2);
@@ -35,20 +41,34 @@ const Onboarding = () => {
     prevStep();
   }, []);
 
+  const handleNextState = useCallback(() => {
+    nextStep();
+  }, []);
+
   const steps = () => {
     switch (activeStep) {
       case 1:
-        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
+        return <PersonalInfo onNextClick={nextStep} />;
       case 2:
         return <Qualification />;
       case 3:
-        return <Institution />;
+        return (
+          <Institution
+            onNextClick={handleNextState}
+            onPrevClick={handlePrevState}
+          />
+        );
       case 4:
-        return <WorkHistory />;
+        return (
+          <WorkHistory
+            onNextClick={handleNextState}
+            onPrevClick={handlePrevState}
+          />
+        );
       case 5:
-        return <Review />;
+        return <Review onPrevClick={handlePrevState} />;
       default:
-        return <PersonalInfo onPrevClick={handlePrevState} onNextClick={nextStep} />;
+        return <PersonalInfo onNextClick={handleNextState} />;
     }
   };
 
@@ -71,61 +91,11 @@ const Onboarding = () => {
         currentStep={activeStep}
       />
       <br />
-      {/* <Formik
-        initialValues={{
-          subjects: [
-            {
-              subject: "",
-              grade: "",
-            },
-          ],
-          institution: [{}],
-          firstName: "",
-          middleName: "",
-          lastName: "",
-          gender: "",
-          maritalStatus: "",
-          religion: "",
-          dob: "",
-          phoneNumber: "",
-          stateOfOrigin: "",
-          lga: "",
-          email: "",
-          address: "",
-          country: "",
-          city: "",
-          zipCode: "",
-          disability: "",
-          description: "",
-          qualificationType: "",
-          examNumber: "",
-          subject: "",
-          grade: "",
-          certificate: "",
-          upload: "",
-          company: "",
-          position: "",
-        }}
-        onSubmit={() => {
-          if (isFinalStep) {
-            console.log("form submitted");
-          } else {
-            console.log("next step");
-            nextStep();
-          }
-        }}
-        validationSchema={validationRules[activeStep - 1]}
-      >
-        {() => (
-          <Form> */}
-            <div className={styles.card}>
-              {steps()}
-              <br />
-              
-            </div>
-          {/* </Form>
-        )}
-      </Formik> */}
+
+      <div className={styles.card}>
+        {steps()}
+        <br />
+      </div>
     </main>
   );
 };
