@@ -117,7 +117,7 @@ const Login = () => {
           </div>
 
           <div className={styles.footer}>
-            <Link to="">
+            <Link to={routes.auth.forgotPassword}>
               <p>Forgot Password</p>
             </Link>
             <Link to={routes.auth.register}>

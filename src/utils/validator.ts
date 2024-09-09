@@ -70,9 +70,24 @@ export const validator = {
     .test("is-pdf", "File must be a PDF", (value: any) => {
       if (value && value instanceof File && value.name) {
         const supportedFormats = ["pdf"];
-        const fileExtension = value.name && value?.name?.split(".")?.pop()?.toLowerCase();
-        return supportedFormats.includes(fileExtension ?? '');
+        const fileExtension =
+          value.name && value?.name?.split(".")?.pop()?.toLowerCase();
+        return supportedFormats.includes(fileExtension ?? "");
       }
       return true;
     }),
+
+  middleName: string().required("required"),
+  gender: string().required("required"),
+  maritalStatus: string(),
+  religion: string().required("required"),
+  dob: string().required("required"),
+  phoneNumber: string().required("required"),
+  stateOfOrigin: string().required("required"),
+  lga: string().required("required"),
+  address: string().required("required"),
+  country: string().required("required"),
+  city: string().required("required"),
+  zipCode: string().required("required"),
+  disability: string().required("required"),
 };
