@@ -167,3 +167,14 @@ interface ProcessPaymentPayload {
   redirectUrl: string;
   applicantId: string;
 }
+
+interface GenderResponse {
+  data: Gender[];
+}
+
+interface Gender {
+  id: number;
+  genderName: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}

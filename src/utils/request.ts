@@ -141,3 +141,8 @@ export const queryProcessedPayment = async (id: string) => {
   return (await api.get(`/Payment/QueryProcessedPayment?reference=${id}`))
     ?.data;
 };
+
+export const getAllGender = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllGenders"))
+    ?.data as GenderResponse;
+};

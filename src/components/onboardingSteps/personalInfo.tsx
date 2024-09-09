@@ -8,6 +8,7 @@ import { useMutation, useQueries } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
   getAllDisability,
+  getAllGender,
   getAllMaritalStatus,
   getAllReligion,
   getCountries,
@@ -19,6 +20,8 @@ import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
+import { object } from "yup";
+import { validator } from "../../utils/validator";
 
 interface ComponentProps {
   onNextClick: () => void;
@@ -75,6 +78,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
         queryKey: ["get-personal-info-id"],
         queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
       },
+      { queryKey: ["get-all-gender"], queryFn: getAllGender },
     ],
   });
 
@@ -85,6 +89,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const religionQuery = queries[4];
   const LGAQuery = queries[5];
   const personalInfoQuery = queries[6];
+  const genderQuery = queries[7];
 
   const countryData = countriesQuery?.data?.data ?? [];
   const stateData = stateQuery?.data?.data ?? [];
@@ -94,6 +99,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const LGAData = LGAQuery?.data?.data ?? [];
   const personalInfoData =
     personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
+  const genderData = genderQuery?.data?.data ?? [];
 
   const isLgaLoading = LGAQuery?.isLoading;
 
@@ -198,6 +204,30 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     </option>
   ));
 
+  const genderOptions = genderData?.map((item) => (
+    <option key={item?.id} value={item?.id}>
+      {item?.genderName}
+    </option>
+  ));
+
+  const validationSchema = object().shape({
+    firstName: validator.firstName,
+    middleName: validator.middleName,
+    lastName: validator.lastName,
+    gender: validator.gender,
+    maritalStatus: validator.maritalStatus,
+    religion: validator.religion,
+    phoneNumber: validator.phoneNumber,
+    dob: validator.startDate,
+    stateOfOrigin: validator.stateOfOrigin,
+    email: validator.email,
+    address: validator.address,
+    country: validator.country,
+    city: validator.city,
+    zipCode: validator.zipCode,
+    disability: validator.disability,
+  });
+
   return (
     <>
       <section className={styles.section}>
@@ -240,7 +270,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
             ) : (
               <Upload />
             )}
-            
+
             <div>
               <input
                 type="file"
@@ -275,6 +305,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
             description: personalInfoData?.describeDisability ?? "",
             lga: personalInfoData?.lgaId?.toString() ?? "",
           }}
+          validationSchema={validationSchema}
           onSubmit={(values) => {
             handlePersonalInfo(values);
           }}
@@ -304,12 +335,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                     name="gender"
                     label="Gender"
                     placeholder="Gender"
-                    options={
-                      <>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                      </>
-                    }
+                    options={genderOptions}
                     onChange={(e) => {
                       handleChange(e);
                       setFieldValue("gender", e.target.value);
