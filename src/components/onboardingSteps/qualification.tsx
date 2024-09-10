@@ -266,7 +266,6 @@ const Qualification = () => {
           <h2>Qualifications</h2>
           <br />
           <p>Input details of your attained qualifications (if any)</p>
-          <p>{isEditingQualification ? "is editing" : "not editing"}</p>
         </section>
         <hr />
         <div className={styles.section}>

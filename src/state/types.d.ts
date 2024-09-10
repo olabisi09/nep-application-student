@@ -1,8 +1,13 @@
 // where all the types and interfaces go...every last one of them!
 interface Subject {
+  id: number;
+  qualificationId: number;
   subject: string;
   grade: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
 }
+
 
 interface Qualification {
   id: number;
@@ -10,7 +15,7 @@ interface Qualification {
   qualificationType: string,
   examNumber: string,
   subjects: Subject[],
-  certificate: string,
+  certificateiUrl: string,
   isDeleted: boolean
 }
 

@@ -159,3 +159,23 @@ title {
     font-size: 1.4rem;
   }
 }
+
+.textTable {
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+  gap: 3.2857rem;
+
+  & * {
+    padding-block: 0 !important;
+  }
+}
+
+.subjectCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.subjectFlex {
+  display: flex;
+}
