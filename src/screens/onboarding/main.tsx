@@ -16,27 +16,6 @@ const Onboarding = () => {
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
-<<<<<<< HEAD
-  const validationRules = [
-    Yup.object().shape({
-      qualificationType: Yup.string(),
-      examNumber: Yup.string(),
-      subject: Yup.string(),
-      grade: Yup.string(),
-      uploadCertificate: Yup.mixed()
-        .notRequired()
-        .test("is a pdf", "file must be a pdf", (value: any) => {
-          if (value) {
-            const supportedFormats = ["pdf"];
-            return supportedFormats.includes(value?.split(".").pop());
-          }
-          return true;
-        }),
-    }),
-  ];
-
-=======
->>>>>>> 6e5f7f2938f607a0c5a6e83e4a9ecc803b5a3607
   const handlePrevState = useCallback(() => {
     prevStep();
   }, []);
