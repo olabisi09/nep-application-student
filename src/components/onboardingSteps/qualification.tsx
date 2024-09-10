@@ -7,7 +7,7 @@ import styles from "./styles.module.scss";
 import { useState } from "react";
 import { App, Table } from "antd";
 import { mixed, object, string } from "yup";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
@@ -15,6 +15,10 @@ import { userAtom } from "../../utils/store";
 interface Subject {
   subject: string;
   grade: string;
+}
+
+interface QualificationResponse extends Response {
+  data: Qualification[];
 }
 
 const Qualification = () => {
@@ -25,18 +29,110 @@ const Qualification = () => {
     subject: "",
     grade: "",
   });
+  const [isEditingQualification, setIsEditingQualification] = useState(false);
   const [isEditingSubject, setIsEditingSubject] = useState(false);
+  const [currentId, setCurrentId] = useState(0);
   const validationRules = object().shape({
     qualificationType: string().required("Qualification type is required"),
     examNumber: string().required("Exam number is required"),
-    subject: subjects.length > 0 ? string() : string().required("Subject is required"),
-    grade: subjects.length > 0 ? string() : string().required("Grade is required"),
-    certificate: mixed().required('Certificate is required'),
-  })
+    subject:
+      isEditingQualification || subjects?.length > 0
+        ? string().notRequired()
+        : string().required("Subject is required"),
+    grade:
+      isEditingQualification || subjects?.length > 0
+        ? string().notRequired()
+        : string().required("Grade is required"),
+    certificate: isEditingQualification
+      ? mixed().notRequired()
+      : mixed().required("Certificate is required"),
+  });
 
-  const createQualificationMutation = useMutation({mutationFn: async (payload: FormData) => {
-    return (await api.post('/StudentInfo/StudentInfo/CreateUpdateQualification', payload)) as Response;
-  }})
+  const createQualificationMutation = useMutation({
+    mutationFn: async (payload: FormData) => {
+      return (await api.post(
+        "/StudentInfo/StudentInfo/CreateUpdateQualification",
+        payload
+      )) as Response;
+    },
+  });
+  const deleteQualificationMutation = useMutation({
+    mutationFn: async (id: string | number) => {
+      return (await api.post(
+        `/StudentInfo/StudentInfo/DeleteQualification?Id=${id}`
+      )) as Response;
+    },
+  });
+  const qualificationQuery = useQuery({
+    queryKey: ["get-all-qualifications"],
+    queryFn: async () => {
+      return (await api.get(`/StudentInfo/StudentInfo/GetAllQualification`))
+        ?.data as QualificationResponse;
+    },
+  });
+
+  const qualification = qualificationQuery.data?.data as Qualification[];
+
+  const handleCreateorUpdateQualification = async (
+    values: FormikValues,
+    resetForm: () => void
+  ) => {
+    const payload = new FormData();
+    try {
+      payload.append("Id", currentId ? `${currentId}` : "0");
+      payload.append("ApplicantId", user?.applicantId);
+      payload.append("QualificationType", values.qualificationType);
+      payload.append("ExamNumber", values.examNumber);
+      if (values.certificate) {
+        payload.append("Certificate", values.certificate);
+      }
+      payload.append("CertificateiUrl", "");
+      values.subjects?.forEach((subject: Subject, index: number) => {
+        payload.append(`Subjects[${index}].subject`, subject.subject);
+        payload.append(`Subjects[${index}].grade`, subject.grade);
+        payload.append(`Subjects[${index}].activeStatus`, "true");
+        payload.append(`Subjects[${index}].isDeleted`, "false");
+      });
+      payload.append("isDeleted", "false");
+      payload.append("IsSubmmited", "true");
+      await createQualificationMutation.mutateAsync(payload, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+          setSubjects([]);
+          resetForm();
+          setIsEditingQualification(false);
+          setCurrentId(0);
+          qualificationQuery.refetch();
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.message || error?.response?.data?.message,
+      });
+    }
+  };
+
+  const handleDeleteQualification = async (id: string | number) => {
+    try {
+      await deleteQualificationMutation.mutateAsync(id, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.message || error?.response?.data?.message,
+      });
+    }
+  };
 
   const formik = useFormik<FormikValues>({
     initialValues: {
@@ -47,40 +143,11 @@ const Qualification = () => {
       subject: "",
       grade: "",
     },
-    onSubmit: async (values, {resetForm}) => {
-      const payload = new FormData();
-      try {
-        payload.append("ApplicantId", user?.applicantId)
-        payload.append("QualificationType", values.qualificationType);
-        payload.append("ExamNumber", values.examNumber);
-        if (values.certificate) {
-          payload.append("Certificate", values.certificate);
-        }
-        values.subjects?.forEach((subject: Subject, index: number) => {
-          payload.append(`Subjects[${index}].Subject`, subject.subject);
-          payload.append(`Subjects[${index}].Grade`, subject.grade);
-        })
-        payload.append("isDeleted", 'false');
-        await createQualificationMutation.mutateAsync(payload, {
-          onSuccess: (data) => {
-            notification.success({
-              message: "Success",
-              description: data?.message,
-            });
-            setSubjects([]);
-            resetForm();
-          },
-        })
-      }
-      catch (error: any) {
-        notification.error({
-          message: "Error",
-          description: error?.message || error?.response?.data?.message,
-        });
-      }
+    onSubmit: async (values, { resetForm }) => {
+      handleCreateorUpdateQualification(values, resetForm);
     },
     validationSchema: validationRules,
-  })
+  });
 
   const columns = [
     {
@@ -137,14 +204,15 @@ const Qualification = () => {
 
   const handleAddSubject = () => {
     const hasValue = !!formik.values.subject && !!formik.values.grade;
-    const alreadyExists = subjects?.some((x) => x.subject === formik.values.subject);
+    const alreadyExists = subjects?.some(
+      (x) => x.subject === formik.values.subject
+    );
     if (hasValue) {
       if (alreadyExists && !isEditingSubject) {
         notification.error({
           message: "Subject already exists",
         });
-      }
-      else {
+      } else {
         if (isEditingSubject) {
           let index = subjects?.findIndex(
             (x) =>
@@ -171,6 +239,14 @@ const Qualification = () => {
     }
   };
 
+  const editQualification = (item: Qualification) => {
+    setIsEditingQualification(true);
+    formik.setFieldValue("qualificationType", item.qualificationType);
+    formik.setFieldValue("examNumber", item.examNumber);
+    setSubjects(item.subjects);
+    setCurrentId(item.id);
+  };
+
   const handleSubmitForm = () => {
     formik.setFieldValue("subjects", subjects);
     formik.submitForm();
@@ -179,75 +255,114 @@ const Qualification = () => {
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files;
     if (file) {
-      formik.setFieldValue('certificate', file[0])
+      formik.setFieldValue("certificate", file[0]);
     }
   };
 
   return (
     <FormikProvider value={formik}>
       <Form>
-      <section className={styles.section}>
-        <h2>Qualifications</h2>
-        <br />
-        <p>Input details of your attained qualifications (if any)</p>
-      </section>
-      <hr />
-      <div className={styles.section}>
-        <Input
-          name="qualificationType"
-          label="Qualification Type"
-          placeholder="Enter qualification"
-        />
-        <Input
-          name="examNumber"
-          label="Exam Number"
-          placeholder="Enter exam number"
-        />
-        <section className={styles.grid}>
-          <Input name="subject" label="Subject" placeholder="Subject" />
-          <Input name="grade" label="Grade" placeholder="Enter grade" />
+        <section className={styles.section}>
+          <h2>Qualifications</h2>
+          <br />
+          <p>Input details of your attained qualifications (if any)</p>
+          <p>{isEditingQualification ? "is editing" : "not editing"}</p>
         </section>
-        <button
-          type="button"
-          onClick={handleAddSubject}
-          className={styles.addSubject}
-        >
-          <span>+</span>
-          <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
-        </button>
-        <br />
-        {subjects?.length > 0 && (
-          <Table
-            dataSource={subjects}
-            columns={columns}
-            pagination={false}
-            rowKey={(record) => record?.subject}
+        <hr />
+        <div className={styles.section}>
+          {qualification?.length > 0 &&
+            qualification
+              ?.filter((x) => x.applicantId === user?.applicantId)
+              ?.map((x) => (
+                <section key={x.examNumber} className="space-between">
+                  <div>
+                    <h5>{x.qualificationType}</h5>
+                    <small>{x.examNumber}</small>
+                  </div>
+                  <div className="small-gap">
+                    <button
+                      onClick={() => editQualification(x)}
+                      type="button"
+                      className={styles.transparentBtn}
+                    >
+                      <Edit />
+                    </button>
+                    <button
+                      onClick={() => handleDeleteQualification(x.id)}
+                      type="button"
+                      className={styles.transparentBtn}
+                    >
+                      <Trash />
+                    </button>
+                  </div>
+                </section>
+              ))}
+          <br />
+          <Input
+            name="qualificationType"
+            label="Qualification Type"
+            placeholder="Enter qualification"
           />
-        )}
-        <br />
-        <Upload
-          fileName={formik.values.certificate?.name}
-          fileSize={formik.values.certificate?.size}
-          onChange={handleFileChange}
-          name="upload"
-          label="Upload Certificate"
-        />
-        <br />
-        <button
-          onClick={handleSubmitForm}
-          type="button"
-          className={styles.addQualification}
-        >
-          <div>
+          <Input
+            name="examNumber"
+            label="Exam Number"
+            placeholder="Enter exam number"
+          />
+          <section className={styles.grid}>
+            <Input name="subject" label="Subject" placeholder="Subject" />
+            <Input name="grade" label="Grade" placeholder="Enter grade" />
+          </section>
+          <button
+            type="button"
+            onClick={handleAddSubject}
+            className={styles.addSubject}
+          >
             <span>+</span>
-          </div>
-          <span>
-            <b>
-            {createQualificationMutation.isPending ? "Adding Qualification..." : "Add Qualification"}
-            </b>
-          </span>
-        </button>
-      </div>
+            <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
+          </button>
+          <br />
+          {subjects?.length > 0 && (
+            <Table
+              dataSource={subjects}
+              columns={columns}
+              pagination={false}
+              rowKey={(record) => record?.subject}
+            />
+          )}
+          <br />
+          <Upload
+            fileName={formik.values.certificate?.name}
+            fileSize={formik.values.certificate?.size}
+            onChange={handleFileChange}
+            name="upload"
+            label="Upload Certificate"
+          />
+          <br />
+          <button
+            onClick={handleSubmitForm}
+            type="button"
+            className={styles.addQualification}
+          >
+            <div>
+              <span>+</span>
+            </div>
+            <span>
+              {isEditingQualification ? (
+                <b>
+                  {createQualificationMutation.isPending
+                    ? "Saving..."
+                    : "Save Changes"}
+                </b>
+              ) : (
+                <b>
+                  {createQualificationMutation.isPending
+                    ? "Adding Qualification..."
+                    : "Add Qualification"}
+                </b>
+              )}
+            </span>
+          </button>
+        </div>
       </Form>
     </FormikProvider>
   );

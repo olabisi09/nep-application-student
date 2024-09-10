@@ -22,20 +22,8 @@ export interface GetCategoriesResponse extends Response {
 
 export interface Category {
   categoryCode: string;
-  programTypeCode: string;
-  programCategoryCode: null;
-  code: string;
   name: string;
   description: string;
-  requirements: string;
-  duration: string;
-  qualification: string;
-  careerProspect: string;
-  tuition: string;
-  curriculum: string;
-  scholarship: string;
-  userStory: string;
-  accreditation: string;
   id: number;
   created: string;
   createdBy: null;
@@ -79,6 +67,7 @@ export interface Event {
   imageUrl: string;
   activeStatus: boolean;
   isDeleted: boolean;
+  created: string;
 }
 
 export interface GetFaqResponse extends Response {

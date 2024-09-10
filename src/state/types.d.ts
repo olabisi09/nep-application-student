@@ -5,10 +5,13 @@ interface Subject {
 }
 
 interface Qualification {
+  id: number;
+  applicantId: string;
   qualificationType: string,
   examNumber: string,
   subjects: Subject[],
-  certificate: string
+  certificate: string,
+  isDeleted: boolean
 }
 
 interface Institution {
