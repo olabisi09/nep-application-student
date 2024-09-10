@@ -1,10 +1,7 @@
 import styles from "./main.module.scss";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
-import { Form, Formik } from "formik";
-import { Button } from "../../custom";
 import { useCallback, useState } from "react";
-import * as Yup from "yup";
 import {
   Institution,
   PersonalInfo,
@@ -19,6 +16,7 @@ const Onboarding = () => {
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
+<<<<<<< HEAD
   const validationRules = [
     Yup.object().shape({
       qualificationType: Yup.string(),
@@ -37,6 +35,8 @@ const Onboarding = () => {
     }),
   ];
 
+=======
+>>>>>>> 6e5f7f2938f607a0c5a6e83e4a9ecc803b5a3607
   const handlePrevState = useCallback(() => {
     prevStep();
   }, []);

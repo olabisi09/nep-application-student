@@ -10,13 +10,17 @@ import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
 
 const validationSchema = Yup.object().shape({
-  email: validator.email,
   password: validator.password,
+  confirmPassword: validator.confirmPassword,
 });
 
 const ResetPassword = () => {
   const { notification } = App.useApp();
   const navigate = useNavigate();
+
+  const queryParams = new URLSearchParams(window.location.search);
+  const token = queryParams.get("token") ?? "";
+  const email = queryParams.get("email") ?? "";
 
   const resetPasswordMutation = useMutation({
     mutationKey: ["reset-password"],
@@ -28,10 +32,10 @@ const ResetPassword = () => {
     // resetForm: () => void
   ) => {
     const payload: ResetPasswordPayload = {
-      email: values.email,
+      email: email,
       password: values.password,
       confirmPassword: values.confirmPassword,
-      token: "",
+      token: token,
     };
 
     try {
