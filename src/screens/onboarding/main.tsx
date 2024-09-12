@@ -29,7 +29,12 @@ const Onboarding = () => {
       case 1:
         return <PersonalInfo onNextClick={nextStep} />;
       case 2:
-        return <Qualification />;
+        return (
+          <Qualification
+            onNextClick={handleNextState}
+            onPrevClick={handlePrevState}
+          />
+        );
       case 3:
         return (
           <Institution
