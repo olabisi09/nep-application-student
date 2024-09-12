@@ -25,3 +25,29 @@ export const formatMonthYear = (date: string) => {
     return "";
   }
 };
+
+export const formatFullDate = (date: string) => {
+  if (!date) return "";
+
+  try {
+    const dateObject = parseISO(date);
+    const formattedDate = format(dateObject, "d, MMM yyyy");
+    return formattedDate;
+  } catch (error) {
+    console.error("Invalid date format:", date, error);
+    return "";
+  }
+};
+
+export const formattedTime = (date: string) => {
+  if (!date) return "";
+
+  try {
+    const dateObject = parseISO(date);
+    const formattedDate = format(dateObject, "h:mm a");
+    return formattedDate;
+  } catch (error) {
+    console.error("Invalid date format:", date, error);
+    return "";
+  }
+};

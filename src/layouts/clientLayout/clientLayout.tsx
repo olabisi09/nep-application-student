@@ -35,7 +35,7 @@ const ClientLayout = () => {
     {
       title: "Student And Staff",
       links: [
-        { title: "Apply Now", path: "/apply" },
+        { title: "Apply Now", path: "/register" },
         { title: "Student Portal", path: "/student-portal" },
         { title: "Teachers", path: "/teachers" },
         { title: "Alumni Club", path: "/alumni-club" },
@@ -72,7 +72,7 @@ const ClientLayout = () => {
               </NavLink>
             </li>
             <li>
-              <NavLink to={"/apply"}>
+              <NavLink to={"/onboarding"}>
                 {({ isActive }) => (
                   <>
                     <span>Apply</span>

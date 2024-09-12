@@ -7,7 +7,7 @@ export const routes = {
     resetPassword: "reset-password",
   },
   main: {
-    home: "/home",
+    home: "/admission",
     contactUs: "/contact-us",
     studentLife: "/student-life",
     courseDetails: "/course-details",

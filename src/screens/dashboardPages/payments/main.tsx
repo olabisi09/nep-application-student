@@ -2,14 +2,18 @@ import Button from "../../../custom/button/button";
 import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Error } from "../../../assets/Error.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
-import styles from "../dashboardPage.module.scss";
 import { App, Modal, Spin, Table } from "antd";
-import { data } from "./data";
 import { useEffect, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { queryProcessedPayment } from "../../../utils/request";
+import {
+  getPaymentHistoryByApplicantId,
+  queryProcessedPayment,
+} from "../../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../../utils/store";
+import styles from "../dashboardPage.module.scss";
+import statusStyles from "./style.module.scss";
+import { formatFullDate, formattedTime } from "../../../utils/formatDate";
 
 const Payments = () => {
   const [showModal, setShowModal] = useState(false);
@@ -30,13 +34,21 @@ const Payments = () => {
         queryFn: () => queryProcessedPayment(transactionRef),
         enabled: !!transactionRef,
       },
+      {
+        queryKey: ["get-payment-history"],
+        queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId),
+      },
     ],
   });
 
   const queryProcessedPaymentQuery = queries[0];
+  const paymentHistoryQuery = queries[1];
 
   const queryProcessedPaymentData = queryProcessedPaymentQuery?.data;
   const isQueryProcessedPaymentLoading = queryProcessedPaymentQuery?.isLoading;
+
+  const paymentHistoryData = paymentHistoryQuery?.data?.data;
+  const isPaymentHistoryLoading = paymentHistoryQuery?.isLoading;
 
   useEffect(() => {
     if (queryProcessedPaymentData?.transactionStatus === PAYMENT_SUCCESSFUL) {
@@ -56,52 +68,52 @@ const Payments = () => {
 
   const column = [
     {
-      title: "Email",
-      dataIndex: "Email",
-      key: "Email",
+      title: "Reference Number",
+      dataIndex: "paymentReference",
+      key: "paymentReference",
     },
     {
-      title: "Phone No.",
-      dataIndex: "Phone",
-      key: "Phone",
+      title: "Category",
+      dataIndex: "category",
+      key: "category",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
-      title: "Student Name",
-      dataIndex: "StudenName",
-      key: "StudenName",
+      title: "Item",
+      dataIndex: "item",
+      key: "item",
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
-      title: "Date",
-      dataIndex: "TransDate",
-      key: "TransDate",
+      title: "Payment Date",
+      dataIndex: "paymentDate",
+      key: "paymentDate",
+      render: (text: string) => (
+        <div className={statusStyles.date}>
+          <p>{formatFullDate(text)}</p>
+          <p>{formattedTime(text)}</p>
+        </div>
+      ),
     },
     {
-      title: "Email",
-      dataIndex: "Email",
-      key: "Email",
-    },
-    {
-      title: "Phone No.",
-      dataIndex: "Phone",
-      key: "Phone",
-      render: (text: string) => <span>{text || "N/A"}</span>,
-    },
-    {
-      title: "Student Name",
-      dataIndex: "StudenName",
-      key: "StudenName",
-      render: (text: string) => <span>{text || "N/A"}</span>,
-    },
-    {
-      title: "Date",
-      dataIndex: "TransDate",
-      key: "TransDate",
+      title: "Status",
+      dataIndex: "paymentStatus",
+      key: "paymentStatus",
+      render: (text: string) => (
+        <span
+          className={
+            text === PAYMENT_SUCCESSFUL
+              ? statusStyles.completed
+              : statusStyles.pending
+          }
+        >
+          {text}
+        </span>
+      ),
     },
   ];
 
-  if (isQueryProcessedPaymentLoading) {
+  if (isPaymentHistoryLoading || isQueryProcessedPaymentLoading) {
     return <Spin size="large" />;
   }
 
@@ -121,7 +133,7 @@ const Payments = () => {
       >
         <Table
           columns={column}
-          dataSource={data}
+          dataSource={paymentHistoryData}
           className={styles.row}
           rowKey={"DueYear"}
           scroll={{ x: 400 }}

@@ -146,3 +146,8 @@ export const getAllGender = async () => {
   return (await api.get("/Utilities/Utilities/GetAllGenders"))
     ?.data as GenderResponse;
 };
+
+export const getPaymentHistoryByApplicantId = async (id: string) => {
+  return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))
+    ?.data;
+};

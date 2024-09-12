@@ -249,3 +249,17 @@
     bottom: 11rem;
   }
 }
+
+.historyImg{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.managementImg{
+  max-width: 374px;
+max-height: 298px;
+
+}
+.management h3, .history h3{
+  text-align: center;
+}
