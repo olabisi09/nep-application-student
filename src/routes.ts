@@ -21,7 +21,7 @@ export const routes = {
     viewInstitute: "/view-institute/:id",
     payments: "/payments",
     qualification: "/qualification",
-    viewQualification: "/view-qualification",
+    viewQualification: "/view-qualification/:id",
     dashboard: "/dashboard",
   },
   onboarding: "/onboarding",

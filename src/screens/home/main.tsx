@@ -1,15 +1,10 @@
 import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
 import news1 from "../../assets/news-1.png";
-import news2 from "../../assets/news-2.png";
-import news3 from "../../assets/news-3.png";
-import { ReactComponent as Handshake } from "../../assets/handshake.svg";
-import { ReactComponent as Badge } from "../../assets/badge.svg";
-import { ReactComponent as Support } from "../../assets/support.svg";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
-import { Link, useNavigate } from "react-router-dom";
-import { useQueries } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import {
   GetCategoriesResponse,
@@ -18,35 +13,55 @@ import {
   Event,
   GetFaqResponse,
   Faq,
+  GetWhyUsResponse,
+  WhyUs,
+  GetFaqItemResponse,
+  FaqTitle,
+  Category,
+  Program,
 } from "./types";
+import { format } from "date-fns";
 
 const Home = () => {
   const navigate = useNavigate();
-  const [faqQuery, newsQuery] = useQueries({
+
+  const faqQuery = useQuery({
+    queryKey: ["get-faq"],
+    queryFn: async () =>
+      (await api.get("/HomePage/homePage/GetAllFaq"))?.data as GetFaqResponse,
+  });
+  const facultyQuery = useQuery({
+    queryKey: ["get-faculties"],
+    queryFn: async () =>
+      (await api.get("/Academics/GetAllCategoryAsync"))
+        ?.data as GetCategoriesResponse,
+  });
+  const faculties = facultyQuery.data?.data as Category[];
+  const faqTitle = faqQuery.data?.data as FaqTitle;
+
+  const [programQuery, whyQuery, faqItemQuery, newsQuery] = useQueries({
     queries: [
-      // {
-      //   queryKey: ["get-faculties"],
-      //   queryFn: async () =>
-      //     (await api.get("/Academics/GetAllCategoryAsync"))
-      //       ?.data as GetCategoriesResponse,
-      // },
-      // {
-      //   queryKey: ["get-programs"],
-      //   queryFn: async () =>
-      //     (await api.get("/Academics/GetAllProgramAsync"))
-      //       ?.data as GetProgramsResponse,
-      // },
-      // {
-      //   queryKey: ["get-why-school"],
-      //   queryFn: async () =>
-      //     (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId"))
-      //       ?.data as GetProgramsResponse,
-      // },
       {
-        queryKey: ["get-faq"],
+        queryKey: ["get-programs"],
         queryFn: async () =>
-          (await api.get("/HomePage/homePage/GetFaqItemsByFaqId?Id=3"))
-            ?.data as GetFaqResponse,
+          (await api.get(`/Academics/GetAllProgramAsync`))
+            ?.data as GetProgramsResponse,
+      },
+      {
+        queryKey: ["get-why-school"],
+        queryFn: async () =>
+          (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"))
+            ?.data as GetWhyUsResponse,
+      },
+      {
+        queryKey: ["get-faq-items"],
+        queryFn: async () =>
+          (
+            await api.get(
+              `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
+            )
+          )?.data as GetFaqItemResponse,
+        enabled: !!faqTitle?.id,
       },
       {
         queryKey: ["get-news-and-events"],
@@ -57,14 +72,17 @@ const Home = () => {
     ],
   });
 
+  const programs = programQuery.data?.data as Program[];
+  const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
-  const faqs = faqQuery.data?.data as Faq[];
+  const faqItems = faqItemQuery.data?.data as Faq[];
 
-  const courses = [
-    "Management & Social Sciences",
-    "B.Sc Accounting",
-    "B.Sc Banking and Finance",
-  ];
+  const newsDates = (event: Event) => {
+    const formattedDates =
+      format(new Date(event?.created), "dd MMMM, yyyy") || "N/A";
+    return formattedDates;
+  };
+
   return (
     <div>
       <section className={styles.hero}>
@@ -88,45 +106,30 @@ const Home = () => {
         </p>
         <br />
         <div className={styles.flexColumn}>
-          <Accordion
-            title="M.Sc Computer Science"
-            children={
-              <>
-                {courses.map((course) => (
-                  <div key={course} className={styles.course}>
-                    <p>{course}</p>
-                    <div className="small-gap">
-                      <button onClick={() => navigate("/course-details")}>
-                        Read more
-                      </button>
-                      <button>Apply</button>
-                    </div>
-                  </div>
-                ))}
-              </>
-            }
-          />
-          <Accordion
-            title="M.Sc Computer Science"
-            children={
-              <>
-                {courses.map((course) => (
-                  <div key={course} className={styles.course}>
-                    <p>{course}</p>
-                    <div className="small-gap">
-                      <button>Read more</button>
-                      <button>Apply</button>
-                    </div>
-                  </div>
-                ))}
-              </>
-            }
-          />
-          <Accordion title="Natural and Applied Science" />
-          <Accordion title="Education" />
-          <Accordion title="Engineering" />
-          <Accordion title="Health Science" />
-          <Accordion title="Law and Arts" />
+          {faculties &&
+            faculties?.map((item) => (
+              <Accordion
+                title={item.name}
+                key={item.id}
+                children={
+                  <>
+                    {programs
+                      ?.filter((x) => x.categoryCode === item.categoryCode)
+                      ?.map((program) => (
+                        <div key={program.id} className={styles.course}>
+                          <p>{program.name}</p>
+                          <div className="small-gap">
+                            <button onClick={() => navigate("/course-details")}>
+                              Read more
+                            </button>
+                            <button>Apply</button>
+                          </div>
+                        </div>
+                      ))}
+                  </>
+                }
+              />
+            ))}
         </div>
       </section>
       <section className={styles.whySchool}>
@@ -136,54 +139,27 @@ const Home = () => {
         </div>
         <br />
         <div className={styles.smallGap}>
-          <div className={styles.why}>
-            <Handshake />
-            <h3>EXPERTISE</h3>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-              porro mollitia quisquam eum voluptas sequi eos eligendi officiis
-              necessitatibus fugit, vitae unde, tempora molestiae quam quia quae
-              odit ipsa omnis!
-            </p>
-          </div>
-          <div className={styles.why}>
-            <Badge />
-            <h3>QUALITY</h3>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-              porro mollitia quisquam eum voluptas sequi eos eligendi officiis
-              necessitatibus fugit, vitae unde, tempora molestiae quam quia quae
-              odit ipsa omnis!
-            </p>
-          </div>
-          <div className={styles.why}>
-            <Support />
-            <h3>SUPPORT</h3>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat
-              porro mollitia quisquam eum voluptas sequi eos eligendi officiis
-              necessitatibus fugit, vitae unde, tempora molestiae quam quia quae
-              odit ipsa omnis!
-            </p>
-          </div>
+          {whys &&
+            whys?.length > 0 &&
+            whys?.map((item) => (
+              <div className={styles.why} key={item.id}>
+                <img src={item.iconUrl} alt="icon" className={styles.whyIcon} />
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+              </div>
+            ))}
         </div>
       </section>
       <section className={styles.faq}>
         <div className={styles.faqHeading}>
-          <h2>Frequently asked questions</h2>
+          <h2>{faqTitle?.name}</h2>
           <br />
-          <p className={styles.faqDescription}>
-            These are the most commonly asked questions about Kwarafa
-            University. Can&apos;t find what you&apos;re looking for?{" "}
-            <a href="/">
-              <u>Contact our friendly team.</u>
-            </a>
-          </p>
+          <p className={styles.faqDescription}>{faqTitle?.description}</p>
         </div>
         <div className={styles.answers}>
-          {faqs &&
-            faqs.length > 0 &&
-            faqs.map((item, index) => (
+          {faqItems &&
+            faqItems.length > 0 &&
+            faqItems.map((item, index) => (
               <details open={index === 0} key={item.id}>
                 <summary>
                   <span>{item.question}</span>
@@ -209,7 +185,7 @@ const Home = () => {
                   <img src={news1} alt="" />
                 </div>
                 <h4>{item.title}</h4>
-                <small>May 23rd, 2023</small>
+                <small>{newsDates(item)}</small>
                 <p>{item.description}</p>
               </div>
             ))}

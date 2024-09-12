@@ -22,20 +22,8 @@ export interface GetCategoriesResponse extends Response {
 
 export interface Category {
   categoryCode: string;
-  programTypeCode: string;
-  programCategoryCode: null;
-  code: string;
   name: string;
   description: string;
-  requirements: string;
-  duration: string;
-  qualification: string;
-  careerProspect: string;
-  tuition: string;
-  curriculum: string;
-  scholarship: string;
-  userStory: string;
-  accreditation: string;
   id: number;
   created: string;
   createdBy: null;
@@ -79,9 +67,22 @@ export interface Event {
   imageUrl: string;
   activeStatus: boolean;
   isDeleted: boolean;
+  created: string;
 }
 
 export interface GetFaqResponse extends Response {
+  data: FaqTitle;
+}
+
+export interface FaqTitle {
+  id: number;
+  name: string;
+  description: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+export interface GetFaqItemResponse extends Response {
   data: Faq[];
 }
 
@@ -90,6 +91,20 @@ export interface Faq {
   question: string;
   answer: string;
   faqId: number;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+export interface GetWhyUsResponse extends Response {
+  data: WhyUs[];
+}
+
+export interface WhyUs {
+  id: number;
+  whyId: number;
+  name: string;
+  description: string;
+  iconUrl: string;
   activeStatus: boolean;
   isDeleted: boolean;
 }
