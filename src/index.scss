@@ -113,8 +113,13 @@ button {
 }
 
 .underline {
-  display: block;
-  background-color: var(--color-secondary);
-  height: 6px;
-  width: 60%;
+	display: block;
+	background-color: var(--color-secondary);
+	height: 6px;
+	width: 60%;
+}
+
+.logos{
+	width: 6rem;
+	height: 6rem;
 }
