@@ -21,6 +21,7 @@ import {
   Program,
 } from "./types";
 import { format } from "date-fns";
+import { routes } from "../../routes";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -30,12 +31,14 @@ const Home = () => {
     queryFn: async () =>
       (await api.get("/HomePage/homePage/GetAllFaq"))?.data as GetFaqResponse,
   });
+
   const facultyQuery = useQuery({
     queryKey: ["get-faculties"],
     queryFn: async () =>
       (await api.get("/Academics/GetAllCategoryAsync"))
         ?.data as GetCategoriesResponse,
   });
+
   const faculties = facultyQuery.data?.data as Category[];
   const faqTitle = faqQuery.data?.data as FaqTitle;
 
@@ -83,6 +86,10 @@ const Home = () => {
     return formattedDates;
   };
 
+  const handleApplyNavigate = () => {
+    navigate(routes.auth.register);
+  };
+
   return (
     <div>
       <section className={styles.hero}>
@@ -90,14 +97,17 @@ const Home = () => {
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button>Apply Now</button>
+        <button onClick={handleApplyNavigate}>Apply Now</button>
       </section>
+
       <section className={styles.programmes}>
         <div className={styles.heading}>
           <h2>Explore Programs and Academics</h2>
           <span className="underline"></span>
         </div>
+
         <br />
+        
         <p className={styles.body}>
           Advance your studies by enrolling to take one of our Graduate programs
           which shape you for a more diverging economy. Kwararafa University
@@ -105,6 +115,7 @@ const Home = () => {
           Natural and Applied Sciences and Education.
         </p>
         <br />
+
         <div className={styles.flexColumn}>
           {faculties &&
             faculties?.map((item) => (
@@ -119,7 +130,7 @@ const Home = () => {
                         <div key={program.id} className={styles.course}>
                           <p>{program.name}</p>
                           <div className="small-gap">
-                            <button onClick={() => navigate("/course-details")}>
+                            <button onClick={() => navigate(`/course-details/${program?.id}`)}>
                               Read more
                             </button>
                             <button>Apply</button>
@@ -132,11 +143,13 @@ const Home = () => {
             ))}
         </div>
       </section>
+
       <section className={styles.whySchool}>
         <div className={styles.heading}>
           <h2>Why Kwararafa University?</h2>
           <span className="underline"></span>
         </div>
+
         <br />
         <div className={styles.smallGap}>
           {whys &&
@@ -150,12 +163,14 @@ const Home = () => {
             ))}
         </div>
       </section>
+
       <section className={styles.faq}>
         <div className={styles.faqHeading}>
           <h2>{faqTitle?.name}</h2>
           <br />
           <p className={styles.faqDescription}>{faqTitle?.description}</p>
         </div>
+
         <div className={styles.answers}>
           {faqItems &&
             faqItems.length > 0 &&
@@ -171,12 +186,15 @@ const Home = () => {
           <Scroll className={styles.scroll} />
         </div>
       </section>
+
       <section className={styles.news}>
         <div className={styles.heading}>
           <h2>News and Events</h2>
           <span className="underline"></span>
         </div>
+
         <br />
+
         <div className={styles.posts}>
           {events &&
             events?.map((item) => (

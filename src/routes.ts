@@ -10,7 +10,7 @@ export const routes = {
     home: "/admission",
     contactUs: "/contact-us",
     studentLife: "/student-life",
-    courseDetails: "/course-details",
+    courseDetails: "/course-details/:id",
     aboutUs: "/about-us",
   },
   dashboard: {
