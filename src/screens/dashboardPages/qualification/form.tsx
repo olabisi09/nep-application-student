@@ -171,17 +171,40 @@ const QualificationForm: FC<ComponentProps> = ({
   const validationSchema = object().shape({
     qualificationType: string().required("Qualification type is required"),
     examNumber: string().required("Exam number is required"),
-    subject:
-      isEditing || subjects?.length > 0
-        ? string().notRequired()
-        : string().required("Subject is required"),
-    grade:
-      isEditing || subjects?.length > 0
-        ? string().notRequired()
-        : string().required("Grade is required"),
-    certificate: isEditing
-      ? mixed().notRequired()
-      : mixed().required("Certificate is required"),
+    subject: string().when([], {
+      is: () => isEditing || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) => passSchema.required("Subject is required"),
+    }),
+    grade: string().when([], {
+      is: () => isEditing || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) => passSchema.required("Grade is required"),
+    }),
+    certificate: mixed().when([], {
+      is: () => isEditing || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) =>
+        passSchema
+          .required("Certificate is required")
+          .test(
+            "fileFormat",
+            "*Only image or pdf files are allowed",
+            (value) => {
+              if (value) {
+                const supportedFormats = ["image", "application/pdf"];
+                return supportedFormats.includes((value as File)?.type);
+              }
+              return true;
+            }
+          )
+          .test("fileSize", "File size must be less than 3MB", (value) => {
+            if (value) {
+              return (value as File)?.size <= 3145728;
+            }
+            return true;
+          }),
+    }),
   });
 
   const formik = useFormik({

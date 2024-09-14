@@ -4,13 +4,14 @@ import { ReactComponent as Edit } from "../../assets/pencil-paper.svg";
 import { Input } from "../../custom";
 import Upload from "../../custom/upload/upload";
 import styles from "./styles.module.scss";
-import { useState } from "react";
+import { FC, useState } from "react";
 import { App, Table } from "antd";
 import { mixed, object, string } from "yup";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
+import OnboardingButtonGroup from "./onboardingButtonGroup";
 
 interface Subject {
   subject: string;
@@ -21,7 +22,12 @@ interface QualificationResponse extends Response {
   data: Qualification[];
 }
 
-const Qualification = () => {
+interface ComponentProps {
+  onPrevClick: () => void;
+  onNextClick: () => void;
+}
+
+const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const { notification } = App.useApp();
   const user = useAtomValue(userAtom);
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -35,17 +41,40 @@ const Qualification = () => {
   const validationRules = object().shape({
     qualificationType: string().required("Qualification type is required"),
     examNumber: string().required("Exam number is required"),
-    subject:
-      isEditingQualification || subjects?.length > 0
-        ? string().notRequired()
-        : string().required("Subject is required"),
-    grade:
-      isEditingQualification || subjects?.length > 0
-        ? string().notRequired()
-        : string().required("Grade is required"),
-    certificate: isEditingQualification
-      ? mixed().notRequired()
-      : mixed().required("Certificate is required"),
+    subject: string().when([], {
+      is: () => isEditingQualification || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) => passSchema.required("Subject is required"),
+    }),
+    grade: string().when([], {
+      is: () => isEditingQualification || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) => passSchema.required("Grade is required"),
+    }),
+    certificate: mixed().when([], {
+      is: () => isEditingQualification || subjects?.length > 0,
+      then: (passSchema) => passSchema,
+      otherwise: (passSchema) =>
+        passSchema
+          .required("Certificate is required")
+          .test(
+            "fileFormat",
+            "*Only image or pdf files are allowed",
+            (value) => {
+              if (value) {
+                const supportedFormats = ["image", "application/pdf"];
+                return supportedFormats.includes((value as File)?.type);
+              }
+              return true;
+            }
+          )
+          .test("fileSize", "File size must be less than 3MB", (value) => {
+            if (value) {
+              return (value as File)?.size <= 3145728;
+            }
+            return true;
+          }),
+    }),
   });
 
   const createQualificationMutation = useMutation({
@@ -333,7 +362,7 @@ const Qualification = () => {
             fileName={formik.values.certificate?.name}
             fileSize={formik.values.certificate?.size}
             onChange={handleFileChange}
-            name="upload"
+            name="certificate"
             label="Upload Certificate"
           />
           <br />
@@ -361,6 +390,11 @@ const Qualification = () => {
               )}
             </span>
           </button>
+          <OnboardingButtonGroup
+            onClick={onPrevClick}
+            onNextClick={onNextClick}
+            isLoading={false}
+          />
         </div>
       </Form>
     </FormikProvider>
