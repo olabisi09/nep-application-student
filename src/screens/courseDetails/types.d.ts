@@ -103,23 +103,23 @@ interface Tuition {
   programName: string;
 }
 
-interface ApplicationFeeResponse extends GenericResponse {
-  data: ApplicationFee;
-}
+// interface ApplicationFeeResponse extends GenericResponse {
+//   data: ApplicationFee;
+// }
 
-interface ApplicationFee {
-  id: number;
-  modeOfStudyId: number;
-  modeOfStudy: string;
-  program: string;
-  programId: number;
-  fullTimeAmount: number;
-  partTimeAmount: number;
-  applicationBatchId: number;
-  applicationBatchName: string;
-  activeStatus: boolean;
-  isDeleted: boolean;
-}
+// interface ApplicationFee {
+//   id: number;
+//   modeOfStudyId: number;
+//   modeOfStudy: string;
+//   program: string;
+//   programId: number;
+//   fullTimeAmount: number;
+//   partTimeAmount: number;
+//   applicationBatchId: number;
+//   applicationBatchName: string;
+//   activeStatus: boolean;
+//   isDeleted: boolean;
+// }
 
 interface CurriculumResponse extends GenericResponse {
   data: Curriculum[];
@@ -180,4 +180,23 @@ interface TuitionYear {
   isActive: boolean;
   isDeleted: boolean;
   levelName: string;
+}
+
+interface ApplicationFeeResponse extends GenericResponse {
+  data: ApplicationFee[];
+}
+
+interface ApplicationFee {
+  id: number;
+  modeOfStudyId: number;
+  modeOfStudy: string;
+  program: string;
+  programId: number;
+  amount: number;
+  applicationBatchId: number;
+  applicationBatchName: string;
+  activeStatus: boolean;
+  programTypeId: number;
+  programTypeName: string;
+  isDeleted: boolean;
 }

@@ -9,6 +9,7 @@ import {
   getAccreditationByReadMoreId,
   getAdmissionReqByReadMoreId,
   getAdmissionReqDetailsByAdmissionReqId,
+  getAllApplicationFeeByProgramId,
   getAllCurriculumByReadMoreId,
   getAllScholarshipByReadMoreId,
   getAllTestimonialByReadMoreId,
@@ -91,7 +92,7 @@ const CourseDetails = () => {
       },
       {
         queryKey: ["get-application-fee"],
-        queryFn: () => getApplicationFeesByReadMoreId(readMoreId),
+        queryFn: () => getAllApplicationFeeByProgramId(readMoreId),
         enabled: !!readMoreId,
       },
       {
@@ -149,8 +150,7 @@ const CourseDetails = () => {
   const accreditationData =
     accreditationQueries?.data?.data ?? ({} as Accreditation);
   const tuitionData = tuitionQueries?.data?.data ?? ({} as Tuition);
-  const applicationFeeData =
-    applicationFeeQueries?.data?.data ?? ({} as ApplicationFee);
+  const applicationFeeData = applicationFeeQueries?.data?.data ?? [];
   const curriculumData = curriculumQueries?.data?.data ?? [];
   const admissionReqData =
     admissionReqQueries?.data?.data ?? ({} as AdmissionReq);
@@ -160,6 +160,13 @@ const CourseDetails = () => {
   const currentProspectId = careerProspectData?.id;
   const currentAdmissionReqId = admissionReqData?.id;
   const currentTuitionId = tuitionData?.id;
+
+  const filteredFullTimeFees = applicationFeeData?.filter(
+    (item) => item?.modeOfStudy === "Full-time"
+  );
+  const filteredPartTimeFees = applicationFeeData?.filter(
+    (item) => item?.modeOfStudy === "Part-time"
+  );
 
   useEffect(() => {
     setProspectId(String(currentProspectId));
@@ -285,13 +292,30 @@ const CourseDetails = () => {
       <section id="fee" className={styles.fee}>
         <h2>Application Fee</h2>
         <br />
-        <div className={classNames(styles.card, styles.textStart)}>
-          <p>
-            <b>Full-time:</b> Lorem ipsum
-          </p>
-          <p>
-            <b>Part-time:</b> Lorem ipsum
-          </p>
+        <div className={styles.cardWrapper}>
+          {filteredFullTimeFees?.map((item) => (
+            <div className={classNames(styles.card, styles.textStart)}>
+              <p>
+                <b>{item?.programTypeName}</b>
+              </p>
+              <p>
+                <b>Full-time:</b> {item?.amount}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className={styles.cardWrapper}>
+          {filteredPartTimeFees?.map((item) => (
+            <div className={classNames(styles.card, styles.textStart)}>
+              <p>
+                <b>{item?.programTypeName}</b>
+              </p>
+              <p>
+                <b>Part-time:</b> {item?.amount}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 

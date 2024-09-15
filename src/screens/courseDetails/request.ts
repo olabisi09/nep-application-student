@@ -69,3 +69,8 @@ export const getAllTuitionYearByTuitionId = async (id: string | number) => {
   return (await api.get(`/ReadMore/GetAllTuitionYearbyTuitionId?Id=${id}`))
     ?.data as TuitionYearResponse;
 };
+
+export const getAllApplicationFeeByProgramId = async (id: string | number) => {
+  return (await api.get(`/ReadMore/GetFeeSetupByProgramId?Id=${id}`))
+    ?.data as ApplicationFeeResponse;
+};
