@@ -146,3 +146,8 @@ export const getAllGender = async () => {
   return (await api.get("/Utilities/Utilities/GetAllGenders"))
     ?.data as GenderResponse;
 };
+
+export const getAllProgramTypes = async () => {
+  return (await api.get("/Academics/GetAllProgramTypesAsync"))
+    ?.data as programTypeResponse;
+};
