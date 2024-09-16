@@ -12,6 +12,7 @@ interface RegisterPayload {
   programId: number;
   modeOfStudyId: number;
   applicationBatchId: number;
+  programTypeId: number;
 }
 
 interface getAllProgramResponse {
@@ -69,4 +70,18 @@ interface getAllApplicationBatch {
   startDate: string;
   endDate: string;
   isActive: boolean;
+}
+
+interface programTypeResponse {
+  code: number;
+  message: string;
+  data: getAllProgramType[];
+}
+
+interface getAllProgramType {
+  name: string;
+  id: number;
+  created: string;
+  createdBy: null;
+  activeStatus: boolean;
 }

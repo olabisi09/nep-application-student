@@ -20,6 +20,7 @@ export const validator = {
     .email("Invalid email Address")
     .required("Email Address  is required"),
   firstName: string().required("First Name is required"),
+  selectProgramType: string().required("Program Type is required"),
   lastName: string().required("Last Name is required"),
   phone: string().required("phone is required"),
   password: string()

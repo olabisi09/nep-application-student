@@ -151,3 +151,7 @@ export const getPaymentHistoryByApplicantId = async (id: string) => {
   return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))
     ?.data;
 };
+export const getAllProgramTypes = async () => {
+  return (await api.get("/Academics/GetAllProgramTypesAsync"))
+    ?.data as programTypeResponse;
+};

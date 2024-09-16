@@ -13,6 +13,7 @@ import {
 } from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
+import { getAllProgramTypes } from "../../utils/request";
 
 const Register = () => {
   const { notification } = App.useApp();
@@ -37,7 +38,10 @@ const Register = () => {
       programId: values.selectProgram,
       modeOfStudyId: values.selectModeOfStudy,
       applicationBatchId: values.selectApplication,
+      programTypeId: values.selectProgramType,
     };
+
+  
     try {
       await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -76,16 +80,30 @@ const Register = () => {
         queryFn: getAllPrograms,
         retry: 1,
       },
+      {
+        queryKey: ["get-programsTypes"],
+        queryFn: getAllProgramTypes,
+        retry: 1,
+      },
     ],
   });
 
   const applicationBatchDataQuery = queries[0];
   const modeOfStudyDataQuery = queries[1];
   const programDataQuery = queries[2];
+  const programTypeQuery = queries[3];
 
   const applicationBatchData = applicationBatchDataQuery?.data?.data ?? [];
   const modeOfStudyData = modeOfStudyDataQuery?.data?.data ?? [];
   const programData = programDataQuery?.data?.data ?? [];
+
+  const programTypeData = programTypeQuery?.data?.data ?? [];
+
+  const programTypeOptions = programTypeData?.map((item) => (
+    <option key={item?.id} value={item.id}>
+      {item.name}
+    </option>
+  ));
 
   const applicationBatchOptions = applicationBatchData?.map((item) => (
     <option key={item?.id} value={item.id}>
@@ -115,6 +133,7 @@ const Register = () => {
     selectProgram: validator.selectProgram,
     selectModeOfStudy: validator.selectModeOfStudy,
     selectApplication: validator.selectApplication,
+    selectProgramType: validator.selectProgramType,
   });
 
   return (
@@ -140,6 +159,7 @@ const Register = () => {
                     selectApplication: "",
                     selectModeOfStudy: "",
                     selectProgram: "",
+                    programType: "",
                   }}
                   onSubmit={(values, resetForm) => {
                     handleRegister(values);
@@ -178,6 +198,13 @@ const Register = () => {
                             name="selectModeOfStudy"
                             placeholder="Select Mode Of Study"
                             options={modeOfStudyOptions}
+                            onChange={handleChange}
+                          />
+                          <Select
+                            name="selectProgramType"
+                            placeholder="Select Program Type"
+                            label="Select Program Type:"
+                            options={programTypeOptions}
                             onChange={handleChange}
                           />
 
