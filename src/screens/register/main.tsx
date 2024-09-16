@@ -58,7 +58,7 @@ const Register = () => {
     }
   };
 
-  const quaries = useQueries({
+  const queries = useQueries({
     queries: [
       {
         queryKey: ["get-application-batch"],
@@ -79,14 +79,12 @@ const Register = () => {
     ],
   });
 
-  const applicationBatchDataQuery = quaries[0];
-  const modeOfStudyDataQuery = quaries[1];
-  const programDataQuery = quaries[2];
+  const applicationBatchDataQuery = queries[0];
+  const modeOfStudyDataQuery = queries[1];
+  const programDataQuery = queries[2];
 
   const applicationBatchData = applicationBatchDataQuery?.data?.data ?? [];
-
   const modeOfStudyData = modeOfStudyDataQuery?.data?.data ?? [];
-
   const programData = programDataQuery?.data?.data ?? [];
 
   const applicationBatchOptions = applicationBatchData?.map((item) => (
