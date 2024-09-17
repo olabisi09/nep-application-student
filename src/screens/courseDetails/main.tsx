@@ -14,7 +14,6 @@ import {
   getAllScholarshipByReadMoreId,
   getAllTestimonialByReadMoreId,
   getAllTuitionYearByTuitionId,
-  getApplicationFeesByReadMoreId,
   getReadMoreCareerProspectByReadMoreId,
   getReadMoreCareerProspectItemByCareerProspectId,
   getReadMoreCourseOverviewByReadMoreId,
@@ -31,21 +30,6 @@ const CourseDetails = () => {
 
   const { id } = useParams();
   const readMoreId = id ?? "";
-
-  const tabs = [
-    {
-      name: "O'Level",
-      content: <List />,
-    },
-    {
-      name: "Direct Entry",
-      content: <List />,
-    },
-    {
-      name: "Subsidiary",
-      content: <List />,
-    },
-  ];
 
   const queries = useQueries({
     queries: [
@@ -345,15 +329,6 @@ const CourseDetails = () => {
                   </td>
                 ))}
               </tr>
-
-              {/* {Array.from({ length: 4 }, (_, index) => (
-                <tr key={index}>
-                  <td>Lorem ipsum dolor</td>
-                  <td>Lorem ipsum dolor</td>
-                  <td>Lorem ipsum dolor</td>
-                  <td>Lorem ipsum dolor</td>
-                </tr>
-              ))} */}
             </tbody>
           </table>
         </div>
@@ -427,35 +402,3 @@ const CourseDetails = () => {
 };
 
 export default CourseDetails;
-
-const List = () => {
-  return (
-    <ul className={styles.list}>
-      <li>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus,
-        dicta! Laudantium laboriosam consectetur mollitia iusto aperiam delectus
-        repellat officiis dolore ut.
-      </li>
-      <li>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus,
-        dicta! Laudantium laboriosam consectetur mollitia iusto aperiam delectus
-        repellat officiis dolore ut.
-      </li>
-      <li>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus,
-        dicta! Laudantium laboriosam consectetur mollitia iusto aperiam delectus
-        repellat officiis dolore ut.
-      </li>
-      <li>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus,
-        dicta! Laudantium laboriosam consectetur mollitia iusto aperiam delectus
-        repellat officiis dolore ut.
-      </li>
-      <li>
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus,
-        dicta! Laudantium laboriosam consectetur mollitia iusto aperiam delectus
-        repellat officiis dolore ut.
-      </li>
-    </ul>
-  );
-};
