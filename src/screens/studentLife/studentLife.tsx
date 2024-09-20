@@ -10,6 +10,7 @@ import {
   getFitnessAthleticsByStudentLifeId,
   getFitnessAthleticsImageByFitnessId,
   getFitnessAthleticsItemByFitnessId,
+  getNewsAndEvents,
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
   getStudentActivityByStudentLifeId,
@@ -96,12 +97,6 @@ const StudentLife = () => {
           getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
         enabled: !!parseInt(fitnessAthleticsId),
       },
-      {
-        queryKey: ["get-fitness-athletics-item-id"],
-        queryFn: () =>
-          getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
-        enabled: !!parseInt(fitnessAthleticsId),
-      },
     ],
   });
 
@@ -121,6 +116,10 @@ const StudentLife = () => {
           ),
         enabled: !!parseInt(campusExperienceId),
       },
+      {
+        queryKey: ["get-all-news-event"],
+        queryFn: getNewsAndEvents,
+      },
     ],
   });
 
@@ -137,7 +136,12 @@ const StudentLife = () => {
   const fitnessAthleticsItemQuery = queries[10];
 
   const fitnessAthleticsImageQuery = secondQuery[0];
-  const campusExperienceImageQuery = queries[1];
+  const campusExperienceImageQuery = secondQuery[1];
+  const newsAndEventQuery = secondQuery[2];
+
+  const { data: newsAndEvent } = newsAndEventQuery;
+
+  const newsAndEventData = newsAndEvent?.data ?? [];
 
   const studentLifeData = studentLifeQuery?.data?.data ?? [];
   const overviewData = overviewQuery?.data?.data ?? [];
@@ -152,7 +156,8 @@ const StudentLife = () => {
   const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data ?? [];
   const fitnessAthleticsImageData =
     fitnessAthleticsImageQuery?.data?.data ?? [];
-    const campusExperienceImageData = campusExperienceImageQuery?.data?.data ?? [];
+  const campusExperienceImageData =
+    campusExperienceImageQuery?.data?.data ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
 
@@ -177,10 +182,14 @@ const StudentLife = () => {
   const thirdFitnessImage =
     fitnessAthleticsImageData[fitnessAthleticsImageData?.length - 1]?.imagePath;
 
-  const firstCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 4]?.imageUrl;
-  const secondCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 3]?.imageUrl;
-  const thirdCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 2]?.imageUrl;
-  const fourthCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 1]?.imageUrl;
+  const firstCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 4]?.imageUrl;
+  const secondCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 3]?.imageUrl;
+  const thirdCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 2]?.imageUrl;
+  const fourthCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 1]?.imageUrl;
 
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
@@ -251,7 +260,7 @@ const StudentLife = () => {
         </div>
 
         <div>
-          <Image width="100%" height={480} src="/student_overview.png" />
+          <Image width="100%" height={480} src={overviewToDisplay?.imageUrl} />
         </div>
       </section>
 
@@ -400,12 +409,13 @@ const StudentLife = () => {
         </div>
 
         <div>
-          {newsData.map((item, index) => (
+          {newsAndEventData.map((item, index) => (
             <div>
-              <Image height={200} src={item.img} />
-              <h4>{item.heading}</h4>
-              <p>{item.date}</p>
-              <p>{item.content}</p>
+              <Image height={200} src={item?.imageUrl} />
+              <h4>{item.title}</h4>
+              {/* <p>{item.date}</p> */}
+              <div dangerouslySetInnerHTML={sanitizeHtml(item?.description)} />
+              {/* <p>{item}</p> */}
             </div>
           ))}
         </div>

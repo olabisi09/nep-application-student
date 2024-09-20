@@ -104,3 +104,8 @@ export const getCampusExperienceImageByCampusExperienceId = async (
     )
   )?.data as CampusExperienceImageResponse;
 };
+
+export const getNewsAndEvents = async () => {
+  return (await api.get(`/HomePage/HomePage/GetAllNewEvent`))
+    ?.data as NewsAndEventResponse;
+};
