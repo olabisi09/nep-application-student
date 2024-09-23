@@ -28,7 +28,7 @@ const Input: React.FC<ComponentProps> = (props) => {
     asterisk = false,
   } = props;
 
-  const inputType = ["password", "textarea"];
+  const inputType = ["text", "textarea"];
 
   let inputClassName: string;
 

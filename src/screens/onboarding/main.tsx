@@ -9,9 +9,12 @@ import {
   Review,
   WorkHistory,
 } from "../../components/onboardingSteps";
+import { useAtomValue } from "jotai";
+import { pageIndexAtom } from "../../utils/store";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(2);
+  const pageIndex = useAtomValue(pageIndexAtom);
+  const [activeStep, setActiveStep] = useState(Number(pageIndex));
   const isFinalStep = activeStep === 5;
   const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
   const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));

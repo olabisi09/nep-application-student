@@ -1,8 +1,8 @@
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
-import { userAtom } from "../../../utils/store";
+import { pageIndexAtom, userAtom } from "../../../utils/store";
 import { FC, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
@@ -23,6 +23,7 @@ interface ComponentProps {
 
 const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
@@ -140,6 +141,11 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setActiveWorkHistoryId(0);
   };
 
+  const handleNextClick = () => {
+    pageIndex("5");
+    onNextClick();
+  }
+
   if (isLoading) {
     return <Spin size="large" />;
   }
@@ -222,7 +228,7 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
 
         <OnboardingButtonGroup
           onClick={onPrevClick}
-          onNextClick={onNextClick}
+          onNextClick={handleNextClick}
           isLoading={false}
         />
       </div>

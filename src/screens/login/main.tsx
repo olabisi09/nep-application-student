@@ -47,10 +47,15 @@ const Login = () => {
             token: data?.data?.token,
             isNewUser: data?.data?.isNewUser,
             applicantId: data?.data?.applicantId,
+            programType: data?.data?.programTypeName,
           });
 
           setTimeout(() => {
-            navigate(routes.onboarding);
+            if (data?.data?.isNewUser) {
+              navigate(routes.onboarding);
+            } else {
+              navigate(routes.dashboard.dashboard);
+            }
           }, 2000);
           // resetForm();
         },

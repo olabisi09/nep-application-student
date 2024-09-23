@@ -9,8 +9,8 @@ import { App, Table } from "antd";
 import { mixed, object, string } from "yup";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtomValue, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
 
 interface Subject {
@@ -29,7 +29,10 @@ interface ComponentProps {
 
 const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const { notification } = App.useApp();
+
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
+
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectToEdit, setSubjectToEdit] = useState<Subject>({
     subject: "",
@@ -38,6 +41,8 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const [isEditingQualification, setIsEditingQualification] = useState(false);
   const [isEditingSubject, setIsEditingSubject] = useState(false);
   const [currentId, setCurrentId] = useState(0);
+
+
   const validationRules = object().shape({
     qualificationType: string().required("Qualification type is required"),
     examNumber: string().required("Exam number is required"),
@@ -85,6 +90,7 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
       )) as Response;
     },
   });
+
   const deleteQualificationMutation = useMutation({
     mutationFn: async (id: string | number) => {
       return (await api.post(
@@ -92,6 +98,7 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
       )) as Response;
     },
   });
+
   const qualificationQuery = useQuery({
     queryKey: ["get-all-qualifications"],
     queryFn: async () => {
@@ -288,6 +295,11 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     }
   };
 
+  const handleNextClick = () => {
+    pageIndex("4");
+    onNextClick();
+  }
+
   return (
     <FormikProvider value={formik}>
       <Form>
@@ -390,9 +402,10 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
               )}
             </span>
           </button>
+
           <OnboardingButtonGroup
             onClick={onPrevClick}
-            onNextClick={onNextClick}
+            onNextClick={handleNextClick}
             isLoading={false}
           />
         </div>

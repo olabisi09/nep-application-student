@@ -12,6 +12,7 @@ interface LoginData {
   isNewUser: boolean;
   email: null;
   applicantId: string;
+  programTypeName: string;
 }
 
 interface LoginPayload {

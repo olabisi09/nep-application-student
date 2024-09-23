@@ -200,7 +200,7 @@ const Home = () => {
             events?.map((item) => (
               <div key={item.id}>
                 <div className={styles.newsImg}>
-                  <img src={news1} alt="" />
+                  <img src={item?.imageUrl} alt="" />
                 </div>
                 <h4>{item.title}</h4>
                 <small>{newsDates(item)}</small>

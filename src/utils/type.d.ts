@@ -2,6 +2,7 @@ interface UserData {
   token: string;
   applicantId: string;
   isNewUser: boolean;
+  programType: string;
 }
 
 interface ForgotPasswordPayload {

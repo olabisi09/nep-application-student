@@ -2,7 +2,7 @@ import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { FC, useEffect, useMemo, useState } from "react";
 import {
   useMutation,
@@ -17,7 +17,7 @@ import {
   getInstitutionByApplicantId,
   getUploadNyscByApplicantId,
 } from "../../../utils/request";
-import { userAtom } from "../../../utils/store";
+import { pageIndexAtom, userAtom } from "../../../utils/store";
 import { App, Spin } from "antd";
 import InstitutionForm from "./form";
 import { format } from "date-fns";
@@ -32,6 +32,7 @@ interface ComponentProps {
 
 const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
@@ -207,6 +208,11 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setNyscUrl("");
   };
 
+  const handleNextClick = () => {
+    pageIndex("4");
+    onNextClick();
+  }
+
   if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
   }
@@ -330,7 +336,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
 
         <OnboardingButtonGroup
           onClick={onPrevClick}
-          onNextClick={onNextClick}
+          onNextClick={handleNextClick}
           isLoading={false}
         />
       </div>

@@ -16,8 +16,8 @@ import {
   getPersonalInfoByApplicantId,
   getStateByCountryId,
 } from "../../utils/request";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtomValue, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
 import { object } from "yup";
@@ -55,6 +55,8 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
+
   const { notification } = App.useApp();
 
   const queries = useQueries({
@@ -91,14 +93,20 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const personalInfoQuery = queries[6];
   const genderQuery = queries[7];
 
+  const {
+    data: personalInfo,
+    isLoading: isPersonalInfoLoading,
+    isError: isPersonalInfoError,
+    error: personalInfoError,
+  } = personalInfoQuery;
+
   const countryData = countriesQuery?.data?.data ?? [];
   const stateData = stateQuery?.data?.data ?? [];
   const maritalStatusData = maritalStatusQuery?.data?.data ?? [];
   const disabilityData = disabilityQuery?.data?.data ?? [];
   const religionData = religionQuery?.data?.data ?? [];
   const LGAData = LGAQuery?.data?.data ?? [];
-  const personalInfoData =
-    personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
+  const personalInfoData = personalInfo?.data ?? ({} as PersonalInfo);
   const genderData = genderQuery?.data?.data ?? [];
 
   const isLgaLoading = LGAQuery?.isLoading;
@@ -139,6 +147,12 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
             message: "Success",
             description: data?.message,
           });
+
+          if (user.programType?.toLowerCase()?.includes("msc")) {
+            pageIndex("3");
+          } else {
+            pageIndex("2");
+          }
 
           onNextClick();
         },
@@ -228,6 +242,14 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     disability: validator.disability,
   });
 
+  if (isPersonalInfoLoading) {
+    return (
+      <div className={styles.loader}>
+        <Spin size="large" />
+      </div>
+    );
+  }
+
   return (
     <>
       <section className={styles.section}>
@@ -311,22 +333,27 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
           }}
         >
           {({ handleChange, setFieldValue, values }) => {
+            console.log(values);
+
             setCountryId(Number(values?.country));
             setStateId(Number(values?.stateOfOrigin));
             return (
               <Form>
                 <section className={styles.grid}>
                   <Input
+                    type="text"
                     name="firstName"
                     label="First Name"
                     placeholder="First name"
                   />
                   <Input
+                    type="text"
                     name="middleName"
                     label="Middle Name"
                     placeholder="Middle name"
                   />
                   <Input
+                    type="text"
                     name="lastName"
                     label="Last Name"
                     placeholder="Last name"
