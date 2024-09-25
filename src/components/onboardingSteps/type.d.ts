@@ -92,6 +92,29 @@ interface WorkHistoryData {
   isDeleted: boolean;
 }
 
+interface QualificationResponse extends Response {
+  data: QualificationData[];
+}
+
+interface QualificationData {
+  id: number;
+  applicantId: string;
+  qualificationType: string;
+  examNumber: string;
+  subjects: Subject[];
+  certificateiUrl: string;
+  isDeleted: boolean;
+}
+
+interface Subject {
+  id: number;
+  qualificationId: number;
+  subject: string;
+  grade: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
 interface DisabilityResponse extends Response {
   data: DisabilityData[];
 }

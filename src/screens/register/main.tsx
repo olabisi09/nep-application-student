@@ -1,9 +1,9 @@
 import { Form, Formik, FormikValues } from "formik";
 import { Button, Card, Input, Select } from "../../custom";
 import styles from "./styles.module.scss";
-import { Link, useNavigate } from "react-router-dom";
-import { App, Spin } from "antd";
-import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { App } from "antd";
+import { useMutation, useQueries } from "@tanstack/react-query";
 import * as Yup from "yup";
 import {
   getAllApplicationBatch,
@@ -18,6 +18,7 @@ import { getAllProgramTypes } from "../../utils/request";
 const Register = () => {
   const { notification } = App.useApp();
   const navigate = useNavigate();
+  const { programTypeId, departmentId } = useParams();
 
   const registerMutation = useMutation({
     mutationKey: ["register"],
@@ -26,7 +27,6 @@ const Register = () => {
 
   const handleRegister = async (
     values: FormikValues
-    // resetForm: () => void
   ) => {
     const payload: RegisterPayload = {
       email: values.email,
@@ -38,9 +38,8 @@ const Register = () => {
       programId: values.selectProgram,
       modeOfStudyId: values.selectModeOfStudy,
       applicationBatchId: values.selectApplication,
-      programTypeId: values.selectProgramType,
+      programTypeId: values.programType,
     };
-
   
     try {
       await registerMutation.mutateAsync(payload, {
@@ -158,8 +157,8 @@ const Register = () => {
                     confirmPassword: "",
                     selectApplication: "",
                     selectModeOfStudy: "",
-                    selectProgram: "",
-                    programType: "",
+                    selectProgram: departmentId ?? "",
+                    programType: programTypeId ?? "",
                   }}
                   onSubmit={(values, resetForm) => {
                     handleRegister(values);
@@ -201,7 +200,7 @@ const Register = () => {
                             onChange={handleChange}
                           />
                           <Select
-                            name="selectProgramType"
+                            name="programType"
                             placeholder="Select Program Type"
                             label="Select Program Type:"
                             options={programTypeOptions}
@@ -221,7 +220,7 @@ const Register = () => {
                           <div>
                             <Button
                               type="submit"
-                              text="SIGN-UP"
+                              text="REGISTER"
                               disabled={registerMutation.isPending}
                               isLoading={registerMutation?.isPending}
                             />

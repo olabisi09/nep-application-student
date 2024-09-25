@@ -289,6 +289,22 @@
   justify-content: space-between;
 }
 
+.qualification {
+  display: flex;
+  // gap: 5rem;
+}
+
+.subject {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 1rem;
+}
+
+.subject > div > div {
+  display: flex;
+  gap: 2rem;
+}
+
 .docStyle {
   display: flex;
   flex-direction: column;

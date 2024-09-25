@@ -333,8 +333,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
           }}
         >
           {({ handleChange, setFieldValue, values }) => {
-            console.log(values);
-
             setCountryId(Number(values?.country));
             setStateId(Number(values?.stateOfOrigin));
             return (

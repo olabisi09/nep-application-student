@@ -5,6 +5,7 @@ import { useMutation, useQueries } from "@tanstack/react-query";
 import {
   getInstitutionByApplicantId,
   getPersonalInfoByApplicantId,
+  getQualificationByApplicantId,
   getUploadNyscByApplicantId,
   getWorkHistoryByApplicantId,
   processPayment,
@@ -42,19 +43,27 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
         queryKey: ["get-personal-info-id"],
         queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
       },
+      {
+        queryKey: ["get-all-qualification"],
+        queryFn: () => getQualificationByApplicantId(user?.applicantId),
+      },
     ],
   });
+
+  console.log(user);
 
   const institutionQuery = queries[0];
   const workHistoryQuery = queries[1];
   const nyscUploadQuery = queries[2];
   const personalInfoQuery = queries[3];
+  const qualificationQuery = queries[4];
+
   const personalInfoData =
     personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
-
   const institutionData = institutionQuery?.data?.data ?? [];
   const workHistoryData = workHistoryQuery?.data?.data ?? [];
   const nyscUploadData = nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
+  const qualificationData = qualificationQuery?.data?.data ?? [];
 
   const isInstitutionLoading = institutionQuery?.isLoading;
   const isWorkHistoryLoading = workHistoryQuery?.isLoading;
@@ -181,84 +190,123 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
           </div>
         </section>
 
-        <section className={styles.reviewContainer}>
-          <div>
-            <div>
-              <h5>2.</h5>
-              <h5>Institution</h5>
-            </div>
-
+        {user.programType?.toLowerCase()?.includes("msc") && (
+          <section className={styles.reviewContainer}>
             <div>
               <div>
-                <Divider className={styles.divider} type="vertical" />
-                <Divider
-                  className={styles.dashedDivider}
-                  type="vertical"
-                  dashed
-                />
+                <h5>2.</h5>
+                <h5>Institution</h5>
               </div>
 
-              <div className={styles.textWrapper}>
-                {institutionData?.map((item) => (
-                  <div key={item?.id} className={styles.institutionReview}>
-                    <div>
-                      <p>Institution Attended:</p>
-                      <p>{item?.institutionName}</p>
-                    </div>
-                    <div>
-                      <p>Discipline:</p>
-                      <p>{item?.discipline}</p>
-                    </div>
-                    <div>
-                      <p>Year(start date):</p>
-                      <p>{formatDate(item?.startDate)}</p>
-                    </div>
-                    <div>
-                      <p>Year(end date):</p>
-                      <p>{formatDate(item?.endDate)}</p>
-                    </div>
-                    <div>
-                      <p>Grade:</p>
-                      <p>{item?.cgpa}/5.0</p>
-                    </div>
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
 
-                    <div className={styles.docStyle}>
-                      <FileIcon />
-                      <p>{item?.certificateUrl}</p>
-                      {/* <p>{item.size}</p> */}
-                    </div>
-                  </div>
-                ))}
+                <div className={styles.textWrapper}>
+                  {institutionData?.map((item) => (
+                    <div key={item?.id} className={styles.institutionReview}>
+                      <div>
+                        <p>Institution Attended:</p>
+                        <p>{item?.institutionName}</p>
+                      </div>
+                      <div>
+                        <p>Discipline:</p>
+                        <p>{item?.discipline}</p>
+                      </div>
+                      <div>
+                        <p>Year(start date):</p>
+                        <p>{formatDate(item?.startDate)}</p>
+                      </div>
+                      <div>
+                        <p>Year(end date):</p>
+                        <p>{formatDate(item?.endDate)}</p>
+                      </div>
+                      <div>
+                        <p>Grade:</p>
+                        <p>{item?.cgpa}/5.0</p>
+                      </div>
 
-                <div className={styles.result}>
-                  <p>O'level Result:</p>
-                  <div>
-                    <div>
-                      <p>Mathematics</p>
-                      <p>A1</p>
+                      <div className={styles.docStyle}>
+                        <FileIcon />
+                        <p>{item?.certificateUrl}</p>
+                        {/* <p>{item.size}</p> */}
+                      </div>
+
+                      <hr />
                     </div>
-                    <div>
-                      <p>English</p>
-                      <p>B2</p>
-                    </div>
-                    <div>
-                      <p>Accounting</p>
-                      <p>C5</p>
-                    </div>
-                    <div>
-                      <p>Civic Education</p>
-                      <p>A1</p>
-                    </div>
-                    <div>
-                      <p>Vocational Studies</p>
-                      <p>A1</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
+
+        {user.programType?.toLowerCase()?.includes("bsc") && (
+          <section className={styles.reviewContainer}>
+            <div>
+              <div>
+                <h5>2.</h5>
+                <h5>Qualification</h5>
+              </div>
+
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
+
+                <div className={styles.textWrapper}>
+                  {qualificationData &&
+                    qualificationData?.map((item) => (
+                      <div key={item?.id} className={styles.institutionReview}>
+                        <div>
+                          <p>Qualification Type:</p>
+                          <p>{item?.qualificationType}</p>
+                        </div>
+
+                        <div>
+                          <p>Exam Number:</p>
+                          <p>{item?.examNumber}</p>
+                        </div>
+
+                        <div className={styles.qualification}>
+                          <p>O'level Result:</p>
+                          <div className={styles.subject}>
+                            {item?.subjects?.map((subject) => (
+                              <div>
+                                <div>
+                                  <p>{subject?.subject}</p>
+                                  <p>{subject?.grade}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={styles.docStyle}>
+                          <FileIcon />
+                          <p>{item?.certificateiUrl}</p>
+                          {/* <p>{item.size}</p> */}
+                        </div>
+
+                        <hr />
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className={styles.reviewContainer}>
           <div>

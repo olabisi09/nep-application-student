@@ -89,6 +89,11 @@ export const deleteInstitution = async (id: number) => {
   )?.data as Response;
 };
 
+export const getQualificationByApplicantId = async (id: string) => {
+  return (await api.get(`/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`))
+    ?.data as QualificationResponse;
+};
+
 export const getAllDisability = async () => {
   return (await api.get(`/Utilities/Utilities/GetAllDisability`))
     ?.data as DisabilityResponse;

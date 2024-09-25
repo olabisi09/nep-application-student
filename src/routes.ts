@@ -2,7 +2,7 @@ export const routes = {
   auth: {
     landing: "/",
     login: "/login",
-    register: "/register",
+    register: "/register/:programTypeId/:departmentId",
     forgotPassword: "/forgot-password",
     resetPassword: "reset-password",
   },

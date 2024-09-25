@@ -1,6 +1,5 @@
 import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
-import news1 from "../../assets/news-1.png";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +8,6 @@ import api from "../../utils/api";
 import {
   GetCategoriesResponse,
   GetEventsResponse,
-  GetProgramsResponse,
   Event,
   GetFaqResponse,
   Faq,
@@ -18,10 +16,12 @@ import {
   GetFaqItemResponse,
   FaqTitle,
   Category,
-  Program,
+  ProgramDataResponse,
+  ProgramData,
 } from "./types";
 import { format } from "date-fns";
 import { routes } from "../../routes";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -47,8 +47,8 @@ const Home = () => {
       {
         queryKey: ["get-programs"],
         queryFn: async () =>
-          (await api.get(`/Academics/GetAllProgramAsync`))
-            ?.data as GetProgramsResponse,
+          (await api.get(`/Utilities/Utilities/GetAllProgramDetails`))
+            ?.data as ProgramDataResponse,
       },
       {
         queryKey: ["get-why-school"],
@@ -75,14 +75,14 @@ const Home = () => {
     ],
   });
 
-  const programs = programQuery.data?.data as Program[];
+  const programs = programQuery.data?.data as ProgramData[];
   const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
   const faqItems = faqItemQuery.data?.data as Faq[];
 
   const newsDates = (event: Event) => {
     const formattedDates =
-      format(new Date(event?.created), "dd MMMM, yyyy") || "N/A";
+      format(new Date(event?.eventDate), "dd MMMM, yyyy") || "N/A";
     return formattedDates;
   };
 
@@ -107,7 +107,7 @@ const Home = () => {
         </div>
 
         <br />
-        
+
         <p className={styles.body}>
           Advance your studies by enrolling to take one of our Graduate programs
           which shape you for a more diverging economy. Kwararafa University
@@ -125,15 +125,27 @@ const Home = () => {
                 children={
                   <>
                     {programs
-                      ?.filter((x) => x.categoryCode === item.categoryCode)
+                      ?.filter((x) => x.categoryCodeName === item.name)
                       ?.map((program) => (
                         <div key={program.id} className={styles.course}>
-                          <p>{program.name}</p>
+                          <p>{`${program?.programTypeName} ${program?.program}`}</p>
                           <div className="small-gap">
-                            <button onClick={() => navigate(`/course-details/${program?.id}`)}>
+                            <button
+                              onClick={() =>
+                                navigate(`/course-details/${program?.id}`)
+                              }
+                            >
                               Read more
                             </button>
-                            <button>Apply</button>
+                            <button
+                              onClick={() =>
+                                navigate(
+                                  `/register/${program?.programTypeId}/${program?.programId}`
+                                )
+                              }
+                            >
+                              Apply
+                            </button>
                           </div>
                         </div>
                       ))}
@@ -200,11 +212,12 @@ const Home = () => {
             events?.map((item) => (
               <div key={item.id}>
                 <div className={styles.newsImg}>
-                  <img src={item?.imageUrl} alt="" />
+                  <img className={styles.image} src={item?.imageUrl} alt="" />
                 </div>
                 <h4>{item.title}</h4>
-                <small>{newsDates(item)}</small>
-                <p>{item.description}</p>
+                <p>{newsDates(item)}</p>
+                <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
+                {/* <p>{item.description}</p> */}
               </div>
             ))}
         </div>

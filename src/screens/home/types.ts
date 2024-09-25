@@ -40,20 +40,26 @@ export interface Program {
   programCategoryCode: any;
   code: string;
   name: string;
-  description: string;
-  requirements: string;
-  duration: string;
-  qualification: string;
-  careerProspect: string;
-  tuition: string;
-  curriculum: string;
-  scholarship: string;
-  userStory: string;
-  accreditation: string;
   id: number;
-  created: string;
-  createdBy: any;
   activeStatus: boolean;
+}
+
+export interface ProgramDataResponse {
+  statusCode: number;
+  message: string;
+  data: ProgramData[];
+}
+
+export interface ProgramData {
+  id: number;
+  programTypeId: number;
+  programId: number;
+  categoryCode: number;
+  categoryCodeName: string;
+  programTypeName: string;
+  program: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
 }
 
 export interface GetEventsResponse extends Response {
@@ -68,6 +74,7 @@ export interface Event {
   activeStatus: boolean;
   isDeleted: boolean;
   created: string;
+  eventDate: string;
 }
 
 export interface GetFaqResponse extends Response {
