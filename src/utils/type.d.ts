@@ -17,3 +17,14 @@ interface ResetPasswordPayload {
   email: string;
   token: string;
 }
+
+interface EventData {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+  created: string;
+  eventDate: string;
+}

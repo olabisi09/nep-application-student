@@ -19,9 +19,9 @@ import {
   ProgramDataResponse,
   ProgramData,
 } from "./types";
-import { format } from "date-fns";
 import { routes } from "../../routes";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
+import { newsDates } from "../../utils/formatDate";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -79,12 +79,6 @@ const Home = () => {
   const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
   const faqItems = faqItemQuery.data?.data as Faq[];
-
-  const newsDates = (event: Event) => {
-    const formattedDates =
-      format(new Date(event?.eventDate), "dd MMMM, yyyy") || "N/A";
-    return formattedDates;
-  };
 
   const handleApplyNavigate = () => {
     navigate(routes.auth.register);
@@ -162,7 +156,6 @@ const Home = () => {
           <span className="underline"></span>
         </div>
 
-        <br />
         <div className={styles.smallGap}>
           {whys &&
             whys?.length > 0 &&
@@ -180,20 +173,27 @@ const Home = () => {
         <div className={styles.faqHeading}>
           <h2>{faqTitle?.name}</h2>
           <br />
-          <p className={styles.faqDescription}>{faqTitle?.description}</p>
+          <div
+            className={styles.faqDescription}
+            dangerouslySetInnerHTML={sanitizeHtml(faqTitle?.description)}
+          />
         </div>
 
         <div className={styles.answers}>
           {faqItems &&
             faqItems.length > 0 &&
             faqItems.map((item, index) => (
-              <details open={index === 0} key={item.id}>
-                <summary>
-                  <span>{item.question}</span>
-                  <Arrow />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
+              <>
+                <details className={styles.details} open={index === 0} key={item.id}>
+                  <summary>
+                    <span>{item.question}</span>
+                    <Arrow />
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+
+                <hr className={styles.line} />
+              </>
             ))}
           <Scroll className={styles.scroll} />
         </div>
@@ -217,7 +217,6 @@ const Home = () => {
                 <h4>{item.title}</h4>
                 <p>{newsDates(item)}</p>
                 <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
-                {/* <p>{item.description}</p> */}
               </div>
             ))}
         </div>

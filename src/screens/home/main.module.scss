@@ -32,7 +32,7 @@
   flex-direction: column;
   align-items: center;
   margin-inline: 9.667rem;
-  margin-block: 5.417rem;
+  margin-block-start: 5.417rem;
 
   & .course:not(:last-child) {
     border-bottom: 1px solid #000;
@@ -43,6 +43,15 @@
   }
 }
 
+.details {
+  margin-block: 1rem;
+}
+
+.line {
+  border: 1px solid #DEDEDE;
+}
+
+
 .heading {
   margin-inline: auto;
   display: flex;
@@ -50,6 +59,7 @@
   align-items: center;
   text-align: center;
   width: fit-content;
+  margin-block-end: 3rem;
 }
 
 .body {
@@ -111,7 +121,7 @@
 }
 
 .whySchool {
-  padding-block: 8.33rem;
+  padding-block: 5.33rem;
   padding-inline: 7.167rem;
 
   @media (max-width: 1024px) {
@@ -240,9 +250,7 @@
 
 
 
-.newsImg {
-  // width: 400px;
-  
+.newsImg {  
   & img {
     object-fit: fill;
     width: 100%;

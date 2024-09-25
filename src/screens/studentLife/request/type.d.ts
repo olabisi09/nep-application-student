@@ -160,10 +160,10 @@ interface CampusExperienceImage {
 }
 
 interface NewsAndEventResponse extends Response {
-  data: NewsAndEvent[];
+  data: EventData[];
 }
 
-interface NewsAndEvent {
+interface EventData {
   id: number;
   title: string;
   description: string;

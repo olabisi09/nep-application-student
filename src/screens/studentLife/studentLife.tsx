@@ -21,6 +21,7 @@ import {
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
+import { newsDates } from "../../utils/formatDate";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
@@ -408,14 +409,15 @@ const StudentLife = () => {
           <span className={styles.linkLine}></span>
         </div>
 
-        <div>
-          {newsAndEventData.map((item, index) => (
-            <div>
-              <Image height={200} src={item?.imageUrl} />
+        <div className={styles.posts}>
+          {newsAndEventData.map((item) => (
+            <div key={item.id}>
+              <div className={styles.newsImg}>
+                <img src={item?.imageUrl} alt="" />
+              </div>
               <h4>{item.title}</h4>
-              {/* <p>{item.date}</p> */}
-              <div dangerouslySetInnerHTML={sanitizeHtml(item?.description)} />
-              {/* <p>{item}</p> */}
+              <p>{newsDates(item)}</p>
+              <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
             </div>
           ))}
         </div>
@@ -425,30 +427,6 @@ const StudentLife = () => {
 };
 
 export default StudentLife;
-
-const newsData = [
-  {
-    img: "news_1.png",
-    heading: "4th Workshop “Advanced Materials”",
-    date: "May 23rd, 2023",
-    content:
-      "Capacity Building Workshop on Distance Learning Running a capacity building workshop on Distance Learning for Estuar university, jointly organised by the University of London Centre.",
-  },
-  {
-    img: "news_2.png",
-    heading: "Life as a Distance Learning Student",
-    date: "April 29th, 2023",
-    content:
-      "Effective Time Management Traditionally, most people find the norm in education to involve lectures in physical classrooms.  Tutor-student interaction is perceived as being only physical.",
-  },
-  {
-    img: "news_3.png",
-    heading: "Improve your English and Prepare for College Transfer",
-    date: "April 11th, 2023",
-    content:
-      "Learn English From U.S. Instructors, Locals or Mentors Prospective international students may also want to consider learning American English through a summer program.",
-  },
-];
 
 const summary = [
   "Overview",
