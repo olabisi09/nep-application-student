@@ -9,6 +9,7 @@ import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { newsDates } from "../../utils/formatDate";
 import { getAllExplore } from "./request";
 import { RefObject, useRef } from "react";
+import { Spin } from "antd";
 
 const Home = () => {
   const facultySectionRef = useRef<HTMLDivElement | null>(null);
@@ -78,11 +79,18 @@ const Home = () => {
   const faqItems = faqItemQuery.data?.data as Faq[];
   const exploreData = exploreQuery?.data?.data ?? [];
 
+  const isLoadingExplore = exploreQuery?.isLoading;
+  const isExploreError = exploreQuery?.isError;
+  const exploreError = exploreQuery?.error;
+
   const scrollToFaculty = (ref: RefObject<HTMLDivElement>) => {
     if (ref.current) {
       ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  if (isLoadingExplore) return <div className={styles.loader}><Spin size="large" /></div>;
+  if (isExploreError) return <div>{exploreError?.message}</div>;
 
   return (
     <div>
@@ -91,7 +99,9 @@ const Home = () => {
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button onClick={() => scrollToFaculty(facultySectionRef)}>Apply Now</button>
+        <button onClick={() => scrollToFaculty(facultySectionRef)}>
+          Apply Now
+        </button>
       </section>
 
       <section ref={facultySectionRef} className={styles.programmes}>

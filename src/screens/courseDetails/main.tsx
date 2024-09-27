@@ -21,6 +21,7 @@ import {
   getTuitionByReadMoreId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
+import { Spin } from "antd";
 
 const CourseDetails = () => {
   const [active, setActive] = useState(1);
@@ -142,6 +143,10 @@ const CourseDetails = () => {
   const admissionReqDetailsData = admissionReqDetailsQueries?.data?.data ?? [];
   const tuitionYearData = tuitionYearQueries?.data?.data ?? [];
 
+  const isLoadingReadMoreProgram = readMoreProgrammesQueries?.isLoading;
+  const isReadMoreProgramError = readMoreProgrammesQueries?.isError;
+  const readMoreProgramError = readMoreProgrammesQueries?.error;
+
   const currentProspectId = careerProspectData?.id;
   const currentAdmissionReqId = admissionReqData?.id;
   const currentTuitionId = tuitionData?.id;
@@ -162,6 +167,9 @@ const CourseDetails = () => {
   const handleNavigateToRegister = () => {
     navigate(`/register/${programTypeId}/${id}`);
   };
+
+  if (isLoadingReadMoreProgram) return <div className={styles.loader}><Spin size="large" /></div>;
+  if (isReadMoreProgramError) return <div>{readMoreProgramError?.message}</div>;
 
   return (
     <div className={styles.container}>
