@@ -130,7 +130,7 @@ const Register = () => {
     selectProgram: validator.selectProgram,
     selectModeOfStudy: validator.selectModeOfStudy,
     selectApplication: validator.selectApplication,
-    selectProgramType: validator.selectProgramType,
+    programType: validator.selectProgramType,
   });
 
   return (
