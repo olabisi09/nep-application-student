@@ -117,7 +117,7 @@ function App() {
           <Route
             key={item.path}
             path={item.path}
-            element={<ProtectedRoute>{item.element}</ProtectedRoute>}
+            element={item.element}
           />
         ))}
       </Route>
