@@ -25,9 +25,7 @@ const Register = () => {
     mutationFn: registerUser,
   });
 
-  const handleRegister = async (
-    values: FormikValues
-  ) => {
+  const handleRegister = async (values: FormikValues) => {
     const payload: RegisterPayload = {
       email: values.email,
       firstName: values.firstName,
@@ -40,7 +38,7 @@ const Register = () => {
       applicationBatchId: values.selectApplication,
       programTypeId: values.programType,
     };
-  
+
     try {
       await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {

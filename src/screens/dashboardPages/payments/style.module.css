@@ -1,0 +1,20 @@
+.pending,
+.completed {
+  background-color: #fef6e7;
+  border: #fef6e7 solid 1px;
+  padding-inline: 1rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  color: #865503;
+  font-size: 1.2rem;
+}
+
+.completed {
+  background-color: #e7f6ec;
+  color: #036b26;
+}
+
+.date > p:nth-child(2) {
+  color: #8a9ba3;
+  font-size: 1rem;
+}/*# sourceMappingURL=style.module.css.map */

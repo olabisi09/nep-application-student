@@ -1,0 +1,267 @@
+.hero {
+  width: 100%;
+  min-height: 700px;
+  background-image: url("../../assets/home-hero.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero h1 {
+  max-width: 80%;
+}
+.hero button {
+  border: none;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 24px;
+  padding-inline: 60px;
+  padding-block: 10px;
+  border-radius: 10px;
+}
+
+.programmes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: 9.667rem;
+  margin-block: 5.417rem;
+}
+.programmes .course:not(:last-child) {
+  border-bottom: 1px solid #000;
+}
+@media (max-width: 1024px) {
+  .programmes {
+    margin-inline: 1.5rem;
+  }
+}
+
+.heading {
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.body {
+  font-family: "Questrial", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.course {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.667rem;
+  padding-inline: 3.667rem;
+  font-size: 1.5rem;
+  font-family: "Questrial", sans-serif;
+}
+.course button {
+  text-wrap: nowrap;
+}
+.course button:first-child {
+  border: none;
+  background-color: var(--color-secondary);
+  font-size: 18px;
+  padding-inline: 30px;
+  padding-block: 0.5rem;
+  border-radius: 10px;
+}
+.course button:nth-child(2) {
+  border: none;
+  background-color: var(--color-primary);
+  font-size: 18px;
+  padding-inline: 30px;
+  padding-block: 0.5rem;
+  border-radius: 10px;
+}
+@media (max-width: 767px) {
+  .course {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-inline: 1rem;
+  }
+}
+
+.smallGap {
+  display: flex;
+  flex-direction: row;
+  gap: 0.938rem;
+  align-items: flex-end;
+}
+@media (max-width: 1024px) {
+  .smallGap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+.whySchool {
+  padding-block: 8.33rem;
+  padding-inline: 7.167rem;
+}
+@media (max-width: 1024px) {
+  .whySchool {
+    padding-inline: 1.5rem;
+  }
+}
+
+.flexColumn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3.333rem;
+}
+
+.why {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.faq {
+  background-color: var(--color-secondary);
+  padding-inline: 5.167rem;
+  padding-block: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5rem;
+}
+@media (max-width: 1024px) {
+  .faq {
+    width: 100%;
+    flex-direction: column;
+    padding-inline: 1.5rem;
+    gap: 2rem;
+  }
+}
+
+.faqHeading {
+  width: 510px;
+}
+
+.faqDescription {
+  font-size: 1.5rem;
+}
+
+.answers {
+  width: 780px;
+  background-color: #fff;
+  font-family: "Questrial", sans-serif;
+  font-size: 1.5rem;
+  position: relative;
+  padding-inline: 1.25rem;
+  padding-block: 2.083rem;
+  display: flex;
+  flex-direction: column;
+}
+.answers details summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.answers details summary svg {
+  width: 24px;
+  height: 24px;
+}
+.answers details summary::webkit-details-marker {
+  display: none;
+}
+.answers .scroll {
+  display: block;
+  position: absolute;
+  bottom: -25px;
+  right: -30px;
+}
+@media (max-width: 1024px) {
+  .answers .scroll {
+    display: none;
+  }
+}
+.answers ol {
+  list-style-position: inside;
+}
+
+.news {
+  padding-inline: 3.583rem;
+  padding-block: 8.583rem;
+}
+.news p {
+  font-size: 1.5rem;
+  font-family: "Questrial", sans-serif;
+}
+
+.posts {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.posts > div {
+  width: -moz-min-content;
+  width: min-content;
+  text-wrap: wrap;
+}
+@media (max-width: 1024px) {
+  .posts {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .posts > div {
+    width: 100%;
+  }
+}
+
+.newsImg {
+  width: 400px;
+  height: 202px;
+}
+.newsImg img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+@media (max-width: 1024px) {
+  .newsImg img {
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .newsImg {
+    width: 100%;
+  }
+}
+
+.small-gap {
+  align-items: flex-start !important;
+}
+
+.cta {
+  border: none;
+  background-color: var(--color-primary);
+  font-size: 18px;
+  padding-inline: 4.719rem;
+  padding-block: 0.5rem;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.whyIcon {
+  max-width: 18.75rem;
+  max-height: 18.75rem;
+}/*# sourceMappingURL=main.module.css.map */

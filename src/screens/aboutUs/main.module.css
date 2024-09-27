@@ -1,0 +1,258 @@
+.linkLine {
+  width: 12rem;
+  height: 6px;
+  background-color: var(--color-secondary);
+}
+
+.banner {
+  width: 100%;
+  min-height: 440px;
+  background-image: url("../../assets/about_us.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-block-end: 5rem;
+}
+@media screen and (min-width: 768px) {
+  .banner {
+    margin-block-end: 10rem;
+  }
+}
+.banner h1 {
+  max-width: 80%;
+}
+
+.missionAndVision {
+  margin-inline: 2rem;
+  margin-block: 2rem;
+}
+@media screen and (min-width: 768px) {
+  .missionAndVision {
+    margin-inline: 5rem;
+    margin-block: 4rem;
+  }
+}
+.missionAndVision p {
+  font-size: 1.4rem;
+}
+
+.missionAndVision > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+.missionAndVision > div > div {
+  position: relative;
+}
+
+.cardStyle {
+  box-shadow: 0px 6px 25px rgba(206, 153, 56, 0.2509803922);
+}
+
+.cardChildren {
+  margin-block: 4rem;
+}
+@media screen and (max-width: 767px) {
+  .cardChildren h3 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .cardChildren p {
+    font-size: 1.4rem;
+  }
+}
+.cardChildren h3 {
+  text-align: left;
+}
+
+@media screen and (max-width: 767px) {
+  .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+.iconWrapper {
+  position: absolute;
+  top: -2rem;
+  left: -1.5rem;
+}
+@media screen and (min-width: 768px) {
+  .iconWrapper {
+    top: -4rem;
+    left: -3rem;
+  }
+}
+
+.iconWrapper > div {
+  background-color: var(--color-secondary);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+}
+@media screen and (min-width: 768px) {
+  .iconWrapper > div {
+    padding: 2rem;
+  }
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  margin-block: 3rem;
+  margin-inline: 2rem;
+}
+@media screen and (min-width: 768px) {
+  .history {
+    margin-inline: 4rem;
+    margin-block: 4rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  .history h3 {
+    font-size: 1.8rem;
+  }
+  .history p {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+}
+.history img {
+  width: 100%;
+}
+@media screen and (min-width: 1280px) {
+  .history {
+    flex-direction: row;
+  }
+}
+.history p {
+  font-size: 1.4rem;
+}
+.history > div {
+  flex: 1;
+  order: 2;
+}
+@media screen and (min-width: 1280px) {
+  .history > div {
+    order: 1;
+  }
+}
+
+.history > div:nth-child(2) {
+  order: 1;
+}
+@media screen and (min-width: 1280px) {
+  .history > div:nth-child(2) {
+    order: 2;
+  }
+}
+
+.history > div:nth-child(2) > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-end: 1rem;
+}
+
+.lineWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.management {
+  margin: 2rem;
+}
+@media screen and (max-width: 767px) {
+  .management h3 {
+    font-size: 1.8rem;
+  }
+}
+@media screen and (min-width: 768px) {
+  .management {
+    margin: 4rem;
+  }
+}
+
+.management > div:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-end: 1rem;
+}
+
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-block: 2rem;
+  position: relative;
+}
+@media screen and (min-width: 768px) {
+  .cardContainer {
+    flex-direction: row;
+    margin-block: 4rem;
+  }
+}
+@media screen and (min-width: 1024px) {
+  .cardContainer {
+    gap: 5rem;
+  }
+}
+
+.managementCard {
+  padding: 0;
+  box-shadow: 0px 6px 25px rgba(206, 153, 56, 0.2509803922);
+  padding-block-end: 5rem;
+}
+.managementCard img {
+  width: 100%;
+}
+.managementCard p {
+  font-size: 1.2rem;
+}
+
+.managementCard > div > div {
+  margin-inline: 1.5rem;
+  margin-block-start: 1rem;
+}
+
+@media screen and (min-width: 768px) {
+  .nextButton,
+  .prevButton {
+    position: absolute;
+  }
+  .nextButton {
+    right: -3rem;
+    bottom: 11rem;
+  }
+  .prevButton {
+    left: -3rem;
+    bottom: 11rem;
+  }
+}
+.historyImg {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.managementImg {
+  max-width: 374px;
+  max-height: 298px;
+}
+
+.management h3, .history h3 {
+  text-align: center;
+}/*# sourceMappingURL=main.module.css.map */
