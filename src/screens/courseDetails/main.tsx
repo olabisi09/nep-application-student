@@ -4,7 +4,7 @@ import { ReactComponent as Calendar } from "../../assets/calendar.svg";
 import classNames from "classnames";
 import { useEffect, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   getAccreditationByReadMoreId,
   getAdmissionReqByReadMoreId,
@@ -28,7 +28,8 @@ const CourseDetails = () => {
   const [admissionReqId, setAdmissionReqId] = useState("");
   const [tuitionId, setTuitionId] = useState("");
 
-  const { id } = useParams();
+  const { id, programTypeId } = useParams();
+  const navigate = useNavigate();
   const readMoreId = id ?? "";
 
   const queries = useQueries({
@@ -158,6 +159,10 @@ const CourseDetails = () => {
     setTuitionId(String(currentTuitionId));
   }, [currentProspectId, currentAdmissionReqId, currentTuitionId]);
 
+  const handleNavigateToRegister = () => {
+    navigate(`/register/${programTypeId}/${id}`);
+  };
+
   return (
     <div className={styles.container}>
       <section className={styles.hero}>
@@ -180,7 +185,7 @@ const CourseDetails = () => {
           </div>
 
           <br />
-          <button>Apply</button>
+          <button onClick={handleNavigateToRegister}>Apply</button>
         </div>
 
         <div className={styles.toc}>
@@ -235,6 +240,7 @@ const CourseDetails = () => {
             </div>
           ))}
         </div>
+
         <br />
         <hr />
         <br />
@@ -395,7 +401,7 @@ const CourseDetails = () => {
 
       <section className={styles.apply}>
         <h2>Are you ready to take the next step toward your future career?</h2>
-        <button>Apply</button>
+        <button onClick={handleNavigateToRegister}>Apply</button>
       </section>
     </div>
   );

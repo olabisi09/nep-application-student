@@ -4,11 +4,11 @@ interface Response {
   data: any;
 }
 
-export interface GetResponse extends Response {
+interface GetResponse extends Response {
   data: Common[];
 }
 
-export interface Common {
+interface Common {
   id: number;
   name: string;
   description: string;
@@ -16,11 +16,11 @@ export interface Common {
   isDeleted: boolean;
 }
 
-export interface GetCategoriesResponse extends Response {
+interface GetCategoriesResponse extends Response {
   data: Category[];
 }
 
-export interface Category {
+interface Category {
   categoryCode: string;
   name: string;
   description: string;
@@ -30,11 +30,11 @@ export interface Category {
   activeStatus: boolean;
 }
 
-export interface GetProgramsResponse extends Response {
+interface GetProgramsResponse extends Response {
   data: Program[];
 }
 
-export interface Program {
+interface Program {
   categoryCode: string;
   programTypeCode: string;
   programCategoryCode: any;
@@ -44,13 +44,13 @@ export interface Program {
   activeStatus: boolean;
 }
 
-export interface ProgramDataResponse {
+interface ProgramDataResponse {
   statusCode: number;
   message: string;
   data: ProgramData[];
 }
 
-export interface ProgramData {
+interface ProgramData {
   id: number;
   programTypeId: number;
   programId: number;
@@ -62,11 +62,11 @@ export interface ProgramData {
   isDeleted: boolean;
 }
 
-export interface GetEventsResponse extends Response {
+interface GetEventsResponse extends Response {
   data: Event[];
 }
 
-export interface Event {
+interface Event {
   id: number;
   title: string;
   description: string;
@@ -77,11 +77,11 @@ export interface Event {
   eventDate: string;
 }
 
-export interface GetFaqResponse extends Response {
+interface GetFaqResponse extends Response {
   data: FaqTitle;
 }
 
-export interface FaqTitle {
+interface FaqTitle {
   id: number;
   name: string;
   description: string;
@@ -89,11 +89,11 @@ export interface FaqTitle {
   isDeleted: boolean;
 }
 
-export interface GetFaqItemResponse extends Response {
+interface GetFaqItemResponse extends Response {
   data: Faq[];
 }
 
-export interface Faq {
+interface Faq {
   id: number;
   question: string;
   answer: string;
@@ -102,11 +102,11 @@ export interface Faq {
   isDeleted: boolean;
 }
 
-export interface GetWhyUsResponse extends Response {
+interface GetWhyUsResponse extends Response {
   data: WhyUs[];
 }
 
-export interface WhyUs {
+interface WhyUs {
   id: number;
   whyId: number;
   name: string;
@@ -114,4 +114,17 @@ export interface WhyUs {
   iconUrl: string;
   activeStatus: boolean;
   isDeleted: boolean;
+}
+
+interface ExploreResponse {
+  statusCode: number;
+  message: string;
+  data: Explore[];
+}
+
+interface Explore {
+  id: number;
+  title: string;
+  description: string;
+  isActive: boolean;
 }

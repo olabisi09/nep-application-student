@@ -48,7 +48,7 @@ const LandingPage = () => {
 export default LandingPage;
 
 const data = [
-  { icon: <PlusIcon />, text: "New Applicant", route: routes.auth.register },
+  { icon: <PlusIcon />, text: "New Applicant", route: routes.main.home },
   { icon: <UserIcon />, text: "Returning Applicant", route: routes.auth.login },
   { icon: <UserIcon />, text: "Returning Student", route: routes.auth.login },
   { icon: <WebIcon />, text: "Back to Website", route: routes.main.home },

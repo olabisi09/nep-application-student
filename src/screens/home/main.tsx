@@ -5,25 +5,14 @@ import { ReactComponent as Arrow } from "../../assets/arrow.svg";
 import { useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
-import {
-  GetCategoriesResponse,
-  GetEventsResponse,
-  Event,
-  GetFaqResponse,
-  Faq,
-  GetWhyUsResponse,
-  WhyUs,
-  GetFaqItemResponse,
-  FaqTitle,
-  Category,
-  ProgramDataResponse,
-  ProgramData,
-} from "./types";
-import { routes } from "../../routes";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { newsDates } from "../../utils/formatDate";
+import { getAllExplore } from "./request";
+import { RefObject, useRef } from "react";
 
 const Home = () => {
+  const facultySectionRef = useRef<HTMLDivElement | null>(null);
+
   const navigate = useNavigate();
 
   const faqQuery = useQuery({
@@ -42,46 +31,57 @@ const Home = () => {
   const faculties = facultyQuery.data?.data as Category[];
   const faqTitle = faqQuery.data?.data as FaqTitle;
 
-  const [programQuery, whyQuery, faqItemQuery, newsQuery] = useQueries({
-    queries: [
-      {
-        queryKey: ["get-programs"],
-        queryFn: async () =>
-          (await api.get(`/Utilities/Utilities/GetAllProgramDetails`))
-            ?.data as ProgramDataResponse,
-      },
-      {
-        queryKey: ["get-why-school"],
-        queryFn: async () =>
-          (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"))
-            ?.data as GetWhyUsResponse,
-      },
-      {
-        queryKey: ["get-faq-items"],
-        queryFn: async () =>
-          (
-            await api.get(
-              `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
-            )
-          )?.data as GetFaqItemResponse,
-        enabled: !!faqTitle?.id,
-      },
-      {
-        queryKey: ["get-news-and-events"],
-        queryFn: async () =>
-          (await api.get("/HomePage/HomePage/GetAllNewEvent"))
-            ?.data as GetEventsResponse,
-      },
-    ],
-  });
+  const [programQuery, whyQuery, faqItemQuery, newsQuery, exploreQuery] =
+    useQueries({
+      queries: [
+        {
+          queryKey: ["get-programs"],
+          queryFn: async () =>
+            (await api.get(`/Utilities/Utilities/GetAllProgramDetails`))
+              ?.data as ProgramDataResponse,
+        },
+        {
+          queryKey: ["get-why-school"],
+          queryFn: async () =>
+            (
+              await api.get(
+                "/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"
+              )
+            )?.data as GetWhyUsResponse,
+        },
+        {
+          queryKey: ["get-faq-items"],
+          queryFn: async () =>
+            (
+              await api.get(
+                `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
+              )
+            )?.data as GetFaqItemResponse,
+          enabled: !!faqTitle?.id,
+        },
+        {
+          queryKey: ["get-news-and-events"],
+          queryFn: async () =>
+            (await api.get("/HomePage/HomePage/GetAllNewEvent"))
+              ?.data as GetEventsResponse,
+        },
+        {
+          queryKey: ["get-explore"],
+          queryFn: getAllExplore,
+        },
+      ],
+    });
 
   const programs = programQuery.data?.data as ProgramData[];
   const whys = whyQuery.data?.data as WhyUs[];
   const events = newsQuery.data?.data as Event[];
   const faqItems = faqItemQuery.data?.data as Faq[];
+  const exploreData = exploreQuery?.data?.data ?? [];
 
-  const handleApplyNavigate = () => {
-    navigate(routes.auth.register);
+  const scrollToFaculty = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
@@ -91,23 +91,22 @@ const Home = () => {
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button onClick={handleApplyNavigate}>Apply Now</button>
+        <button onClick={() => scrollToFaculty(facultySectionRef)}>Apply Now</button>
       </section>
 
-      <section className={styles.programmes}>
+      <section ref={facultySectionRef} className={styles.programmes}>
         <div className={styles.heading}>
-          <h2>Explore Programs and Academics</h2>
+          <h2>{exploreData[0]?.title}</h2>
           <span className="underline"></span>
         </div>
 
         <br />
 
-        <p className={styles.body}>
-          Advance your studies by enrolling to take one of our Graduate programs
-          which shape you for a more diverging economy. Kwararafa University
-          operates three (3) Colleges, namely, Social and Management Sciences,
-          Natural and Applied Sciences and Education.
-        </p>
+        <div
+          className={styles.body}
+          dangerouslySetInnerHTML={sanitizeHtml(exploreData[0]?.description)}
+        />
+
         <br />
 
         <div className={styles.flexColumn}>
@@ -126,7 +125,9 @@ const Home = () => {
                           <div className="small-gap">
                             <button
                               onClick={() =>
-                                navigate(`/course-details/${program?.id}`)
+                                navigate(
+                                  `/course-details/${program?.programId}/${program?.programTypeId}`
+                                )
                               }
                             >
                               Read more
@@ -184,7 +185,11 @@ const Home = () => {
             faqItems.length > 0 &&
             faqItems.map((item, index) => (
               <>
-                <details className={styles.details} open={index === 0} key={item.id}>
+                <details
+                  className={styles.details}
+                  open={index === 0}
+                  key={item.id}
+                >
                   <summary>
                     <span>{item.question}</span>
                     <Arrow />
