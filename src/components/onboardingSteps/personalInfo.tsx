@@ -24,7 +24,6 @@ import { object } from "yup";
 import { validator } from "../../utils/validator";
 
 interface ComponentProps {
-  onNextClick: () => void;
   isEdit?: boolean;
 }
 
@@ -48,7 +47,7 @@ interface PersonalInfoInit {
   lga: string;
 }
 
-const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
+const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
@@ -136,6 +135,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     formData.append("ZipCode", values.zipCode);
     formData.append("DisabilityId", values.disability);
     formData.append("DescribeDisability", values.description);
+    formData.append("IsActive", String(true));
     if (uploadedImage) {
       formData.append("Image", uploadedImage);
     }
@@ -153,8 +153,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
           } else {
             pageIndex("2");
           }
-
-          onNextClick();
         },
       });
     } catch (error: any) {

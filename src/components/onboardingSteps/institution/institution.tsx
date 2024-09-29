@@ -25,12 +25,8 @@ import { Form, Formik } from "formik";
 import { Button, Upload } from "../../../custom";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
 
-const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const Institution = () => {
   const user = useAtomValue(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
 
@@ -133,6 +129,8 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
             description: data?.message,
           });
 
+          setFormVisible((prevState) => !prevState);
+
           queryClient.refetchQueries({ queryKey: ["get-institution"] });
         },
       });
@@ -208,10 +206,13 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setNyscUrl("");
   };
 
+  const handlePrevClick = () => {
+    pageIndex("1");
+  }
+
   const handleNextClick = () => {
     pageIndex("4");
-    onNextClick();
-  }
+  };
 
   if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
@@ -269,7 +270,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </div>
         ))}
 
-        <hr />
+        {institutionData?.length > 1 && <hr />}
 
         {formVisible && (
           <InstitutionForm
@@ -335,7 +336,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
         </Formik>
 
         <OnboardingButtonGroup
-          onClick={onPrevClick}
+          onClick={handlePrevClick}
           onNextClick={handleNextClick}
           isLoading={false}
         />

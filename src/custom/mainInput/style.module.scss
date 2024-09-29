@@ -18,7 +18,7 @@ input {
 
   @media screen and (min-width: 768px) {
     padding-block: 1.5rem;
-    width: 75%;
+    width: 100%;
   }
 }
 
@@ -70,4 +70,8 @@ input:focus-visible {
 .asterisk {
   color: red;
   font-weight: 700;
+}
+
+.wrapper {
+  width: 100%;
 }

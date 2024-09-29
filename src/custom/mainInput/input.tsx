@@ -50,45 +50,49 @@ const Input: React.FC<ComponentProps> = (props) => {
   return (
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
-        <div className={isRow ? styles.loginContainer : ""}>
-          <label className={styles.label}>
-            {props.asterisk === true ? (
-              <span>
-                {props.label}
-                <sup className={styles.asterisk}>*</sup>
-              </span>
-            ) : (
-              props.label
-            )}
-          </label>
+        <div>
+          <div className={isRow ? styles.loginContainer : ""}>
+            <label className={styles.label}>
+              {props.asterisk === true ? (
+                <span>
+                  {props.label}
+                  <sup className={styles.asterisk}>*</sup>
+                </span>
+              ) : (
+                props.label
+              )}
+            </label>
 
-          {type !== inputType[1] && (
-            <input
-              {...field}
-              type={type}
-              placeholder={placeholder}
-              disabled={disabled}
-              className={inputClassName}
-            />
-          )}
+            <div className={styles.wrapper}>
+              {type !== inputType[1] && (
+                <input
+                  {...field}
+                  type={type}
+                  placeholder={placeholder}
+                  disabled={disabled}
+                  className={inputClassName}
+                />
+              )}
 
-          {type === inputType[1] && (
-            <textarea
-              className={styles.inputTwo}
-              {...field}
-              placeholder={placeholder}
-              rows={4}
-              // style={{
-              //   display: "block",
-              //   width: "100%",
-              //   backgroundColor: bg ? bg : "#fff",
-              // }}
-            />
-          )}
+              {type === inputType[1] && (
+                <textarea
+                  className={styles.inputTwo}
+                  {...field}
+                  placeholder={placeholder}
+                  rows={4}
+                  // style={{
+                  //   display: "block",
+                  //   width: "100%",
+                  //   backgroundColor: bg ? bg : "#fff",
+                  // }}
+                />
+              )}
 
-          {meta.touched && meta.error && (
-            <div className={styles.error}>{meta.error}</div>
-          )}
+              {meta.touched && meta.error && (
+                <div className={styles.error}>{meta.error}</div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </Field>

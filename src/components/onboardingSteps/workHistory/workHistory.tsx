@@ -16,12 +16,8 @@ import WorkHistoryForm from "./form";
 import { formatMonthYear } from "../../../utils/formatDate";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
 
-const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const WorkHistory = () => {
   const user = useAtomValue(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
 
@@ -141,10 +137,17 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setActiveWorkHistoryId(0);
   };
 
+  const handlePrevState = () => {
+    if (user.programType?.toLowerCase()?.includes("msc")) {
+      pageIndex("3");
+    } else {
+      pageIndex("2");
+    }
+  }
+
   const handleNextClick = () => {
     pageIndex("5");
-    onNextClick();
-  }
+  };
 
   if (isLoading) {
     return <Spin size="large" />;
@@ -202,7 +205,7 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </div>
         ))}
 
-        <hr />
+        {workHistoryData?.length > 1 && <hr />}
 
         {formVisible && (
           <WorkHistoryForm
@@ -227,7 +230,7 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
         )}
 
         <OnboardingButtonGroup
-          onClick={onPrevClick}
+          onClick={handlePrevState}
           onNextClick={handleNextClick}
           isLoading={false}
         />

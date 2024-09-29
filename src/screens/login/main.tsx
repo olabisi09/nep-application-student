@@ -100,6 +100,7 @@ const Login = () => {
                             type="password"
                             label="Password:"
                             isRow
+                            
                           />
                         </div>
 

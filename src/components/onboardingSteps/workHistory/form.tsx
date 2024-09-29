@@ -56,9 +56,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
         onSubmit(values);
       }}
     >
-      {({ setFieldValue, values }) => {
-        console.log(values);
-        
+      {({ setFieldValue, values }) => {        
         return (
           <Form>
             <div>

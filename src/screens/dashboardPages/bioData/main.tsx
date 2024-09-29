@@ -87,7 +87,7 @@ const BioData = () => {
         className="modal"
         width={1000}
       >
-        <PersonalInfo isEdit={true} onNextClick={() => {}} />
+        <PersonalInfo isEdit={true} />
       </Modal>
     </>
   );
