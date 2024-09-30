@@ -3,7 +3,7 @@ import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
 import { pageIndexAtom, userAtom } from "../../../utils/store";
-import { FC, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
 import {
@@ -16,7 +16,6 @@ import WorkHistoryForm from "./form";
 import { formatMonthYear } from "../../../utils/formatDate";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-
 const WorkHistory = () => {
   const user = useAtomValue(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
@@ -28,7 +27,7 @@ const WorkHistory = () => {
 
   const { notification } = App.useApp();
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["get-work-history"],
     queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
   });
@@ -143,7 +142,7 @@ const WorkHistory = () => {
     } else {
       pageIndex("2");
     }
-  }
+  };
 
   const handleNextClick = () => {
     pageIndex("5");
@@ -151,6 +150,10 @@ const WorkHistory = () => {
 
   if (isLoading) {
     return <Spin size="large" />;
+  }
+
+  if (isError) {
+    return <div>{error?.message}</div>;
   }
 
   return (
@@ -232,7 +235,6 @@ const WorkHistory = () => {
         <OnboardingButtonGroup
           onClick={handlePrevState}
           onNextClick={handleNextClick}
-          isLoading={false}
         />
       </div>
     </>

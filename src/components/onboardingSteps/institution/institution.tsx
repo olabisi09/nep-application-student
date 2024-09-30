@@ -3,13 +3,8 @@ import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
 import { useAtomValue, useSetAtom } from "jotai";
-import { FC, useEffect, useMemo, useState } from "react";
-import {
-  useMutation,
-  useQueries,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
   createUpdateUploadNysc,
@@ -24,7 +19,6 @@ import { format } from "date-fns";
 import { Form, Formik } from "formik";
 import { Button, Upload } from "../../../custom";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
-
 
 const Institution = () => {
   const user = useAtomValue(userAtom);
@@ -56,6 +50,9 @@ const Institution = () => {
 
   const isInstitutionLoading = institutionQuery?.isLoading;
   const isNyscLoading = nyscUploadQuery?.isLoading;
+
+  const isInstitutionError = institutionQuery?.isError;
+  const institutionError = institutionQuery?.error;
 
   const nyscUploadData = useMemo(() => {
     return nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
@@ -208,7 +205,7 @@ const Institution = () => {
 
   const handlePrevClick = () => {
     pageIndex("1");
-  }
+  };
 
   const handleNextClick = () => {
     pageIndex("4");
@@ -216,6 +213,10 @@ const Institution = () => {
 
   if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
+  }
+
+  if (isInstitutionError) {
+    return <div>{institutionError?.message}</div>;
   }
 
   return (
@@ -338,7 +339,6 @@ const Institution = () => {
         <OnboardingButtonGroup
           onClick={handlePrevClick}
           onNextClick={handleNextClick}
-          isLoading={false}
         />
       </div>
     </>

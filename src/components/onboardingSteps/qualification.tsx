@@ -407,7 +407,6 @@ const Qualification = () => {
           <OnboardingButtonGroup
             onClick={handlePrevClick}
             onNextClick={handleNextClick}
-            isLoading={false}
           />
         </div>
       </Form>
