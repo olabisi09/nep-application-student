@@ -68,6 +68,10 @@ const Login = () => {
     }
   };
 
+  const handleBackNavigate = () => {
+    navigate(routes.auth.landing);
+  };
+
   return (
     <section className={styles.container}>
       <div>
@@ -104,7 +108,12 @@ const Login = () => {
                         </div>
 
                         <div>
-                          <div>
+                          <div className={styles.buttonGroup}>
+                            <Button
+                              text="Back"
+                              type="button"
+                              onClick={handleBackNavigate}
+                            />
                             <Button
                               text="LOG-IN"
                               type="submit"

@@ -4,11 +4,13 @@ import styles from "./styles.module.scss";
 
 interface ComponentProps {
   onClick: () => void;
-  isLoading: boolean;
+  isLoading?: boolean;
   isEdit?: boolean | undefined;
   isPrevButton?: boolean;
   onNextClick?: () => void;
   isReview?: boolean;
+  type?: "submit" | "button";
+  backButtonText?: string;
 }
 
 const OnboardingButtonGroup: FC<ComponentProps> = ({
@@ -18,14 +20,16 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
   isEdit,
   isReview,
   onNextClick,
+  backButtonText="Previous",
+  type="button",
 }) => {
   return (
     <div className={styles.buttonGroup}>
       {isPrevButton && (
-        <Button type="button" onClick={onClick} text="Previous" />
+        <Button type="button" onClick={onClick} text={backButtonText} />
       )}
       <Button
-        type="button"
+        type={type}
         text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Save & Continue"}
         isLoading={isLoading}
         onClick={onNextClick}

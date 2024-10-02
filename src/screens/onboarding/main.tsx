@@ -1,7 +1,6 @@
 import styles from "./main.module.scss";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
-import { useCallback, useState } from "react";
 import {
   Institution,
   PersonalInfo,
@@ -14,48 +13,25 @@ import { pageIndexAtom } from "../../utils/store";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
-  const [activeStep, setActiveStep] = useState(Number(pageIndex));
+  // const [activeStep, setActiveStep] = useState(Number(currPage));
   // const isFinalStep = activeStep === 5;
-  const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
-  const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
-
-  const handlePrevState = useCallback(() => {
-    prevStep();
-  }, []);
-
-  const handleNextState = useCallback(() => {
-    nextStep();
-  }, []);
+  // const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
+  // const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
 
   const steps = () => {
-    switch (activeStep) {
+    switch (Number(pageIndex)) {
       case 1:
-        return <PersonalInfo onNextClick={nextStep} />;
+        return <PersonalInfo />;
       case 2:
-        return (
-          <Qualification
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <Qualification />;
       case 3:
-        return (
-          <Institution
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <Institution />;
       case 4:
-        return (
-          <WorkHistory
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <WorkHistory />;
       case 5:
-        return <Review onPrevClick={handlePrevState} />;
+        return <Review />;
       default:
-        return <PersonalInfo onNextClick={handleNextState} />;
+        return <PersonalInfo />;
     }
   };
 
@@ -75,7 +51,7 @@ const Onboarding = () => {
           "Payment",
         ]}
         noOfSteps={5}
-        currentStep={activeStep}
+        currentStep={Number(pageIndex)}
       />
       <br />
 

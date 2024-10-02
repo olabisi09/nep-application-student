@@ -3,13 +3,8 @@ import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
 import { useAtomValue, useSetAtom } from "jotai";
-import { FC, useEffect, useMemo, useState } from "react";
-import {
-  useMutation,
-  useQueries,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
   createUpdateUploadNysc,
@@ -25,12 +20,7 @@ import { Form, Formik } from "formik";
 import { Button, Upload } from "../../../custom";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
-
-const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const Institution = () => {
   const user = useAtomValue(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
 
@@ -60,6 +50,9 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
 
   const isInstitutionLoading = institutionQuery?.isLoading;
   const isNyscLoading = nyscUploadQuery?.isLoading;
+
+  const isInstitutionError = institutionQuery?.isError;
+  const institutionError = institutionQuery?.error;
 
   const nyscUploadData = useMemo(() => {
     return nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
@@ -132,6 +125,8 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
             message: "Success",
             description: data?.message,
           });
+
+          setFormVisible((prevState) => !prevState);
 
           queryClient.refetchQueries({ queryKey: ["get-institution"] });
         },
@@ -208,13 +203,20 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setNyscUrl("");
   };
 
+  const handlePrevClick = () => {
+    pageIndex("1");
+  };
+
   const handleNextClick = () => {
     pageIndex("4");
-    onNextClick();
-  }
+  };
 
   if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
+  }
+
+  if (isInstitutionError) {
+    return <div>{institutionError?.message}</div>;
   }
 
   return (
@@ -269,7 +271,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </div>
         ))}
 
-        <hr />
+        {institutionData?.length > 1 && <hr />}
 
         {formVisible && (
           <InstitutionForm
@@ -335,9 +337,8 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
         </Formik>
 
         <OnboardingButtonGroup
-          onClick={onPrevClick}
+          onClick={handlePrevClick}
           onNextClick={handleNextClick}
-          isLoading={false}
         />
       </div>
     </>

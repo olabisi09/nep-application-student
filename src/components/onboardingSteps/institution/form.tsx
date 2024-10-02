@@ -40,7 +40,7 @@ const InstitutionForm: FC<ComponentProps> = ({
     startDate: validator.startDate,
     endDate: validator.endDate,
     upload: validator.upload,
-  })
+  });
 
   return (
     <Formik<Institution>
@@ -64,33 +64,40 @@ const InstitutionForm: FC<ComponentProps> = ({
       {({ setFieldValue, values }) => {
         return (
           <Form>
-            <Input
-              name="institutionName"
-              label="Institution attended"
-              placeholder="Enter institution"
-            />
-            <Input
-              name="discipline"
-              label="Discipline"
-              placeholder="Enter discipline"
-            />
-            <Input type="number" name="cgpa" label="CGPA" placeholder="Enter CGPA" />
-
-            <section className={styles.grid}>
+            <div className={styles.formWrapper}>
               <Input
-                name="startDate"
-                type="date"
-                label="Start Date"
-                placeholder="Enter date"
+                name="institutionName"
+                label="Institution attended"
+                placeholder="Enter institution"
+              />
+              <Input
+                name="discipline"
+                label="Discipline"
+                placeholder="Enter discipline"
+              />
+              <Input
+                type="number"
+                name="cgpa"
+                label="CGPA"
+                placeholder="Enter CGPA"
               />
 
-              <Input
-                name="endDate"
-                type="date"
-                label="End Date"
-                placeholder="Enter date"
-              />
-            </section>
+              <section className={styles.grid}>
+                <Input
+                  name="startDate"
+                  type="date"
+                  label="Start Date"
+                  placeholder="Enter date"
+                />
+
+                <Input
+                  name="endDate"
+                  type="date"
+                  label="End Date"
+                  placeholder="Enter date"
+                />
+              </section>
+            </div>
 
             <br />
 

@@ -183,6 +183,8 @@ interface PersonalInfo {
   disabilityId: number;
   describeDisability: string;
   imageUrl: string;
+  titleId: number;
+  city: string;
 }
 
 interface ProcessPaymentPayload {
@@ -191,13 +193,24 @@ interface ProcessPaymentPayload {
   applicantId: string;
 }
 
-interface GenderResponse {
+interface GenderResponse extends Response {
   data: Gender[];
 }
 
 interface Gender {
   id: number;
   genderName: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface TitleResponse extends Response {
+  data?: Title[];
+}
+
+interface Title {
+  id: number;
+  titleName: string;
   activeStatus: boolean;
   isDeleted: boolean;
 }

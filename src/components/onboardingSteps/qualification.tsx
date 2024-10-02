@@ -22,12 +22,7 @@ interface QualificationResponse extends Response {
   data: Qualification[];
 }
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
-
-const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const Qualification = () => {
   const { notification } = App.useApp();
 
   const user = useAtomValue(userAtom);
@@ -41,7 +36,6 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const [isEditingQualification, setIsEditingQualification] = useState(false);
   const [isEditingSubject, setIsEditingSubject] = useState(false);
   const [currentId, setCurrentId] = useState(0);
-
 
   const validationRules = object().shape({
     qualificationType: string().required("Qualification type is required"),
@@ -295,10 +289,13 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     }
   };
 
+  const handlePrevClick = () => {
+    pageIndex("1");
+  };
+
   const handleNextClick = () => {
     pageIndex("4");
-    onNextClick();
-  }
+  };
 
   return (
     <FormikProvider value={formik}>
@@ -338,20 +335,24 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
                 </section>
               ))}
           <br />
-          <Input
-            name="qualificationType"
-            label="Qualification Type"
-            placeholder="Enter qualification"
-          />
-          <Input
-            name="examNumber"
-            label="Exam Number"
-            placeholder="Enter exam number"
-          />
-          <section className={styles.grid}>
-            <Input name="subject" label="Subject" placeholder="Subject" />
-            <Input name="grade" label="Grade" placeholder="Enter grade" />
-          </section>
+
+          <div className={styles.formWrapper}>
+            <Input
+              name="qualificationType"
+              label="Qualification Type"
+              placeholder="Enter qualification"
+            />
+            <Input
+              name="examNumber"
+              label="Exam Number"
+              placeholder="Enter exam number"
+            />
+            <section className={styles.grid}>
+              <Input name="subject" label="Subject" placeholder="Subject" />
+              <Input name="grade" label="Grade" placeholder="Enter grade" />
+            </section>
+          </div>
+
           <button
             type="button"
             onClick={handleAddSubject}
@@ -404,9 +405,8 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </button>
 
           <OnboardingButtonGroup
-            onClick={onPrevClick}
+            onClick={handlePrevClick}
             onNextClick={handleNextClick}
-            isLoading={false}
           />
         </div>
       </Form>

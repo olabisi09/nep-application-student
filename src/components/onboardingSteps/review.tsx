@@ -10,18 +10,15 @@ import {
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtomValue, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
 import { FC, useEffect } from "react";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-}
-
-const Review: FC<ComponentProps> = ({ onPrevClick }) => {
+const Review = () => {
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
 
@@ -104,6 +101,10 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
     const redirectUrl = `https://payment.staging.cyberpay.ng/pay?reference=${paymentReference}`;
     window.location.replace(redirectUrl);
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
+
+  const handlePrevClick = () => {
+    pageIndex("4");
+  };
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
     return <Spin size="large" />;
@@ -349,39 +350,41 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
           </div>
         </section>
 
-        <section className={styles.reviewContainer}>
-          <div>
-            <div>
-              <h5>4.</h5>
-              <h5>Document Upload</h5>
-            </div>
-
+        {Object.keys(nyscUploadData)?.length > 0 && (
+          <section className={styles.reviewContainer}>
             <div>
               <div>
-                <Divider className={styles.divider} type="vertical" />
-                <Divider
-                  className={styles.dashedDivider}
-                  type="vertical"
-                  dashed
-                />
+                <h5>4.</h5>
+                <h5>Document Upload</h5>
               </div>
 
-              <div className={styles.textWrapper}>
-                <div className={styles.docStyle}>
-                  <p>NYSC Document</p>
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
 
-                  <FileIcon />
+                <div className={styles.textWrapper}>
+                  <div className={styles.docStyle}>
+                    <p>NYSC Document</p>
 
-                  <p>{nyscUploadData?.nyscUrl}</p>
+                    <FileIcon />
+
+                    <p>{nyscUploadData?.nyscUrl}</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
 
       <OnboardingButtonGroup
-        onClick={onPrevClick}
+        onClick={handlePrevClick}
         onNextClick={handleProcessPayment}
         isLoading={processPaymentMutation?.isPending}
         isReview

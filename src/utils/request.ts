@@ -90,8 +90,11 @@ export const deleteInstitution = async (id: number) => {
 };
 
 export const getQualificationByApplicantId = async (id: string) => {
-  return (await api.get(`/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`))
-    ?.data as QualificationResponse;
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`
+    )
+  )?.data as QualificationResponse;
 };
 
 export const getAllDisability = async () => {
@@ -153,10 +156,15 @@ export const getAllGender = async () => {
 };
 
 export const getPaymentHistoryByApplicantId = async (id: string) => {
-  return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))
-    ?.data;
+  return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))?.data;
 };
+
 export const getAllProgramTypes = async () => {
   return (await api.get("/Academics/GetAllProgramTypesAsync"))
     ?.data as programTypeResponse;
+};
+
+export const getAllTitle = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllTitle"))
+    ?.data as TitleResponse;
 };
