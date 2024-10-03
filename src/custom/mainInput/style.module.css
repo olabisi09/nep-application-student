@@ -6,7 +6,9 @@
   width: 100%;
 }
 
-input, .inputTwo, .textarea {
+input,
+.inputTwo,
+.textarea {
   flex: 1;
   border: 1px solid rgba(0, 0, 0, 0.6980392157);
   border-radius: 1rem;
@@ -16,19 +18,24 @@ input, .inputTwo, .textarea {
   font-size: 1.4rem;
 }
 @media screen and (min-width: 768px) {
-  input, .inputTwo, .textarea {
+  input,
+  .inputTwo,
+  .textarea {
     padding-block: 1.5rem;
     width: 75%;
   }
 }
 
-.inputTwo, .textarea {
+.inputTwo,
+.textarea {
   width: 100%;
   border: 1px solid var(--color-primary);
   margin-block-start: 0;
 }
 
-input:disabled, .inputTwo:disabled, .textarea:disabled {
+input:disabled,
+.inputTwo:disabled,
+.textarea:disabled {
   background-color: #eff0ef !important;
 }
 
@@ -70,4 +77,5 @@ input:focus-visible,
 .asterisk {
   color: red;
   font-weight: 700;
-}/*# sourceMappingURL=style.module.css.map */
+} /*# sourceMappingURL=style.module.css.map */
+
