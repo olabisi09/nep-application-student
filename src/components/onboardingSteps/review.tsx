@@ -10,17 +10,20 @@ import {
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Review = () => {
-  const user = useAtomValue(userAtom);
+  const [user, setUser] = useAtom(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
+
+  const navigate = useNavigate();
 
   const queries = useQueries({
     queries: [
@@ -46,8 +49,6 @@ const Review = () => {
       },
     ],
   });
-
-  console.log(user);
 
   const institutionQuery = queries[0];
   const workHistoryQuery = queries[1];
@@ -105,6 +106,16 @@ const Review = () => {
   const handlePrevClick = () => {
     pageIndex("4");
   };
+
+  const handleExit = useCallback(() => {
+    setUser({
+      isNewUser: null,
+      applicantId: "",
+      token: "",
+      programType: "",
+    });
+    navigate("/");
+  }, [navigate, setUser]);
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
     return <Spin size="large" />;
@@ -386,6 +397,7 @@ const Review = () => {
       <OnboardingButtonGroup
         onClick={handlePrevClick}
         onNextClick={handleProcessPayment}
+        onExit={handleExit}
         isLoading={processPaymentMutation?.isPending}
         isReview
       />

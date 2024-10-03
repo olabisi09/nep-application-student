@@ -184,6 +184,7 @@ interface PersonalInfo {
   describeDisability: string;
   imageUrl: string;
   titleId: number;
+  title: string;
   city: string;
 }
 

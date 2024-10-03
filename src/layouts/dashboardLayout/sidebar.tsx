@@ -9,23 +9,34 @@ import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
 import styles from "./dashboardLayout.module.scss";
 import { useResetAtom } from "jotai/utils";
 import { userAtom } from "../../utils/store";
-import { useAtomValue } from "jotai";
+import { useAtom } from "jotai";
+import { routes } from "../../routes";
 
 const Sidebar = () => {
   const resetUser = useResetAtom(userAtom);
   const navigate = useNavigate();
-  const user = useAtomValue(userAtom);
+  const [user, setUser] = useAtom(userAtom);
 
   const handleUserSignOut = () => {
     resetUser();
     localStorage.removeItem("student-info");
+    setUser({
+      isNewUser: null,
+      applicantId: "",
+      token: "",
+      programType: "",
+    });
     navigate("/");
+  };
+
+  const handleNavigateToHome = () => {
+    navigate(routes.auth.landing);
   };
 
   return (
     <>
       <div className={styles.wrapper}>
-        <KwarafaLogo className={styles.logo} />
+        <KwarafaLogo className={styles.logo} onClick={handleNavigateToHome} />
 
         <span className={styles.name}>
           <p>KWARARAFA</p>

@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
-import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
+// import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
 import { ReactComponent as Phone } from "../../assets/phone.svg";
 import { ReactComponent as Linkedin } from "../../assets/linkedin.svg";
@@ -11,6 +11,7 @@ import { ReactComponent as Instagram } from "../../assets/instagram.svg";
 import styles from "./styles.module.scss";
 import { Fragment } from "react/jsx-runtime";
 import classNames from "classnames";
+import { routes } from "../../routes";
 
 const ClientLayout = () => {
   const footerLinks = [
@@ -18,8 +19,8 @@ const ClientLayout = () => {
       title: "Explore",
       links: [
         { title: "Home", path: "/" },
-        { title: "About", path: "/about" },
-        { title: "Academics", path: "/academics" },
+        { title: "About", path: "/about-us" },
+        // { title: "Academics", path: "/academics" },
         { title: "Admission", path: "/admission" },
         { title: "Student Life", path: "/student-life" },
       ],
@@ -27,19 +28,19 @@ const ClientLayout = () => {
     {
       title: "Information For",
       links: [
-        { title: "How To Apply", path: "/how-to-apply" },
-        { title: "Student Activities", path: "/student-activities" },
-        { title: "Support & Guidance", path: "/support-and-guidance" },
+        // { title: "How To Apply", path: "/how-to-apply" },
+        { title: "Student Activities", path: "/student-life" },
+        { title: "Support & Guidance", path: "/student-life" },
       ],
     },
     {
       title: "Student And Staff",
       links: [
-        { title: "Apply Now", path: "/register" },
-        { title: "Student Portal", path: "/student-portal" },
-        { title: "Teachers", path: "/teachers" },
-        { title: "Alumni Club", path: "/alumni-club" },
-        { title: "Blog", path: "/blog" },
+        { title: "Apply Now", path: "/admission" },
+        // { title: "Student Portal", path: "/student-portal" },
+        // { title: "Teachers", path: "/teachers" },
+        // { title: "Alumni Club", path: "/alumni-club" },
+        { title: "Blog", path: "/student-life" },
       ],
     },
   ];
@@ -50,6 +51,7 @@ const ClientLayout = () => {
     <Twitter />,
     <Instagram />,
   ];
+
   return (
     <main className={styles.container}>
       <header>
@@ -57,6 +59,7 @@ const ClientLayout = () => {
           <Link to={"/"}>
             <Logo />
           </Link>
+
           <ul className={styles.links}>
             <li>
               <NavLink to={"/admission"}>
@@ -71,7 +74,7 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink to={"/onboarding"}>
                 {({ isActive }) => (
                   <>
@@ -83,7 +86,7 @@ const ClientLayout = () => {
                   </>
                 )}
               </NavLink>
-            </li>
+            </li> */}
             <li>
               <NavLink to={"/student-life"}>
                 {({ isActive }) => (
@@ -123,12 +126,26 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
+            <li>
+              <NavLink to={routes.auth.login}>
+                {({ isActive }) => (
+                  <>
+                    <span>Login</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
           </ul>
-          <div className={styles.search}>
+          {/* <div className={styles.search}>
             <Magnifier />
             <input type="text" placeholder="Type here..." />
-          </div>
+          </div> */}
         </nav>
+
         <nav className={styles.contact}>
           <section className={styles.smallGap}>
             <p>Any questions?</p>
@@ -142,7 +159,7 @@ const ClientLayout = () => {
             </div>
           </section>
           <section className="small-gap">
-            <Link to={"/"}>Apply Now</Link>
+            {/* <Link to={"/"}>Apply Now</Link> */}
             <Link to={"/"}>Download our brochure</Link>
           </section>
         </nav>

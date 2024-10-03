@@ -11,6 +11,7 @@ interface ComponentProps {
   isReview?: boolean;
   type?: "submit" | "button";
   backButtonText?: string;
+  onExit?: () => void;
 }
 
 const OnboardingButtonGroup: FC<ComponentProps> = ({
@@ -20,6 +21,7 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
   isEdit,
   isReview,
   onNextClick,
+  onExit,
   backButtonText="Previous",
   type="button",
 }) => {
@@ -28,9 +30,12 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
       {isPrevButton && (
         <Button type="button" onClick={onClick} text={backButtonText} />
       )}
+      {isReview && (
+        <Button type="button" text="Save and Exit" onClick={onExit} />
+      )}
       <Button
         type={type}
-        text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Save & Continue"}
+        text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Continue"}
         isLoading={isLoading}
         onClick={onNextClick}
       />

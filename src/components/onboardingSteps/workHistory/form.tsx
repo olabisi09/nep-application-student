@@ -103,6 +103,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                 name="endDate"
                 label="End Date"
                 placeholder="Enter date"
+                disabled={isCurrentJob}
               />
             </section>
 

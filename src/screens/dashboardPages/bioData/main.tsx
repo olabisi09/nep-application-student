@@ -42,11 +42,11 @@ const BioData = () => {
               iconBefore={<Edit />}
               text="Edit"
             />
-            <Button
+            {/* <Button
               iconBefore={<Download />}
               text="Download"
               bgColor="#CE9938"
-            />
+            /> */}
           </>
         }
       >
@@ -64,6 +64,7 @@ const BioData = () => {
         </div>
 
         <section className={styles?.section}>
+          <p>Title: {personalInfoData?.title}</p>
           <p>First Name: {personalInfoData?.fName} </p>
           <p>Middle Name: {personalInfoData?.mNane} </p>
           <p>Last Name: {personalInfoData?.lName} </p>
