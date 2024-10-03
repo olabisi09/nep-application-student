@@ -46,19 +46,25 @@ const Dashboard = () => {
           </p>
         </div>
 
-        <div className={styles.rectangle}>
-          <p>Institution</p>
-          <p className={displayStyle(dashboardData?.isInstitutionSubmitted)}>
-            {getStatus(dashboardData?.isInstitutionSubmitted)}
-          </p>
-        </div>
+        {user.programType?.toLowerCase()?.includes("msc") && (
+          <div className={styles.rectangle}>
+            <p>Institution</p>
+            <p className={displayStyle(dashboardData?.isInstitutionSubmitted)}>
+              {getStatus(dashboardData?.isInstitutionSubmitted)}
+            </p>
+          </div>
+        )}
 
-        <div className={styles.rectangle}>
-          <p>Qualification</p>
-          <p className={displayStyle(dashboardData?.isQualificationSubmitted)}>
-            {getStatus(dashboardData?.isQualificationSubmitted)}
-          </p>
-        </div>
+        {user.programType?.toLowerCase()?.includes("bsc") && (
+          <div className={styles.rectangle}>
+            <p>Qualification</p>
+            <p
+              className={displayStyle(dashboardData?.isQualificationSubmitted)}
+            >
+              {getStatus(dashboardData?.isQualificationSubmitted)}
+            </p>
+          </div>
+        )}
 
         <div className={styles.rectangle}>
           <p>Work History</p>

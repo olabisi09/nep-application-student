@@ -16,6 +16,7 @@ const DashboardLayout = () => {
       <section className={styles.sidebar}>
         <Sidebar />
       </section>
+
       <Drawer
         placement={"left"}
         onClose={handleClose}
@@ -25,8 +26,10 @@ const DashboardLayout = () => {
       >
         <Sidebar />
       </Drawer>
+
       <section className={styles.mainContent}>
         <Header handleOpenSidebar={handleOpen} />
+        
         <div className={styles.children}>
           <Outlet />
         </div>

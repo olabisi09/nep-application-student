@@ -14,7 +14,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import { FC, useEffect } from "react";
+import { useEffect } from "react";
 
 const Review = () => {
   const user = useAtomValue(userAtom);
@@ -73,7 +73,7 @@ const Review = () => {
   const handleProcessPayment = async () => {
     const payload: ProcessPaymentPayload = {
       amount: 0,
-      redirectUrl: "http://localhost:3000/payments",
+      redirectUrl: "http://174.142.93.40:3031/payments",
       applicantId: user?.applicantId,
     };
 

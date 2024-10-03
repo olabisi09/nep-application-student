@@ -72,18 +72,20 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
     queries: [
       { queryKey: ["get-countries"], queryFn: getCountries },
       {
-        queryKey: ["get-state-id"],
+        queryKey: ["get-state-id", countryId],
         queryFn: () => getStateByCountryId(countryId),
         enabled: !!countryId,
+        refetchOnWindowFocus: true,
       },
       { queryKey: ["get-marital-status"], queryFn: getAllMaritalStatus },
 
       { queryKey: ["get-disability"], queryFn: getAllDisability },
       { queryKey: ["get-religion"], queryFn: getAllReligion },
       {
-        queryKey: ["get-lga-id"],
+        queryKey: ["get-lga-id", stateId],
         queryFn: () => getLgaByStateId(stateId),
         enabled: !!stateId,
+        refetchOnWindowFocus: true,
       },
       {
         queryKey: ["get-personal-info-id"],

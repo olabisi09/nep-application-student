@@ -9,10 +9,12 @@ import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
 import styles from "./dashboardLayout.module.scss";
 import { useResetAtom } from "jotai/utils";
 import { userAtom } from "../../utils/store";
+import { useAtomValue } from "jotai";
 
 const Sidebar = () => {
   const resetUser = useResetAtom(userAtom);
   const navigate = useNavigate();
+  const user = useAtomValue(userAtom);
 
   const handleUserSignOut = () => {
     resetUser();
@@ -27,73 +29,102 @@ const Sidebar = () => {
 
         <span className={styles.name}>
           <p>KWARARAFA</p>
-          <p>UNIVERSITY WAKARI</p>
+          <p>UNIVERSITY</p>
         </span>
       </div>
+
       <nav className={styles.sidebarNav}>
         <NavLink
-          className={({ isActive }) => (isActive ? styles.activeLink : "")}
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : styles.nonActive
+          }
           to={"/dashboard"}
         >
-          <span>
-            <Dashboard />
+          <span className={styles.link}>
+            <span>
+              <Dashboard />
+            </span>
+
+            <span className={styles.linkText}>Dashboard</span>
           </span>
-          Dashboard
         </NavLink>
+
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/bio-data"}
         >
-          <span>
-            <BioData />
+          <span className={styles.link}>
+            <span>
+              <BioData />
+            </span>
+
+            <span className={styles.linkText}>Bio-data</span>
           </span>
-          Bio-data
         </NavLink>
 
-        <NavLink
-          className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          to={"/institute"}
-        >
-          <span>
-            <Institute />
-          </span>
-          Institution
-        </NavLink>
-        <NavLink
-          className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          to={"/qualification"}
-        >
-          <span>
-            <Institute />
-          </span>
-          Qualification
-        </NavLink>
+        {user.programType?.toLowerCase()?.includes("msc") && (
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.activeLink : "")}
+            to={"/institute"}
+          >
+            <span className={styles.link}>
+              <span>
+                <Institute />
+              </span>
+
+              <span className={styles.linkText}>Institution</span>
+            </span>
+          </NavLink>
+        )}
+
+        {user.programType?.toLowerCase()?.includes("bsc") && (
+          <NavLink
+            className={({ isActive }) => (isActive ? styles.activeLink : "")}
+            to={"/qualification"}
+          >
+            <span className={styles.link}>
+              <span>
+                <Institute />
+              </span>
+
+              <span className={styles.linkText}>Qualification</span>
+            </span>
+          </NavLink>
+        )}
+
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/work-history"}
         >
-          <span>
-            <WorkHistory />
+          <span className={styles.link}>
+            <span>
+              <WorkHistory />
+            </span>
+
+            <span className={styles.linkText}>Work History</span>
           </span>
-          Work History
         </NavLink>
+
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/payments"}
         >
-          <span>
-            {" "}
-            <Payments />
+          <span className={styles.link}>
+            <span>
+              <Payments />
+            </span>
+
+            <span className={styles.linkText}>Payments</span>
           </span>
-          Payments
         </NavLink>
 
         <span className={styles.logout} onClick={handleUserSignOut}>
-          <span>
-            {" "}
-            <Logout />
+          <span className={styles.link}>
+            <span>
+              <Logout />
+            </span>
+            Logout
           </span>
-          Logout
         </span>
       </nav>
     </>

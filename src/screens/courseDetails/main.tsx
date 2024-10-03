@@ -174,7 +174,7 @@ const CourseDetails = () => {
   return (
     <div className={styles.container}>
       <section className={styles.hero}>
-        <div>
+        <div id="duration">
           <h1>{programmeData?.programName}</h1>
           <div
             dangerouslySetInnerHTML={sanitizeHtml(programmeData?.description)}
@@ -199,14 +199,14 @@ const CourseDetails = () => {
         <div className={styles.toc}>
           <a href="#overview">Overview</a>
           <a href="#requirements">Requirements</a>
-          <a href="/">Duration</a>
-          <a href="/">Degree</a>
-          <a href="/">Career Prospects</a>
-          <a href="/">Tuition</a>
-          <a href="/">Curriculum</a>
-          <a href="/">Scholarship Opportunities</a>
-          <a href="/">Student Testimonials</a>
-          <a href="/">Accreditation</a>
+          <a href="#duration">Duration</a>
+          <a href="#fee">Fee</a>
+          <a href="#prospects">Career Prospects</a>
+          <a href="#tuition">Tuition</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#scholarship">Scholarship Opportunities</a>
+          <a href="#testimonials">Student Testimonials</a>
+          <a href="#accreditation">Accreditation</a>
         </div>
       </section>
 
