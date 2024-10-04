@@ -1,5 +1,5 @@
 import { Field, FieldProps } from "formik";
-import React, { ChangeEventHandler, useState } from "react";
+import React, { useState } from "react";
 import styles from "./style.module.scss";
 
 interface ComponentProps {
