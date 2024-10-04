@@ -1,0 +1,31 @@
+.checkAndLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: green;
+  border-color: green;
+}
+.checkAndLabel input {
+  margin: 0;
+}
+.checkAndLabel label {
+  font-size: 1.2rem;
+}
+
+.check {
+  cursor: pointer;
+}
+
+.label {
+  color: var(--color-black);
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0px;
+  text-align: end !important;
+  white-space: nowrap;
+}
+
+.error {
+  font-size: 1rem;
+  color: red;
+}/*# sourceMappingURL=checkbox.module.css.map */

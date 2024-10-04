@@ -1,19 +1,14 @@
 import { Field, FieldProps } from "formik";
-import React, { ChangeEventHandler } from "react";
-
+import React, { ChangeEventHandler, useState } from "react";
 import styles from "./style.module.scss";
 
 interface ComponentProps {
   label: string;
   name: string;
   placeholder?: string;
-  displayInput?: string;
   disabled?: boolean;
-  bg?: string;
   type?: string;
-  value?: string;
   asterisk?: boolean;
-  onChange?: ChangeEventHandler<HTMLInputElement> | undefined;
   isRow?: boolean;
 }
 
@@ -27,25 +22,13 @@ const Input: React.FC<ComponentProps> = (props) => {
     isRow,
     asterisk = false,
   } = props;
+  const [isShowPassword, setIsShowPassword] = useState(false);
 
-  const inputType = ["text", "textarea"];
+  const showPasswordHandle = () => {
+    setIsShowPassword((prevState) => !prevState);
+  };
 
-  let inputClassName: string;
-
-  switch (true) {
-    case isRow:
-      inputClassName = styles.input;
-      break;
-    // case type === inputType[0]:
-    //   inputClassName = styles.password;
-    //   break;
-    // case type === inputType[1]:
-    //   inputClassName = styles.textarea;
-    //   break;
-    default:
-      inputClassName = styles.inputTwo;
-      break;
-  }
+  const inputClassName = isRow ? styles.input : styles.inputTwo;
 
   return (
     <Field name={name}>
@@ -53,38 +36,44 @@ const Input: React.FC<ComponentProps> = (props) => {
         <div>
           <div className={isRow ? styles.loginContainer : ""}>
             <label className={styles.label}>
-              {props.asterisk === true ? (
+              {asterisk ? (
                 <span>
-                  {props.label}
+                  {label}
                   <sup className={styles.asterisk}>*</sup>
                 </span>
               ) : (
-                props.label
+                label
               )}
             </label>
 
             <div className={styles.wrapper}>
-              {type !== inputType[1] && (
-                <input
-                  {...field}
-                  type={type}
-                  placeholder={placeholder}
-                  disabled={disabled}
-                  className={inputClassName}
-                />
-              )}
-
-              {type === inputType[1] && (
+              {type !== "textarea" ? (
+                <div className={styles.inputContainer}>
+                  <input
+                    {...field}
+                    type={isShowPassword && type === "password" ? "text" : type}
+                    placeholder={placeholder}
+                    disabled={disabled}
+                    className={inputClassName}
+                  />
+                  {type === "password" && (
+                    <span
+                      className={styles.showToggle}
+                      onClick={showPasswordHandle}
+                      role="button"
+                      aria-label={
+                        isShowPassword ? "Hide password" : "Show password"
+                      }>
+                      {isShowPassword ? "👁️" : "👁️‍🗨️"}
+                    </span>
+                  )}
+                </div>
+              ) : (
                 <textarea
                   className={styles.inputTwo}
                   {...field}
                   placeholder={placeholder}
                   rows={4}
-                  // style={{
-                  //   display: "block",
-                  //   width: "100%",
-                  //   backgroundColor: bg ? bg : "#fff",
-                  // }}
                 />
               )}
 
