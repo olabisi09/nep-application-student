@@ -20,12 +20,14 @@ const Sidebar = () => {
   const handleUserSignOut = () => {
     resetUser();
     localStorage.removeItem("student-info");
+    
     setUser({
       isNewUser: null,
       applicantId: "",
       token: "",
       programType: "",
     });
+
     navigate("/");
   };
 

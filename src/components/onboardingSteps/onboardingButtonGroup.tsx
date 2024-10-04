@@ -22,8 +22,8 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
   isReview,
   onNextClick,
   onExit,
-  backButtonText="Previous",
-  type="button",
+  backButtonText = "Previous",
+  type = "button",
 }) => {
   return (
     <div className={styles.buttonGroup}>
@@ -33,12 +33,15 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
       {isReview && (
         <Button type="button" text="Save and Exit" onClick={onExit} />
       )}
-      <Button
-        type={type}
-        text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Continue"}
-        isLoading={isLoading}
-        onClick={onNextClick}
-      />
+
+      {!isEdit && (
+        <Button
+          type={type}
+          text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Continue"}
+          isLoading={isLoading}
+          onClick={onNextClick}
+        />
+      )}
     </div>
   );
 };

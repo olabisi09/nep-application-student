@@ -1,8 +1,16 @@
 import styles from "./dashboardLayout.module.scss";
 import { ReactComponent as Menu } from "../../assets/menu.svg";
-import { ReactComponent as Avatar } from "../../assets/avatar.svg";
+import { Spin } from "antd";
 
-const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
+const Header = ({
+  handleOpenSidebar,
+  image,
+  isLoading,
+}: {
+  handleOpenSidebar: () => void;
+  image: string;
+  isLoading: boolean;
+}) => {
   return (
     <header className={styles.header}>
       <section className={styles.headerMenuGroup}>
@@ -11,9 +19,13 @@ const Header = ({ handleOpenSidebar }: { handleOpenSidebar: () => void }) => {
         </button>
       </section>
 
-      <section className={styles.headerGroup}>
-        <Avatar className={styles.avatar} />
-      </section>
+      {isLoading ? (
+        <Spin />
+      ) : (
+        <section className={styles.headerGroup}>
+          <img className={styles.avatar} src={image} alt="profile pic" />
+        </section>
+      )}
     </header>
   );
 };

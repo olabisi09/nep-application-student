@@ -4,7 +4,7 @@ import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
 import React, { FC, useRef, useState } from "react";
-import { useMutation, useQueries } from "@tanstack/react-query";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
   getAllDisability,
@@ -29,6 +29,7 @@ import { useResetAtom } from "jotai/utils";
 
 interface ComponentProps {
   isEdit?: boolean;
+  onClose: () => void;
 }
 
 interface PersonalInfoInit {
@@ -52,7 +53,7 @@ interface PersonalInfoInit {
   title: string;
 }
 
-const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
+const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
@@ -64,6 +65,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
 
   const { notification } = App.useApp();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const queries = useQueries({
     queries: [
@@ -131,7 +133,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
   const handlePersonalInfo = async (values: FormikValues) => {
     const formData = new FormData();
 
-    formData.append("Id", "0" || personalInfoData?.id);
+    formData.append("Id", personalInfoData?.id?.toString() ?? "0");
     formData.append("ApplicantId", user?.applicantId);
     formData.append("FName", values.firstName);
     formData.append("MNane", values.middleName);
@@ -153,7 +155,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
     formData.append("TitleId", values.title);
     formData.append("City", values.city);
     if (uploadedImage) {
-      formData.append("Image", uploadedImage);
+      formData.append("Image", uploadedImage ?? personalInfoData?.imageUrl);
     }
 
     try {
@@ -164,11 +166,15 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
             description: data?.message,
           });
 
+          queryClient.refetchQueries({ queryKey: ["get-personal-info-id"]});
+
           if (user.programType?.toLowerCase()?.includes("msc")) {
             pageIndex("3");
           } else {
             pageIndex("2");
           }
+
+          onClose();
         },
       });
     } catch (error: any) {
