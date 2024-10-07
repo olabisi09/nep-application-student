@@ -13,7 +13,6 @@ import * as Yup from "yup";
 
 const ContactUs = () => {
   const { notification } = App.useApp();
-  const navigate = useNavigate();
   const [user, setUser] = useAtom(userAtom);
 
   const contactFormMutation = useMutation({
@@ -175,15 +174,13 @@ const ContactUs = () => {
                             />
                           </div>
 
-                          <div>
-                            <div>
-                              <Button
-                                text="Submit"
-                                type="submit"
-                                disabled={contactFormMutation.isPending}
-                                isLoading={contactFormMutation?.isPending}
-                              />
-                            </div>
+                          <div className={styles.button}>
+                            <Button
+                              text="Submit"
+                              type="submit"
+                              disabled={contactFormMutation.isPending}
+                              isLoading={contactFormMutation?.isPending}
+                            />
                           </div>
                         </Form>
                       );

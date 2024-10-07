@@ -4,7 +4,7 @@ export const routes = {
     login: "/login",
     register: "/register/:programTypeId/:departmentId",
     forgotPassword: "/forgot-password",
-    resetPassword: "reset-password",
+    resetPassword: "/reset-password",
   },
   main: {
     home: "/admission",

@@ -12,8 +12,9 @@ input {
   border-radius: 1rem;
   padding-inline-start: 1rem;
   margin-block-start: 1rem;
-  width: 85%;
+  width: 100%;
   font-size: 1.4rem;
+  padding-block: 1rem;
 
   @media screen and (min-width: 768px) {
     padding-block: 1.5rem;
@@ -77,14 +78,14 @@ input:focus-visible {
 
 .showToggle {
   position: absolute;
-  top: 50%; 
+  top: 50%;
   transform: translateY(-50%);
   right: 1rem;
   color: blue;
   background: transparent;
   border: transparent;
   font-size: 1rem;
-  cursor: pointer; 
+  cursor: pointer;
 }
 
 .inputContainer {

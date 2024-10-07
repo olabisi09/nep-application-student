@@ -20,6 +20,7 @@ const Input: React.FC<ComponentProps> = (props) => {
     type,
     placeholder,
     isRow,
+  
     asterisk = false,
   } = props;
   const [isShowPassword, setIsShowPassword] = useState(false);
