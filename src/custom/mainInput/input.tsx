@@ -1,6 +1,8 @@
 import { Field, FieldProps } from "formik";
 import React, { useState } from "react";
 import styles from "./style.module.scss";
+import { ReactComponent as ShowIcon } from "../../assets/eye.svg";
+import { ReactComponent as HideIcon } from "../../assets/eye-crossed.svg";
 
 interface ComponentProps {
   label: string;
@@ -8,6 +10,7 @@ interface ComponentProps {
   placeholder?: string;
   disabled?: boolean;
   type?: string;
+  readOnly?: boolean;
   asterisk?: boolean;
   isRow?: boolean;
 }
@@ -19,12 +22,13 @@ const Input: React.FC<ComponentProps> = (props) => {
     disabled,
     type,
     placeholder,
+    readOnly,
     isRow,
     asterisk = false,
   } = props;
   const [isShowPassword, setIsShowPassword] = useState(false);
 
-  const showPasswordHandle = () => {
+  const togglePasswordVisibility = () => {
     setIsShowPassword((prevState) => !prevState);
   };
 
@@ -55,16 +59,22 @@ const Input: React.FC<ComponentProps> = (props) => {
                     placeholder={placeholder}
                     disabled={disabled}
                     className={inputClassName}
+                    readOnly={readOnly}
                   />
                   {type === "password" && (
                     <span
                       className={styles.showToggle}
-                      onClick={showPasswordHandle}
+                      onClick={togglePasswordVisibility}
                       role="button"
                       aria-label={
                         isShowPassword ? "Hide password" : "Show password"
-                      }>
-                      {isShowPassword ? "👁️" : "👁️‍🗨️"}
+                      }
+                    >
+                      {isShowPassword ? (
+                        <HideIcon width="1.5rem" height="1.5rem" />
+                      ) : (
+                        <ShowIcon width="1.5rem" height="1.5rem" />
+                      )}
                     </span>
                   )}
                 </div>

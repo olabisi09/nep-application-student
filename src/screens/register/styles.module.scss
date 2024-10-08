@@ -33,7 +33,10 @@
     & > div {
       width: 100%;
       margin-block-start: 3rem;
-      margin-inline: 2rem;
+
+      @media screen and (min-width: 768px) {
+        margin-inline: 2rem;
+      }
     }
   }
 }
@@ -42,7 +45,11 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.2rem;
+
+  @media screen and (min-width: 768px) {
+    gap: 1.4rem;
+  }
 }
 
 .formStyle + div {
@@ -57,8 +64,8 @@
 
 .footer {
   display: flex;
-  justify-content: space-between;
-//   margin-block-start: 6rem;
+  justify-content: center;
+  //   margin-block-start: 6rem;
 
   & p {
     font-size: 1.6rem;
@@ -67,8 +74,6 @@
   }
 }
 
-
-Link > p{
+Link > p {
   text-decoration: none;
 }
-

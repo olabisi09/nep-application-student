@@ -35,6 +35,7 @@ const Login = () => {
       email: values.email,
       password: values.password,
     };
+    
     try {
       await loginMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -133,9 +134,6 @@ const Login = () => {
           <div className={styles.footer}>
             <Link to={routes.auth.forgotPassword}>
               <p>Forgot Password</p>
-            </Link>
-            <Link to={routes.auth.register}>
-              <p>Don't have an account? Create One</p>
             </Link>
           </div>
         </Card>
