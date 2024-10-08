@@ -172,15 +172,13 @@ const ContactUs = () => {
                             />
                           </div>
 
-                          <div>
-                            <div>
-                              <Button
-                                text="Submit"
-                                type="submit"
-                                disabled={contactFormMutation.isPending}
-                                isLoading={contactFormMutation?.isPending}
-                              />
-                            </div>
+                          <div className={styles.button}>
+                            <Button
+                              text="Submit"
+                              type="submit"
+                              disabled={contactFormMutation.isPending}
+                              isLoading={contactFormMutation?.isPending}
+                            />
                           </div>
                         </Form>
                       );

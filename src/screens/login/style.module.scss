@@ -42,10 +42,16 @@
 }
 
 .formStyle + div {
-  display: flex;
-  justify-content: flex-end;
-  margin-block-start: 0.5rem;
-
+  // display: flex;
+  // justify-content: flex-end;
+  // // margin-block-start: 1rem;
+  // gap: 2rem;
+  // margin-block: 2rem;
+  @media screen and (min-width: 756px) {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-start: 0.5rem;
+  }
   // & div {
   //   padding-inline-start: 1rem;
   //   width: 75%;
@@ -55,25 +61,41 @@
 .footer {
   display: flex;
   justify-content: space-between;
-  margin-block-start: 6rem;
+  margin-block-start: 4rem;
 
   & p {
-    font-size: 1.6rem;
+    font-size: 0.6rem;
     // text-decoration: underline;
     color: #ce9938;
+    @media screen and (min-width: 756px) {
+      font-size: 1.6rem;
+    }
   }
 }
 
 .buttonGroup {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 2.143rem;
-  margin-block-start: 2rem;
-  width: 78%;
-
+  justify-content: center;
+  flex-direction: row;
+  margin-block-start: 1rem;
+  width: 100%;
+  gap: 1rem;
+  @media screen and (min-width: 756px) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2.143rem;
+    margin-block-start: 2rem;
+    width: 78%;
+  }
   & button {
     width: 100%;
+    font-size: 0.6rem;
+    @media screen and (min-width: 756px) {
+      width: 100%;
+      font-size: 1rem;
+    }
   }
 
   & button:first-child {
@@ -83,4 +105,6 @@
   }
 }
 
-
+.formStyle > Input:nth-last-child(2) {
+  margin-left: 2rem;
+}
