@@ -11,6 +11,7 @@ interface ComponentProps {
   isReview?: boolean;
   type?: "submit" | "button";
   backButtonText?: string;
+  onExit?: () => void;
 }
 
 const OnboardingButtonGroup: FC<ComponentProps> = ({
@@ -20,20 +21,27 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
   isEdit,
   isReview,
   onNextClick,
-  backButtonText="Previous",
-  type="button",
+  onExit,
+  backButtonText = "Previous",
+  type = "button",
 }) => {
   return (
     <div className={styles.buttonGroup}>
       {isPrevButton && (
         <Button type="button" onClick={onClick} text={backButtonText} />
       )}
-      <Button
-        type={type}
-        text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Save & Continue"}
-        isLoading={isLoading}
-        onClick={onNextClick}
-      />
+      {isReview && (
+        <Button type="button" text="Save and Exit" onClick={onExit} />
+      )}
+
+      {!isEdit && (
+        <Button
+          type={type}
+          text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Continue"}
+          isLoading={isLoading}
+          onClick={onNextClick}
+        />
+      )}
     </div>
   );
 };

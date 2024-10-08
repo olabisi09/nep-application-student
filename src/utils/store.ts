@@ -8,4 +8,8 @@ export const userAtom = atomWithStorage<UserData>(
 );
 
 const pageIndex = localStorage.getItem("page-index");
+
 export const pageIndexAtom = atomWithStorage("page-index", pageIndex);
+
+const profileImg = localStorage.getItem("profile-img");
+export const profileImgAtom = atomWithStorage("profile-img", profileImg)

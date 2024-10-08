@@ -4,16 +4,15 @@ import styles from "./styles.module.scss";
 import { useMutation, useQueries } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { App, Spin } from "antd";
-import { useNavigate } from "react-router-dom";
 import { createOrUpdateContactForm } from "./request";
-import { useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { userAtom } from "../../utils/store";
 
 import * as Yup from "yup";
 
 const ContactUs = () => {
   const { notification } = App.useApp();
-  const [user, setUser] = useAtom(userAtom);
+  const user = useAtomValue(userAtom);
 
   const contactFormMutation = useMutation({
     mutationKey: ["contactForm"],
@@ -64,19 +63,17 @@ const ContactUs = () => {
     ],
   });
 
-  const TitleOptions = titleQuery?.data?.data?.map(
-    (item: Title, index: number) => {
-      if (titleQuery?.isLoading) {
-        return <option value="">{<Spin size="small" />}</option>;
-      } else {
-        return (
-          <option key={item?.id} value={item?.titleName}>
-            {item?.titleName}
-          </option>
-        );
-      }
+  const TitleOptions = titleQuery?.data?.data?.map((item: Title) => {
+    if (titleQuery?.isLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.titleName}>
+          {item?.titleName}
+        </option>
+      );
     }
-  );
+  });
   // const TitleOptions =
   //   titleQuery?.data?.data && titleQuery?.data?.data?.length > 0 ? (
   //     titleQuery?.data?.data?.map((item: Title, index: number) => (
@@ -129,7 +126,8 @@ const ContactUs = () => {
                     validationSchema={validationSchema}
                     onSubmit={(values, { resetForm }) => {
                       handleContactForm(values, resetForm);
-                    }}>
+                    }}
+                  >
                     {({ handleChange, setFieldValue }) => {
                       return (
                         <Form>

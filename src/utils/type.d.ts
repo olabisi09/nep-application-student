@@ -1,7 +1,7 @@
 interface UserData {
   token: string;
   applicantId: string;
-  isNewUser: boolean;
+  isNewUser: any;
   programType: string;
 }
 

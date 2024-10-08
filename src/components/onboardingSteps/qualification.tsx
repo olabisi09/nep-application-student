@@ -4,7 +4,7 @@ import { ReactComponent as Edit } from "../../assets/pencil-paper.svg";
 import { Input } from "../../custom";
 import Upload from "../../custom/upload/upload";
 import styles from "./styles.module.scss";
-import { FC, useState } from "react";
+import { useState } from "react";
 import { App, Table } from "antd";
 import { mixed, object, string } from "yup";
 import { useMutation, useQuery } from "@tanstack/react-query";

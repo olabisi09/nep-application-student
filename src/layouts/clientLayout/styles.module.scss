@@ -19,15 +19,18 @@
 .header { 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  // justify-content: space-between;
   padding-inline: 3rem;
   padding-block-start: 2.375rem;
   font-family: 'Nunito Sans', sans-serif;
+  gap: 5rem;
 }
 
 .links {
   list-style: none;
   display: flex;
+  flex: 1;
+  gap: 4rem;
   align-items: center;
   gap: 4.688rem;
   font-family: 'Nunito Sans', sans-serif;

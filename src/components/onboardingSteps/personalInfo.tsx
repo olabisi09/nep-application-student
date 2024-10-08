@@ -4,7 +4,7 @@ import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
 import React, { FC, useRef, useState } from "react";
-import { useMutation, useQueries } from "@tanstack/react-query";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
   getAllDisability,
@@ -29,6 +29,7 @@ import { useResetAtom } from "jotai/utils";
 
 interface ComponentProps {
   isEdit?: boolean;
+  onClose: () => void;
 }
 
 interface PersonalInfoInit {
@@ -52,7 +53,7 @@ interface PersonalInfoInit {
   title: string;
 }
 
-const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
+const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
@@ -64,26 +65,26 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
 
   const { notification } = App.useApp();
   const navigate = useNavigate();
-
-  console.log(user);
-  
+  const queryClient = useQueryClient();
 
   const queries = useQueries({
     queries: [
       { queryKey: ["get-countries"], queryFn: getCountries },
       {
-        queryKey: ["get-state-id"],
+        queryKey: ["get-state-id", countryId],
         queryFn: () => getStateByCountryId(countryId),
         enabled: !!countryId,
+        refetchOnWindowFocus: true,
       },
       { queryKey: ["get-marital-status"], queryFn: getAllMaritalStatus },
 
       { queryKey: ["get-disability"], queryFn: getAllDisability },
       { queryKey: ["get-religion"], queryFn: getAllReligion },
       {
-        queryKey: ["get-lga-id"],
+        queryKey: ["get-lga-id", stateId],
         queryFn: () => getLgaByStateId(stateId),
         enabled: !!stateId,
+        refetchOnWindowFocus: true,
       },
       {
         queryKey: ["get-personal-info-id"],
@@ -132,7 +133,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
   const handlePersonalInfo = async (values: FormikValues) => {
     const formData = new FormData();
 
-    formData.append("Id", "0");
+    formData.append("Id", personalInfoData?.id?.toString() ?? "0");
     formData.append("ApplicantId", user?.applicantId);
     formData.append("FName", values.firstName);
     formData.append("MNane", values.middleName);
@@ -154,7 +155,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
     formData.append("TitleId", values.title);
     formData.append("City", values.city);
     if (uploadedImage) {
-      formData.append("Image", uploadedImage);
+      formData.append("Image", uploadedImage ?? personalInfoData?.imageUrl);
     }
 
     try {
@@ -165,11 +166,15 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
             description: data?.message,
           });
 
+          queryClient.refetchQueries({ queryKey: ["get-personal-info-id"]});
+
           if (user.programType?.toLowerCase()?.includes("msc")) {
             pageIndex("3");
           } else {
             pageIndex("2");
           }
+
+          onClose();
         },
       });
     } catch (error: any) {
@@ -259,7 +264,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
     maritalStatus: validator.maritalStatus,
     religion: validator.religion,
     phoneNumber: validator.phoneNumber,
-    dob: validator.startDate,
+    dob: validator.dob,
     stateOfOrigin: validator.stateOfOrigin,
     email: validator.email,
     address: validator.address,
@@ -268,15 +273,16 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
     zipCode: validator.zipCode,
     disability: validator.disability,
     title: validator.title,
+    lga: validator.lga,
   });
 
   const handleBackNavigate = () => {
     localStorage.removeItem("student-info");
     setUser({
-      applicantId: '',
-      token: '',
-      isNewUser: false,
-      programType: ''
+      isNewUser: null,
+      applicantId: "",
+      token: "",
+      programType: "",
     });
 
     resetUser();
@@ -401,24 +407,28 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       handleChange(e);
                       setFieldValue("title", e.target.value);
                     }}
+                    asterisk
                   />
                   <Input
                     type="text"
                     name="firstName"
                     label="First Name"
                     placeholder="First name"
+                    asterisk
                   />
                   <Input
                     type="text"
                     name="middleName"
                     label="Middle Name"
                     placeholder="Middle name"
+                    asterisk
                   />
                   <Input
                     type="text"
                     name="lastName"
                     label="Last Name"
                     placeholder="Last name"
+                    asterisk
                   />
                   <Select
                     name="gender"
@@ -429,6 +439,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       handleChange(e);
                       setFieldValue("gender", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="maritalStatus"
@@ -439,6 +450,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       handleChange(e);
                       setFieldValue("maritalStatus", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="religion"
@@ -449,6 +461,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       handleChange(e);
                       setFieldValue("religion", e.target.value);
                     }}
+                    asterisk
                   />
 
                   <Input
@@ -456,6 +469,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                     name="dob"
                     label="Date of Birth"
                     placeholder="Date of Birth"
+                    asterisk
                   />
                   <Select
                     name="country"
@@ -467,6 +481,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       setCountryId(parseInt(e.target.value));
                       setFieldValue("country", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="stateOfOrigin"
@@ -478,6 +493,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       setFieldValue("stateOfOrigin", e.target.value);
                       setStateId(parseInt(e.target.value));
                     }}
+                    asterisk
                   />
 
                   <Select
@@ -489,8 +505,14 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       handleChange(e);
                       setFieldValue("lga", e.target.value);
                     }}
+                    asterisk
                   />
-                  <Input name="email" label="Email" placeholder="Enter email" />
+                  <Input
+                    name="email"
+                    label="Email"
+                    placeholder="Enter email"
+                    asterisk
+                  />
                 </section>
 
                 <div className={styles.noGrid}>
@@ -499,6 +521,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                     name="address"
                     label="Address"
                     placeholder="Enter address"
+                    asterisk
                   />
                 </div>
 
@@ -507,12 +530,14 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                     name="phoneNumber"
                     label="Phone Number"
                     placeholder="Phone Number"
+                    asterisk
                   />
-                  <Input name="city" label="City" placeholder="City" />
+                  <Input name="city" label="City" placeholder="City" asterisk />
                   <Input
                     name="zipCode"
                     label="Zip Code"
                     placeholder="Enter zip code"
+                    asterisk
                   />
                   <Select
                     name="disability"
@@ -524,6 +549,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                       setFieldValue("disability", e.target.value);
                       setStateId(parseInt(e.target.value));
                     }}
+                    asterisk
                   />
                 </section>
 
@@ -536,13 +562,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit }) => {
                   />
                 </div>
 
-                {Object.keys(personalInfoData)?.length === 0 && (
-                  <Button
-                    text="Save"
-                    type="submit"
-                    isLoading={createUpdatePersonalInfoMutation.isPending}
-                  />
-                )}
+                <Button
+                  text="Save"
+                  type="submit"
+                  isLoading={createUpdatePersonalInfoMutation.isPending}
+                />
 
                 <OnboardingButtonGroup
                   backButtonText="Back"

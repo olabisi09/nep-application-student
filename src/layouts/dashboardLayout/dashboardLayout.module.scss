@@ -12,10 +12,11 @@
   background-color: var(--color-primary);
   border-inline-end: 1px solid #e5e6e6;
   overflow-y: auto;
+  width: 20.4rem;
   min-width: 15%;
   z-index: 100;
-  border-radius: 2rem;
-  margin-block: 1rem;
+  // border-radius: 2rem;
+  // margin-block: 1rem;
 
   @media (max-width: 912px) {
     display: none;
@@ -46,14 +47,10 @@
   @media (min-width: 2000px) {
     padding-inline-start: 15rem;
   }
+  
   @media (max-width: 540px) {
     padding-inline: 1.69rem;
   }
-
-  // @media (max-width: 1024px) {
-  //   padding-inline-start: 1rem;
-  //   padding-inline-end: 1rem;
-  // }
 }
 
 .logo {
@@ -68,7 +65,7 @@
 }
 
 .sidebarNav {
-  padding-inline: 0.75rem;
+  // padding-inline: 0.75rem;
   padding-block: 2.44rem;
   display: flex;
   flex-direction: column;
@@ -102,6 +99,21 @@
   }
 }
 
+.nonActive {
+  padding-inline-start: 4rem;
+}
+
+.link {
+  display: flex;
+  gap: 1rem;
+  margin-inline-start: 1rem;
+}
+
+.linkText {
+  margin-block-start: 0.3rem;
+  font-weight: 600;
+}
+
 .logout {
   margin-block-start: 10rem;
   color: #ffffff;
@@ -110,11 +122,6 @@
 
   & > span {
     margin-inline-end: 0.5rem;
-
-    &:hover {
-      padding-inline-start: 0.5rem;
-      padding-block: 0.5rem;
-    }
   }
 }
 
@@ -122,10 +129,6 @@
   background-color: #ce9938;
   color: #ffffff;
   font-weight: 700;
-
-  & svg path {
-    fill: #11643c;
-  }
 }
 
 .divider {
@@ -257,18 +260,6 @@
   }
 }
 
-// .profile {
-//   display: flex;
-//   align-items: center;
-//   gap: 0.56rem;
-
-//   & img {
-//     width: 3.75rem;
-//     height: 3.75rem;
-//     border-radius: 50%;
-//   }
-// }
-
 .alerts {
   display: flex;
   align-items: flex-start;
@@ -335,12 +326,6 @@
   }
 }
 
-// .bulletSeparator {
-//   width: 0.25rem;
-//   height: 0.25rem;
-//   border-radius: 50%;
-//   background-color: #67686d;
-// }
 
 .transparentButton {
   background-color: transparent;
@@ -353,21 +338,19 @@
   padding-block-end: 0;
 }
 
-// .noDisplay {
-//   visibility: hidden;
-// }
-
 .name {
   color: #ffffff !important;
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.7rem;
   padding-inline-end: 4rem;
+  margin-block-start: 2rem;
+  margin-inline-start: 1rem;
 }
 
 .logo {
-  height: 7rem;
-  width: 7rem;
+  height: 5rem;
+  width: 5rem;
 }
 
 .wrapper {
@@ -399,7 +382,9 @@
     }
   }
 }
+
 .avatar {
   width: 4rem;
   height: 4rem;
+  border-radius: 50%;
 }

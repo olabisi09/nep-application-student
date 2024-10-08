@@ -5,7 +5,7 @@ import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 import styles from "./styles.module.scss";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { Modal, Spin } from "antd";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getPersonalInfoByApplicantId } from "../../../utils/request";
 import { useAtomValue } from "jotai";
@@ -25,6 +25,10 @@ const BioData = () => {
 
   const personalInfoData = data?.data ?? ({} as PersonalInfo);
 
+  const handleCloseModal = useCallback(() => {
+    setShowModal((prevState) => !prevState);
+  }, []);
+
   if (isLoading) {
     return <Spin size="large" />;
   }
@@ -42,11 +46,11 @@ const BioData = () => {
               iconBefore={<Edit />}
               text="Edit"
             />
-            <Button
+            {/* <Button
               iconBefore={<Download />}
               text="Download"
               bgColor="#CE9938"
-            />
+            /> */}
           </>
         }
       >
@@ -64,6 +68,7 @@ const BioData = () => {
         </div>
 
         <section className={styles?.section}>
+          <p>Title: {personalInfoData?.title}</p>
           <p>First Name: {personalInfoData?.fName} </p>
           <p>Middle Name: {personalInfoData?.mNane} </p>
           <p>Last Name: {personalInfoData?.lName} </p>
@@ -87,7 +92,7 @@ const BioData = () => {
         className="modal"
         width={1000}
       >
-        <PersonalInfo isEdit={true} />
+        <PersonalInfo isEdit={true} onClose={handleCloseModal} />
       </Modal>
     </>
   );

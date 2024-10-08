@@ -184,11 +184,11 @@ const Qualification = () => {
               iconBefore={<Add />}
               text="Add"
             />
-            <Button
+            {/* <Button
               iconBefore={<DownloadPdf />}
               text="Download"
               bgColor="#CE9938"
-            />
+            /> */}
           </>
         }
       >

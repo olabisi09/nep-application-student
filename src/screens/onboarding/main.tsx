@@ -21,7 +21,7 @@ const Onboarding = () => {
   const steps = () => {
     switch (Number(pageIndex)) {
       case 1:
-        return <PersonalInfo />;
+        return <PersonalInfo onClose={() => {}} />;
       case 2:
         return <Qualification />;
       case 3:
@@ -31,7 +31,7 @@ const Onboarding = () => {
       case 5:
         return <Review />;
       default:
-        return <PersonalInfo />;
+        return <PersonalInfo onClose={() => {}} />;
     }
   };
 

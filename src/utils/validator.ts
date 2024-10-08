@@ -66,6 +66,7 @@ export const validator = {
         return !startDate || new Date(value) >= new Date(startDate);
       }
     ),
+  dob: date().required("Date of birth is required"),
   upload: mixed()
     .notRequired()
     .test("is-pdf", "File must be a PDF", (value: any) => {
@@ -82,7 +83,6 @@ export const validator = {
   gender: string().required("Gender is required"),
   maritalStatus: string().required("Marital status is required"),
   religion: string().required("Religion is required"),
-  dob: string().required("Date of birth required"),
   phoneNumber: string().required("Phone number is required"),
   stateOfOrigin: string().required("State of origin required"),
   lga: string().required("LGA is required"),

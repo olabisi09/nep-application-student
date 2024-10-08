@@ -103,6 +103,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                 name="endDate"
                 label="End Date"
                 placeholder="Enter date"
+                disabled={isCurrentJob}
               />
             </section>
 
@@ -121,7 +122,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
             ) : (
               <Upload
                 name="upload"
-                label="Evidence of payment"
+                label="Employment Letter"
                 fileName={values.upload ? values.upload.name : ""}
                 onChange={(e) => {
                   const file = e.target.files;
