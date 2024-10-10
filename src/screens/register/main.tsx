@@ -39,6 +39,7 @@ const Register = () => {
       applicationBatchId: values.selectApplication,
       programTypeId: Number(programTypeId),
     };
+
     try {
       await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -141,6 +142,10 @@ const Register = () => {
     programType: validator.selectProgramType,
   });
 
+  const handleBackNavigation = () => {
+    navigate(-1);
+  };
+
   return (
     <section className={styles.container}>
       <div>
@@ -238,12 +243,18 @@ const Register = () => {
                         </div>
 
                         <div>
-                          <div>
+                          <div className={styles.buttonGroup}>
                             <Button
                               type="submit"
                               text="REGISTER"
                               disabled={registerMutation.isPending}
                               isLoading={registerMutation?.isPending}
+                            />
+
+                            <Button
+                              type="button"
+                              text="BACK"
+                              onClick={handleBackNavigation}
                             />
                           </div>
                         </div>

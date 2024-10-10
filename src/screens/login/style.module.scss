@@ -81,7 +81,8 @@
   margin-block-start: 1rem;
   width: 100%;
   gap: 1rem;
-  @media screen and (min-width: 756px) {
+
+  @media screen and (min-width: 768px) {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -89,10 +90,12 @@
     margin-block-start: 2rem;
     width: 78%;
   }
+
   & button {
     width: 100%;
     font-size: 0.6rem;
-    @media screen and (min-width: 756px) {
+
+    @media screen and (min-width: 768px) {
       width: 100%;
       font-size: 1rem;
     }

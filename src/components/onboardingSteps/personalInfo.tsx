@@ -26,6 +26,7 @@ import { validator } from "../../utils/validator";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { useResetAtom } from "jotai/utils";
+import { getProgramType } from "../../utils";
 
 interface ComponentProps {
   isEdit?: boolean;
@@ -166,7 +167,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
             description: data?.message,
           });
 
-          queryClient.refetchQueries({ queryKey: ["get-personal-info-id"]});
+          queryClient.refetchQueries({ queryKey: ["get-personal-info-id"] });
 
           if (user.programType?.toLowerCase()?.includes("msc")) {
             pageIndex("3");
@@ -283,6 +284,10 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       applicantId: "",
       token: "",
       programType: "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNo: "",
     });
 
     resetUser();
@@ -290,7 +295,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   };
 
   const handleNextNavigation = () => {
-    if (user.programType?.toLowerCase()?.includes("msc")) {
+    if (getProgramType(user.programType, "msc")) {
       pageIndex("3");
     } else {
       pageIndex("2");
@@ -368,16 +373,16 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
         <Formik<PersonalInfoInit>
           initialValues={{
-            firstName: personalInfoData?.fName ?? "",
+            firstName: personalInfoData?.fName ?? user?.firstName,
             middleName: personalInfoData?.mNane ?? "",
-            lastName: personalInfoData?.lName ?? "",
+            lastName: personalInfoData?.lName ?? user?.lastName,
             gender: personalInfoData?.genderId?.toString() ?? "",
             maritalStatus: personalInfoData?.maritalStatusId?.toString() ?? "",
             religion: personalInfoData?.religionId?.toString() ?? "",
-            phoneNumber: personalInfoData?.phoneNo ?? "",
+            phoneNumber: personalInfoData?.phoneNo ?? user?.phoneNo,
             dob: formatDate(personalInfoData?.dateOfBirth) ?? "",
             stateOfOrigin: personalInfoData?.stateOfOriginId?.toString() ?? "",
-            email: personalInfoData?.email ?? "",
+            email: personalInfoData?.email ?? user?.email,
             address: personalInfoData?.address ?? "",
             country: personalInfoData?.countryId?.toString() ?? "",
             zipCode: personalInfoData?.zipCode?.toString() ?? "",

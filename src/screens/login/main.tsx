@@ -35,7 +35,7 @@ const Login = () => {
       email: values.email,
       password: values.password,
     };
-    
+
     try {
       await loginMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -49,6 +49,10 @@ const Login = () => {
             isNewUser: data?.data?.isNewUser,
             applicantId: data?.data?.applicantId,
             programType: data?.data?.programTypeName,
+            firstName: data?.data?.fName,
+            lastName: data?.data?.lName,
+            email: data?.data?.email,
+            phoneNo: data?.data?.phoneNo,
           });
 
           setTimeout(() => {

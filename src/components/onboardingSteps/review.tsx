@@ -10,7 +10,7 @@ import {
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
@@ -113,7 +113,12 @@ const Review = () => {
       applicantId: "",
       token: "",
       programType: "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNo: "",
     });
+
     navigate("/");
   }, [navigate, setUser]);
 

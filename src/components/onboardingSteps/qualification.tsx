@@ -1,17 +1,20 @@
+import { useState } from "react";
+
 import { Form, FormikProvider, FormikValues, useFormik } from "formik";
+import { App, Spin, Table } from "antd";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
+import { mixed, object, string } from "yup";
+
 import { ReactComponent as Trash } from "../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../assets/pencil-paper.svg";
-import { Input } from "../../custom";
+import { Input, Select } from "../../custom";
 import Upload from "../../custom/upload/upload";
 import styles from "./styles.module.scss";
-import { useState } from "react";
-import { App, Table } from "antd";
-import { mixed, object, string } from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
-import { useAtomValue, useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
+import { getGrades, getSubjects } from "../../utils/request";
 
 interface Subject {
   subject: string;
@@ -75,6 +78,32 @@ const Qualification = () => {
           }),
     }),
   });
+
+  const queries = useQueries({
+    queries: [
+      { queryKey: ["get-all-subject"], queryFn: getSubjects },
+      { queryKey: ["get-all-grades"], queryFn: getGrades },
+    ],
+  });
+
+  const [subjectQuery, gradeQuery] = queries;
+
+  const {
+    data: subjectData,
+    isLoading: isSubjectLoading,
+    isError: isSubjectError,
+    error: subjectError,
+  } = subjectQuery;
+
+  const {
+    data: gradeData,
+    isLoading: isGradeLoading,
+    isError: isGradeError,
+    error: gradeError,
+  } = gradeQuery;
+
+  const subject = subjectData?.data ?? [];
+  const grades = gradeData?.data ?? [];
 
   const createQualificationMutation = useMutation({
     mutationFn: async (payload: FormData) => {
@@ -297,6 +326,34 @@ const Qualification = () => {
     pageIndex("4");
   };
 
+  const subjectOptions = subject?.map((item) => {
+    if (isSubjectLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isSubjectError) {
+      return <option value="">{subjectError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.subject}>
+          {item?.subject}
+        </option>
+      );
+    }
+  });
+
+  const gradeOptions = grades?.map((item) => {
+    if (isGradeLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isGradeError) {
+      return <option value="">{gradeError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.grade}>
+          {item?.grade}
+        </option>
+      );
+    }
+  });
+
   return (
     <FormikProvider value={formik}>
       <Form>
@@ -347,10 +404,28 @@ const Qualification = () => {
               label="Exam Number"
               placeholder="Enter exam number"
             />
+
             <section className={styles.grid}>
+              <Select
+                name="subject"
+                label="Subject"
+                placeholder="Select subject"
+                options={subjectOptions}
+                onChange={formik.handleChange}
+              />
+              <Select
+                name="grade"
+                label="Grade"
+                placeholder="Select grade"
+                options={gradeOptions}
+                onChange={formik.handleChange}
+              />
+            </section>
+
+            {/* <section className={styles.grid}>
               <Input name="subject" label="Subject" placeholder="Subject" />
               <Input name="grade" label="Grade" placeholder="Enter grade" />
-            </section>
+            </section> */}
           </div>
 
           <button

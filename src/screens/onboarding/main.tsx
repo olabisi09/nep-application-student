@@ -9,15 +9,13 @@ import {
   WorkHistory,
 } from "../../components/onboardingSteps";
 import { useAtomValue } from "jotai";
-import { pageIndexAtom } from "../../utils/store";
+import { pageIndexAtom, userAtom } from "../../utils/store";
+import { getProgramType } from "../../utils";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
-  // const [activeStep, setActiveStep] = useState(Number(currPage));
-  // const isFinalStep = activeStep === 5;
-  // const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
-  // const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
-
+  const user = useAtomValue(userAtom);
+  
   const steps = () => {
     switch (Number(pageIndex)) {
       case 1:
@@ -35,6 +33,20 @@ const Onboarding = () => {
     }
   };
 
+  const stepperList = [
+    "Bio-data",
+    "Institution",
+    "Work History",
+    "Review",
+    "Payment",
+  ];
+
+  const updatedStepperList = stepperList?.map((item) =>
+    item === "Institution" && getProgramType(user.programType, "bsc")
+      ? "Qualification"
+      : item
+  );  
+
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>
@@ -42,17 +54,7 @@ const Onboarding = () => {
       </nav>
       <hr className={styles.divider} />
       <br />
-      <Stepper
-        titles={[
-          "Bio-data",
-          "Institution",
-          "Work History",
-          "Review",
-          "Payment",
-        ]}
-        noOfSteps={5}
-        currentStep={Number(pageIndex)}
-      />
+      <Stepper titles={updatedStepperList} noOfSteps={5} currentStep={Number(pageIndex)} />
       <br />
 
       <div className={styles.card}>

@@ -1,12 +1,14 @@
 import { Form, FormikProvider, FormikValues, useFormik } from "formik";
-import { Input, Upload } from "../../../custom";
+import { Input, Select, Upload } from "../../../custom";
 import styles from "../../../components/onboardingSteps/styles.module.scss";
 import { FC, useEffect, useState } from "react";
 //import { ReactComponent as Image } from "../../../assets/image.svg";
 import { mixed, object, string } from "yup";
-import { App, Table } from "antd";
+import { App, Spin, Table } from "antd";
 import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
+import { useQueries } from "@tanstack/react-query";
+import { getGrades, getSubjects } from "../../../utils/request";
 
 interface ComponentProps {
   qualification?: Qualification;
@@ -36,6 +38,33 @@ const QualificationForm: FC<ComponentProps> = ({
     grade: "",
   });
   const [imageUrl, setImageUrl] = useState("");
+
+  const queries = useQueries({
+    queries: [
+      { queryKey: ["get-all-subject"], queryFn: getSubjects },
+      { queryKey: ["get-all-grades"], queryFn: getGrades },
+    ],
+  });
+
+  const [subjectQuery, gradeQuery] = queries;
+
+  const {
+    data: subjectData,
+    isLoading: isSubjectLoading,
+    isError: isSubjectError,
+    error: subjectError,
+  } = subjectQuery;
+
+  const {
+    data: gradeData,
+    isLoading: isGradeLoading,
+    isError: isGradeError,
+    error: gradeError,
+  } = gradeQuery;
+
+  const subject = subjectData?.data ?? [];
+  const grades = gradeData?.data ?? [];
+
   const documentName = (str: string) =>
     !!str ? str.slice(str.lastIndexOf("/") + 1) : str;
 
@@ -220,23 +249,73 @@ const QualificationForm: FC<ComponentProps> = ({
     validationSchema,
   });
 
+  const subjectOptions = subject?.map((item) => {
+    if (isSubjectLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isSubjectError) {
+      return <option value="">{subjectError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.subject}>
+          {item?.subject}
+        </option>
+      );
+    }
+  });
+
+  const gradeOptions = grades?.map((item) => {
+    if (isGradeLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isGradeError) {
+      return <option value="">{gradeError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.grade}>
+          {item?.grade}
+        </option>
+      );
+    }
+  });
+
   return (
     <FormikProvider value={formik}>
       <Form>
-        <Input
-          name="qualificationType"
-          label="Qualification Type"
-          placeholder="Enter qualification"
-        />
-        <Input
-          name="examNumber"
-          label="Exam Number"
-          placeholder="Enter exam number"
-        />
-        <section className={styles.grid}>
-          <Input name="subject" label="Subject" placeholder="Subject" />
-          <Input name="grade" label="Grade" placeholder="Enter grade" />
-        </section>
+        <div className={styles.formWrapper}>
+          <Input
+            name="qualificationType"
+            label="Qualification Type"
+            placeholder="Enter qualification"
+          />
+
+          <Input
+            name="examNumber"
+            label="Exam Number"
+            placeholder="Enter exam number"
+          />
+
+          <section className={styles.grid}>
+            <Select
+              name="subject"
+              label="Subject"
+              placeholder="Select subject"
+              options={subjectOptions}
+              onChange={formik.handleChange}
+            />
+            <Select
+              name="grade"
+              label="Grade"
+              placeholder="Select grade"
+              options={gradeOptions}
+              onChange={formik.handleChange}
+            />
+          </section>
+
+          {/* <section className={styles.grid}>
+            <Input name="subject" label="Subject" placeholder="Subject" />
+            <Input name="grade" label="Grade" placeholder="Enter grade" />
+          </section> */}
+        </div>
+
         <button
           type="button"
           onClick={handleAddSubject}
@@ -245,7 +324,9 @@ const QualificationForm: FC<ComponentProps> = ({
           <span>+</span>
           <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
         </button>
+
         <br />
+
         {subjects?.length > 0 && (
           <Table
             dataSource={subjects}
@@ -254,7 +335,9 @@ const QualificationForm: FC<ComponentProps> = ({
             rowKey={(record) => record?.subject}
           />
         )}
+
         <br />
+
         <Upload
           fileName={documentName(formik.values.certificateUrl)}
           onChange={handleFileChange}

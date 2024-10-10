@@ -15,6 +15,7 @@ import { format } from "date-fns";
 import WorkHistoryForm from "./form";
 import { formatMonthYear } from "../../../utils/formatDate";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
+import { getProgramType } from "../../../utils";
 
 const WorkHistory = () => {
   const user = useAtomValue(userAtom);
@@ -137,7 +138,7 @@ const WorkHistory = () => {
   };
 
   const handlePrevState = () => {
-    if (user.programType?.toLowerCase()?.includes("msc")) {
+    if (getProgramType(user.programType, "msc")) {
       pageIndex("3");
     } else {
       pageIndex("2");

@@ -168,3 +168,34 @@ export const getAllTitle = async () => {
   return (await api.get("/Utilities/Utilities/GetAllTitle"))
     ?.data as TitleResponse;
 };
+
+export const getGrades = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllGrade"))
+    ?.data as GradeResponse;
+};
+
+export const getSubjects = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllSubj"))
+    ?.data as SubjectResponse;
+};
+
+export const CreateUpdateSubject = async (payload: SubjectPayload) => {
+  return (await api.post("/Utilities/Utilities/CreateUpdateSubject", payload))
+    ?.data;
+};
+
+export const getSubjectsByApplicantId = async (id: string) => {
+  return (
+    await api.get(`/Utilities/Utilities/GetSubjectByApplicantId?id=${id}`)
+  )?.data as SubjectByApplicantResponse;
+};
+
+export const deleteSubjectByApplicantId = async (
+  payload: DeleteSubjectPayload
+) => {
+  return (
+    await api.delete(
+      `/Utilities/Utilities/DeleteSubjectbyApplicantId?applicantId=${payload.applicantId}&Id=${payload.id}`
+    )
+  )?.data;
+};
