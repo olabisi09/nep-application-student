@@ -136,12 +136,23 @@ const CourseDetails = () => {
   const accreditationData =
     accreditationQueries?.data?.data ?? ({} as Accreditation);
   const tuitionData = tuitionQueries?.data?.data ?? ({} as Tuition);
-  const applicationFeeData = applicationFeeQueries?.data?.data ?? [];
-  const curriculumData = curriculumQueries?.data?.data ?? [];
+  const applicationFeeData =
+    applicationFeeQueries?.data?.data?.filter(
+      (item) => item?.activeStatus === true
+    ) ?? [];
+  const curriculumData =
+    curriculumQueries?.data?.data?.filter(
+      (item) => item?.activeStatus === true
+    ) ?? [];
   const admissionReqData =
     admissionReqQueries?.data?.data ?? ({} as AdmissionReq);
-  const admissionReqDetailsData = admissionReqDetailsQueries?.data?.data ?? [];
-  const tuitionYearData = tuitionYearQueries?.data?.data ?? [];
+  const admissionReqDetailsData =
+    admissionReqDetailsQueries?.data?.data?.filter(
+      (item) => item?.activeStatus === true
+    ) ?? [];
+  const tuitionYearData =
+    tuitionYearQueries?.data?.data?.filter((item) => item?.isActive === true) ??
+    [];
 
   const isLoadingReadMoreProgram = readMoreProgrammesQueries?.isLoading;
   const isReadMoreProgramError = readMoreProgrammesQueries?.isError;
@@ -168,7 +179,12 @@ const CourseDetails = () => {
     navigate(`/register/${programTypeId}/${id}`);
   };
 
-  if (isLoadingReadMoreProgram) return <div className={styles.loader}><Spin size="large" /></div>;
+  if (isLoadingReadMoreProgram)
+    return (
+      <div className={styles.loader}>
+        <Spin size="large" />
+      </div>
+    );
   if (isReadMoreProgramError) return <div>{readMoreProgramError?.message}</div>;
 
   return (

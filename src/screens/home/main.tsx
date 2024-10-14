@@ -73,11 +73,11 @@ const Home = () => {
       ],
     });
 
-  const programs = programQuery.data?.data as ProgramData[];
-  const whys = whyQuery.data?.data as WhyUs[];
-  const events = newsQuery.data?.data as Event[];
-  const faqItems = faqItemQuery.data?.data as Faq[];
-  const exploreData = exploreQuery?.data?.data ?? [];
+  const programs = programQuery.data?.data?.filter(item => item?.activeStatus === true) as ProgramData[];
+  const whys = whyQuery.data?.data?.filter(item => item?.activeStatus === true) as WhyUs[];
+  const events = newsQuery.data?.data?.filter(item => item?.activeStatus === true) as Event[];
+  const faqItems = faqItemQuery.data?.data?.filter(item => item?.activeStatus === true) as Faq[];
+  const exploreData = exploreQuery?.data?.data?.filter(item => item?.isActive === true) ?? [];
 
   const isLoadingExplore = exploreQuery?.isLoading;
   const isExploreError = exploreQuery?.isError;

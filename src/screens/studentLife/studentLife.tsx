@@ -144,21 +144,21 @@ const StudentLife = () => {
 
   const newsAndEventData = newsAndEvent?.data ?? [];
 
-  const studentLifeData = studentLifeQuery?.data?.data ?? [];
-  const overviewData = overviewQuery?.data?.data ?? [];
-  const schoolSummaryData = schoolSummaryQuery?.data?.data ?? [];
-  const campusExperienceData = campusExperienceQuery?.data?.data ?? [];
-  const campusExperienceItemData = campusExperienceItemQuery?.data?.data ?? [];
-  const supportGuidanceData = supportGuidanceQuery?.data?.data ?? [];
-  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data ?? [];
-  const studentActivityData = studentActivityQuery?.data?.data ?? [];
-  const studentActivityItemData = studentActivityItemQuery?.data?.data ?? [];
-  const fitnessAthleticsData = fitnessAthleticsQuery?.data?.data ?? [];
-  const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data ?? [];
+  const studentLifeData = studentLifeQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const overviewData = overviewQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const schoolSummaryData = schoolSummaryQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const campusExperienceData = campusExperienceQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const campusExperienceItemData = campusExperienceItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const supportGuidanceData = supportGuidanceQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const studentActivityData = studentActivityQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const studentActivityItemData = studentActivityItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const fitnessAthleticsData = fitnessAthleticsQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
   const fitnessAthleticsImageData =
-    fitnessAthleticsImageQuery?.data?.data ?? [];
+    fitnessAthleticsImageQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
   const campusExperienceImageData =
-    campusExperienceImageQuery?.data?.data ?? [];
+    campusExperienceImageQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
 
