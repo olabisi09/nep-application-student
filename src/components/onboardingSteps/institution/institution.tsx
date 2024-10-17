@@ -318,7 +318,7 @@ const Institution = () => {
                   <div className={styles.nyscUpload}>
                     <Upload
                       name="nyscUpload"
-                      label="Upload Certificate"
+                      label="Upload NYSC Certificate"
                       fileName={values.nyscUpload ? values.nyscUpload.name : ""}
                       onChange={(e) => {
                         const file = e.target.files;
