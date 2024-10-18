@@ -208,7 +208,14 @@ const Institution = () => {
   };
 
   const handleNextClick = () => {
-    pageIndex("4");
+    if (institutionData?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("4");
+    }
   };
 
   if (isInstitutionLoading || isNyscLoading) {

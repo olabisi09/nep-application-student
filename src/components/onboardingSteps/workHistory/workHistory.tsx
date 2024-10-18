@@ -146,7 +146,14 @@ const WorkHistory = () => {
   };
 
   const handleNextClick = () => {
-    pageIndex("5");
+    if (workHistoryData?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("5");
+    }
   };
 
   if (isLoading) {

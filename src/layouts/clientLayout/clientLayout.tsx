@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 // import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
@@ -14,46 +14,14 @@ import classNames from "classnames";
 import { routes } from "../../routes";
 
 const ClientLayout = () => {
-  const footerLinks = [
-    {
-      title: "Explore",
-      links: [
-        { title: "Home", path: "/" },
-        { title: "About", path: "/about-us" },
-        // { title: "Academics", path: "/academics" },
-        { title: "Admission", path: "/admission" },
-        { title: "Student Life", path: "/student-life" },
-      ],
-    },
-    {
-      title: "Information For",
-      links: [
-        // { title: "How To Apply", path: "/how-to-apply" },
-        { title: "Student Activities", path: "/student-life" },
-        { title: "Support & Guidance", path: "/student-life" },
-      ],
-    },
-    {
-      title: "Student And Staff",
-      links: [
-        { title: "Apply Now", path: "/admission" },
-        // { title: "Student Portal", path: "/student-portal" },
-        // { title: "Teachers", path: "/teachers" },
-        // { title: "Alumni Club", path: "/alumni-club" },
-        { title: "Blog", path: "/student-life" },
-      ],
-    },
-  ];
-  const social = [
-    <Linkedin />,
-    <Facebook />,
-    <Youtube />,
-    <Twitter />,
-    <Instagram />,
-  ];
+  const navigate = useNavigate();
+
+  const handleNavigation = (route: string) => {
+    navigate(route);
+  };
 
   return (
-    <main className={styles.container}>
+    <main id="container" className={styles.container}>
       <header>
         <nav className={styles.header}>
           <Link to={"/"}>
@@ -74,19 +42,7 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
-            {/* <li>
-              <NavLink to={"/onboarding"}>
-                {({ isActive }) => (
-                  <>
-                    <span>Apply</span>
-                    {isActive ? (
-                      <span className={styles.linkLine}></span>
-                    ) : null}
-                    <span className={styles.linkHover}></span>
-                  </>
-                )}
-              </NavLink>
-            </li> */}
+
             <li>
               <NavLink to={"/student-life"}>
                 {({ isActive }) => (
@@ -100,6 +56,7 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
+
             <li>
               <NavLink to={"/about-us"}>
                 {({ isActive }) => (
@@ -113,6 +70,7 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
+
             <li>
               <NavLink to={"/contact-us"}>
                 {({ isActive }) => (
@@ -126,6 +84,7 @@ const ClientLayout = () => {
                 )}
               </NavLink>
             </li>
+
             <li>
               <NavLink to={routes.auth.login}>
                 {({ isActive }) => (
@@ -153,20 +112,24 @@ const ClientLayout = () => {
               <Envelope />
               <span>info@kuw.edu.ng</span>
             </div>
+
             <div className="small-gap">
               <Phone />
               <span>+234 803 290 0889, +234 816 902 4662 </span>
             </div>
           </section>
-          <section className="small-gap">
-            {/* <Link to={"/"}>Apply Now</Link> */}
+
+          {/* <section className="small-gap">
+            <Link to={"/"}>Apply Now</Link>
             <Link to={"/"}>Download our brochure</Link>
-          </section>
+          </section> */}
         </nav>
       </header>
+
       <div>
         <Outlet />
       </div>
+
       <footer className={styles.footer}>
         <section
           className={classNames(styles.footerLinks, "space-between flex-start")}
@@ -174,20 +137,28 @@ const ClientLayout = () => {
           {footerLinks.map((link) => (
             <div key={link.title}>
               <h4>{link.title}</h4>
+
               <ul>
                 {link.links.map((l) => (
                   <li key={l.path}>
-                    <Link to={l.path}>{l.title}</Link>
+                    <Link to={'#'} onClick={(e) => {
+                      e.preventDefault();
+                      handleNavigation(l.path)
+                      }}>
+                      {l.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+
           <p>
             P.M.B 1019 Wukari, Taraba State, Nigeria +234 803 290 0889, +234 816
             902 4662 Email: info@kuw.edu.ng
           </p>
         </section>
+
         <section className={styles.footerEnd}>
           <div className="small-gap">
             {social.map((social, index) => (
@@ -202,3 +173,42 @@ const ClientLayout = () => {
 };
 
 export default ClientLayout;
+
+const footerLinks = [
+  {
+    title: "Explore",
+    links: [
+      { title: "Home", path: "/" },
+      { title: "About", path: "/about-us" },
+      // { title: "Academics", path: "/academics" },
+      { title: "Admission", path: "/admission" },
+      { title: "Student Life", path: "/student-life" },
+    ],
+  },
+  {
+    title: "Information For",
+    links: [
+      // { title: "How To Apply", path: "/how-to-apply" },
+      { title: "Student Activities", path: "/student-life" },
+      { title: "Support & Guidance", path: "/student-life" },
+    ],
+  },
+  {
+    title: "Student And Staff",
+    links: [
+      { title: "Apply Now", path: "/admission" },
+      // { title: "Student Portal", path: "/student-portal" },
+      // { title: "Teachers", path: "/teachers" },
+      // { title: "Alumni Club", path: "/alumni-club" },
+      { title: "Blog", path: "/student-life" },
+    ],
+  },
+];
+
+const social = [
+  <Linkedin />,
+  <Facebook />,
+  <Youtube />,
+  <Twitter />,
+  <Instagram />,
+];

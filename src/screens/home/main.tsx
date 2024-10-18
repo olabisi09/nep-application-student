@@ -2,7 +2,7 @@ import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
@@ -10,6 +10,7 @@ import { newsDates } from "../../utils/formatDate";
 import { getAllExplore } from "./request";
 import { RefObject, useRef } from "react";
 import { Spin } from "antd";
+import { routes } from "../../routes";
 
 const Home = () => {
   const facultySectionRef = useRef<HTMLDivElement | null>(null);
@@ -73,11 +74,20 @@ const Home = () => {
       ],
     });
 
-  const programs = programQuery.data?.data?.filter(item => item?.activeStatus === true) as ProgramData[];
-  const whys = whyQuery.data?.data?.filter(item => item?.activeStatus === true) as WhyUs[];
-  const events = newsQuery.data?.data?.filter(item => item?.activeStatus === true) as Event[];
-  const faqItems = faqItemQuery.data?.data?.filter(item => item?.activeStatus === true) as Faq[];
-  const exploreData = exploreQuery?.data?.data?.filter(item => item?.isActive === true) ?? [];
+  const programs = programQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as ProgramData[];
+  const whys = whyQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as WhyUs[];
+  const events = newsQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as Event[];
+  const faqItems = faqItemQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as Faq[];
+  const exploreData =
+    exploreQuery?.data?.data?.filter((item) => item?.isActive === true) ?? [];
 
   const isLoadingExplore = exploreQuery?.isLoading;
   const isExploreError = exploreQuery?.isError;
@@ -89,7 +99,12 @@ const Home = () => {
     }
   };
 
-  if (isLoadingExplore) return <div className={styles.loader}><Spin size="large" /></div>;
+  if (isLoadingExplore)
+    return (
+      <div className={styles.loader}>
+        <Spin size="large" />
+      </div>
+    );
   if (isExploreError) return <div>{exploreError?.message}</div>;
 
   return (
@@ -184,10 +199,16 @@ const Home = () => {
         <div className={styles.faqHeading}>
           <h2>{faqTitle?.name}</h2>
           <br />
-          <div
-            className={styles.faqDescription}
-            dangerouslySetInnerHTML={sanitizeHtml(faqTitle?.description)}
-          />
+
+          <span>
+            <div
+              className={styles.faqDescription}
+              dangerouslySetInnerHTML={sanitizeHtml(faqTitle?.description)}
+            />
+            <Link to={routes.main.contactUs} className={styles.link}>
+              Contact our friendly team
+            </Link>
+          </span>
         </div>
 
         <div className={styles.answers}>

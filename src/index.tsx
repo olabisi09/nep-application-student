@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
 import { Theme } from "./theme/theme";
+import ScrollToTop from "./utils/scrollToTop";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -36,6 +37,7 @@ root.render(
         <Theme>
           <AntdApp notification={{ placement: "top" }}>
             <BrowserRouter>
+              <ScrollToTop />
               <App />
             </BrowserRouter>
           </AntdApp>

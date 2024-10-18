@@ -119,7 +119,7 @@ interface DisabilityResponse extends Response {
   data: DisabilityData[];
 }
 
-interface getDisability {
+interface DisabilityData {
   id: number;
   name: string;
   isActive: boolean;

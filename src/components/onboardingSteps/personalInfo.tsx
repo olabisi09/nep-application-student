@@ -295,7 +295,13 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   };
 
   const handleNextNavigation = () => {
-    if (getProgramType(user.programType, "msc")) {
+    if (Object.keys(personalInfoData)?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    }
+    else if (getProgramType(user.programType, "msc")) {
       pageIndex("3");
     } else {
       pageIndex("2");
@@ -400,6 +406,8 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           {({ handleChange, setFieldValue, values }) => {
             setCountryId(Number(values?.country));
             setStateId(Number(values?.stateOfOrigin));
+            console.log(values);
+
             return (
               <Form>
                 <section className={styles.grid}>
@@ -544,6 +552,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                     placeholder="Enter zip code"
                     asterisk
                   />
+
                   <Select
                     name="disability"
                     label="Disability"
@@ -558,20 +567,26 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                   />
                 </section>
 
-                <div className={styles.noGrid}>
-                  <Input
-                    type="textarea"
-                    name="description"
-                    label="Describe in details"
-                    placeholder="Type here..."
+                {disabilityData?.find(
+                  (item) => item?.id === Number(values.disability)
+                )?.name === "None" && (
+                  <div className={styles.noGrid}>
+                    <Input
+                      type="textarea"
+                      name="description"
+                      label="Describe in details your disability"
+                      placeholder="Type here..."
+                    />
+                  </div>
+                )}
+
+                <div className={styles.btn}>
+                  <Button
+                    text="Save"
+                    type="submit"
+                    isLoading={createUpdatePersonalInfoMutation.isPending}
                   />
                 </div>
-
-                <Button
-                  text="Save"
-                  type="submit"
-                  isLoading={createUpdatePersonalInfoMutation.isPending}
-                />
 
                 <OnboardingButtonGroup
                   backButtonText="Back"

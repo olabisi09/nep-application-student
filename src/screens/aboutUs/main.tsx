@@ -78,7 +78,7 @@ const AboutUs = () => {
   if (isAboutUsError) return <div>{aboutUsError?.message}</div>;
 
   return (
-    <div>
+    <div id="about-us">
       <section className={styles.banner}>
         <h1>About Us</h1>
       </section>

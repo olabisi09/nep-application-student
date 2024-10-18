@@ -39,6 +39,10 @@
   }
 } 
 
+.btn {
+  margin-block-start: 3rem;
+}
+
 .docSection {
   gap: 2rem;
 }
@@ -259,6 +263,10 @@
   flex-direction: column;
   gap: 2rem;
   font-size: 1.4rem;
+
+  & > div:nth-child(2) {
+    width: 30%;
+  }
 }
 
 .institutionReview {

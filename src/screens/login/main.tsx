@@ -115,7 +115,7 @@ const Login = () => {
                         <div>
                           <div className={styles.buttonGroup}>
                             <Button
-                              text="Back"
+                              text="Back to home"
                               type="button"
                               onClick={handleBackNavigate}
                             />

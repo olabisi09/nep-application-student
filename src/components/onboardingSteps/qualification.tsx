@@ -323,7 +323,14 @@ const Qualification = () => {
   };
 
   const handleNextClick = () => {
-    pageIndex("4");
+    if (qualification?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("4");
+    }
   };
 
   const subjectOptions = subject?.map((item) => {

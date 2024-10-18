@@ -22,6 +22,8 @@ import {
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
 import { newsDates } from "../../utils/formatDate";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
@@ -29,6 +31,12 @@ const StudentLife = () => {
   const [supportGuidanceId, setSupportGuidanceId] = useState("");
   const [studentActivityId, setStudentActivityId] = useState("");
   const [fitnessAthleticsId, setFitnessAthleticsId] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleRegister = () => {
+    navigate(routes.main.home);
+  }
 
   const queries = useQueries({
     queries: [
@@ -234,7 +242,7 @@ const StudentLife = () => {
 
             <div>
               <div>
-                <Button text="Register" />
+                <Button text="Register" onClick={handleRegister} />
               </div>
             </div>
           </div>

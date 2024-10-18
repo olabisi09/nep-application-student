@@ -1,4 +1,4 @@
-import { App, Divider, Spin } from "antd";
+import { App, Divider, Image, Spin } from "antd";
 import styles from "./styles.module.scss";
 import { ReactComponent as FileIcon } from "../../assets/file.svg";
 import { useMutation, useQueries } from "@tanstack/react-query";
@@ -14,12 +14,15 @@ import { useAtom, useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Button } from "../../custom";
+import { routes } from "../../routes";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
   const pageIndex = useSetAtom(pageIndexAtom);
+  const [visible, setVisible] = useState(false);
 
   const { notification } = App.useApp();
 
@@ -119,7 +122,7 @@ const Review = () => {
       phoneNo: "",
     });
 
-    navigate("/");
+    navigate(routes.auth.landing);
   }, [navigate, setUser]);
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
@@ -154,12 +157,26 @@ const Review = () => {
 
               <div className={styles.textWrapper}>
                 <div className={styles.image}>
-                  <img
+                  <Image
                     width={120}
                     height={100}
                     src={personalInfoData?.imageUrl}
                     alt="review"
+                    preview={{
+                      width: "500",
+                      height: "600",
+                      visible,
+                      scaleStep: 1,
+                      src: personalInfoData?.imageUrl,
+                      onVisibleChange: (value) => {
+                        setVisible(value);
+                      },
+                    }}
                   />
+                </div>
+
+                <div>
+                  <Button text="View Image" onClick={() => setVisible(true)} />
                 </div>
 
                 <div className={styles.institutionReview}>
