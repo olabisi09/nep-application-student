@@ -1,28 +1,20 @@
 import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
-import news1 from "../../assets/news-1.png";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
-import {
-  GetCategoriesResponse,
-  GetEventsResponse,
-  GetProgramsResponse,
-  Event,
-  GetFaqResponse,
-  Faq,
-  GetWhyUsResponse,
-  WhyUs,
-  GetFaqItemResponse,
-  FaqTitle,
-  Category,
-  Program,
-} from "./types";
-import { format } from "date-fns";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
+import { newsDates } from "../../utils/formatDate";
+import { getAllExplore } from "./request";
+import { RefObject, useRef } from "react";
+import { Spin } from "antd";
+import { routes } from "../../routes";
 
 const Home = () => {
+  const facultySectionRef = useRef<HTMLDivElement | null>(null);
+
   const navigate = useNavigate();
 
   const faqQuery = useQuery({
@@ -30,58 +22,90 @@ const Home = () => {
     queryFn: async () =>
       (await api.get("/HomePage/homePage/GetAllFaq"))?.data as GetFaqResponse,
   });
+
   const facultyQuery = useQuery({
     queryKey: ["get-faculties"],
     queryFn: async () =>
       (await api.get("/Academics/GetAllCategoryAsync"))
         ?.data as GetCategoriesResponse,
   });
+
   const faculties = facultyQuery.data?.data as Category[];
   const faqTitle = faqQuery.data?.data as FaqTitle;
 
-  const [programQuery, whyQuery, faqItemQuery, newsQuery] = useQueries({
-    queries: [
-      {
-        queryKey: ["get-programs"],
-        queryFn: async () =>
-          (await api.get(`/Academics/GetAllProgramAsync`))
-            ?.data as GetProgramsResponse,
-      },
-      {
-        queryKey: ["get-why-school"],
-        queryFn: async () =>
-          (await api.get("/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"))
-            ?.data as GetWhyUsResponse,
-      },
-      {
-        queryKey: ["get-faq-items"],
-        queryFn: async () =>
-          (
-            await api.get(
-              `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
-            )
-          )?.data as GetFaqItemResponse,
-        enabled: !!faqTitle?.id,
-      },
-      {
-        queryKey: ["get-news-and-events"],
-        queryFn: async () =>
-          (await api.get("/HomePage/HomePage/GetAllNewEvent"))
-            ?.data as GetEventsResponse,
-      },
-    ],
-  });
+  const [programQuery, whyQuery, faqItemQuery, newsQuery, exploreQuery] =
+    useQueries({
+      queries: [
+        {
+          queryKey: ["get-programs"],
+          queryFn: async () =>
+            (await api.get(`/Utilities/Utilities/GetAllProgramDetails`))
+              ?.data as ProgramDataResponse,
+        },
+        {
+          queryKey: ["get-why-school"],
+          queryFn: async () =>
+            (
+              await api.get(
+                "/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"
+              )
+            )?.data as GetWhyUsResponse,
+        },
+        {
+          queryKey: ["get-faq-items"],
+          queryFn: async () =>
+            (
+              await api.get(
+                `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
+              )
+            )?.data as GetFaqItemResponse,
+          enabled: !!faqTitle?.id,
+        },
+        {
+          queryKey: ["get-news-and-events"],
+          queryFn: async () =>
+            (await api.get("/HomePage/HomePage/GetAllNewEvent"))
+              ?.data as GetEventsResponse,
+        },
+        {
+          queryKey: ["get-explore"],
+          queryFn: getAllExplore,
+        },
+      ],
+    });
 
-  const programs = programQuery.data?.data as Program[];
-  const whys = whyQuery.data?.data as WhyUs[];
-  const events = newsQuery.data?.data as Event[];
-  const faqItems = faqItemQuery.data?.data as Faq[];
+  const programs = programQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as ProgramData[];
+  const whys = whyQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as WhyUs[];
+  const events = newsQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as Event[];
+  const faqItems = faqItemQuery.data?.data?.filter(
+    (item) => item?.activeStatus === true
+  ) as Faq[];
+  const exploreData =
+    exploreQuery?.data?.data?.filter((item) => item?.isActive === true) ?? [];
 
-  const newsDates = (event: Event) => {
-    const formattedDates =
-      format(new Date(event?.created), "dd MMMM, yyyy") || "N/A";
-    return formattedDates;
+  const isLoadingExplore = exploreQuery?.isLoading;
+  const isExploreError = exploreQuery?.isError;
+  const exploreError = exploreQuery?.error;
+
+  const scrollToFaculty = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
+
+  if (isLoadingExplore)
+    return (
+      <div className={styles.loader}>
+        <Spin size="large" />
+      </div>
+    );
+  if (isExploreError) return <div>{exploreError?.message}</div>;
 
   return (
     <div>
@@ -90,21 +114,26 @@ const Home = () => {
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button>Apply Now</button>
+        <button onClick={() => scrollToFaculty(facultySectionRef)}>
+          Apply Now
+        </button>
       </section>
-      <section className={styles.programmes}>
+
+      <section ref={facultySectionRef} className={styles.programmes}>
         <div className={styles.heading}>
-          <h2>Explore Programs and Academics</h2>
+          <h2>{exploreData[0]?.title}</h2>
           <span className="underline"></span>
         </div>
+
         <br />
-        <p className={styles.body}>
-          Advance your studies by enrolling to take one of our Graduate programs
-          which shape you for a more diverging economy. Kwararafa University
-          operates three (3) Colleges, namely, Social and Management Sciences,
-          Natural and Applied Sciences and Education.
-        </p>
+
+        <div
+          className={styles.body}
+          dangerouslySetInnerHTML={sanitizeHtml(exploreData[0]?.description)}
+        />
+
         <br />
+
         <div className={styles.flexColumn}>
           {faculties &&
             faculties?.map((item) => (
@@ -114,15 +143,29 @@ const Home = () => {
                 children={
                   <>
                     {programs
-                      ?.filter((x) => x.categoryCode === item.categoryCode)
+                      ?.filter((x) => x.categoryCodeName === item.name)
                       ?.map((program) => (
                         <div key={program.id} className={styles.course}>
-                          <p>{program.name}</p>
+                          <p>{`${program?.programTypeName} ${program?.program}`}</p>
                           <div className="small-gap">
-                            <button onClick={() => navigate("/course-details")}>
+                            <button
+                              onClick={() =>
+                                navigate(
+                                  `/course-details/${program?.programId}/${program?.programTypeId}`
+                                )
+                              }
+                            >
                               Read more
                             </button>
-                            <button>Apply</button>
+                            <button
+                              onClick={() =>
+                                navigate(
+                                  `/register/${program?.programTypeId}/${program?.programId}`
+                                )
+                              }
+                            >
+                              Apply
+                            </button>
                           </div>
                         </div>
                       ))}
@@ -132,12 +175,13 @@ const Home = () => {
             ))}
         </div>
       </section>
+
       <section className={styles.whySchool}>
         <div className={styles.heading}>
           <h2>Why Kwararafa University?</h2>
           <span className="underline"></span>
         </div>
-        <br />
+
         <div className={styles.smallGap}>
           {whys &&
             whys?.length > 0 &&
@@ -150,43 +194,65 @@ const Home = () => {
             ))}
         </div>
       </section>
+
       <section className={styles.faq}>
         <div className={styles.faqHeading}>
           <h2>{faqTitle?.name}</h2>
           <br />
-          <p className={styles.faqDescription}>{faqTitle?.description}</p>
+
+          <span>
+            <div
+              className={styles.faqDescription}
+              dangerouslySetInnerHTML={sanitizeHtml(faqTitle?.description)}
+            />
+            <Link to={routes.main.contactUs} className={styles.link}>
+              Contact our friendly team
+            </Link>
+          </span>
         </div>
+
         <div className={styles.answers}>
           {faqItems &&
             faqItems.length > 0 &&
             faqItems.map((item, index) => (
-              <details open={index === 0} key={item.id}>
-                <summary>
-                  <span>{item.question}</span>
-                  <Arrow />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
+              <>
+                <details
+                  className={styles.details}
+                  open={index === 0}
+                  key={item.id}
+                >
+                  <summary>
+                    <span>{item.question}</span>
+                    <Arrow />
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+
+                <hr className={styles.line} />
+              </>
             ))}
           <Scroll className={styles.scroll} />
         </div>
       </section>
+
       <section className={styles.news}>
         <div className={styles.heading}>
           <h2>News and Events</h2>
           <span className="underline"></span>
         </div>
+
         <br />
+
         <div className={styles.posts}>
           {events &&
             events?.map((item) => (
               <div key={item.id}>
                 <div className={styles.newsImg}>
-                  <img src={news1} alt="" />
+                  <img className={styles.image} src={item?.imageUrl} alt="" />
                 </div>
                 <h4>{item.title}</h4>
-                <small>{newsDates(item)}</small>
-                <p>{item.description}</p>
+                <p>{newsDates(item)}</p>
+                <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
               </div>
             ))}
         </div>

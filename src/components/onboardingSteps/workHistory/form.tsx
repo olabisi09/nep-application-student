@@ -1,4 +1,4 @@
-import { Form, Formik, FormikValues } from "formik";
+import { Form, Formik } from "formik";
 import { Button, CheckBox, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
 import { FC, useEffect, useState } from "react";
@@ -24,6 +24,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
   onSubmit,
 }) => {
   const [imageUrl, setImageUrl] = useState("");
+  const [isCurrentJob, setIsCurrentJob] = useState(false);
 
   useEffect(() => {
     setImageUrl(certificateUrl ?? "");
@@ -37,28 +38,31 @@ const WorkHistoryForm: FC<ComponentProps> = ({
     company: validator.company,
     position: validator.position,
     startDate: validator.startDate,
-    endDate: validator.endDate,
+    ...(!isCurrentJob && { endDate: validator.endDate }),
     upload: validator.upload,
-  })
+  });
 
   return (
     <Formik<WorkHistory>
-      initialValues={editIndex !== null ? workHistory[editIndex] : {
-        company: "",
-        position: "",
-        currentJob: false,
-        startDate: "",
-        endDate: "",
-        upload: null,
-      }}
+      initialValues={
+        editIndex !== null
+          ? workHistory[editIndex]
+          : {
+              company: "",
+              position: "",
+              currentJob: false,
+              startDate: "",
+              endDate: "",
+              upload: null,
+            }
+      }
       validationSchema={validationSchema}
       onSubmit={(values) => {
         onSubmit(values);
       }}
     >
       {({ setFieldValue, values }) => {
-        console.log(values);
-        
+        setIsCurrentJob(values.currentJob);
         return (
           <Form>
             <div>
@@ -69,7 +73,11 @@ const WorkHistoryForm: FC<ComponentProps> = ({
               />
 
               <div className={styles.checkbox}>
-                <CheckBox name="currentJob" label="Current Job" isChecked={values.currentJob} />
+                <CheckBox
+                  name="currentJob"
+                  label="Current Job"
+                  isChecked={values.currentJob}
+                />
               </div>
             </div>
 
@@ -90,7 +98,13 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                 label="Start Date"
                 placeholder="Enter date"
               />
-              <Input type="date" name="endDate" label="End Date" placeholder="Enter date" />
+              <Input
+                type="date"
+                name="endDate"
+                label="End Date"
+                placeholder="Enter date"
+                disabled={isCurrentJob}
+              />
             </section>
 
             <br />
@@ -108,7 +122,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
             ) : (
               <Upload
                 name="upload"
-                label="Evidence of payment"
+                label="Employment Letter"
                 fileName={values.upload ? values.upload.name : ""}
                 onChange={(e) => {
                   const file = e.target.files;

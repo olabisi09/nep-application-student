@@ -7,11 +7,24 @@ interface LoginResponse {
 interface LoginData {
   token: string;
   expiration: string;
-  role: string[];
-  isNewApplicant: null;
+  role: null;
+  amount: number;
+  applicationBatchId: number;
+  applicationName: string;
+  modeOfStudyId: number;
+  programId: number;
+  modeOfStudyName: string;
+  programName: string;
   isNewUser: boolean;
-  email: null;
+  email: string;
   applicantId: string;
+  programTypeName: string;
+  programTypeId: null;
+  applicationNumber: string;
+  isAdmin: boolean;
+  fName: string;
+  phoneNo: string;
+  lName: string;
 }
 
 interface LoginPayload {

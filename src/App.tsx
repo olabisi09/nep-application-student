@@ -1,6 +1,6 @@
 import "./index.scss";
 
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Home from "./screens/home/main";
 import ClientLayout from "./layouts/clientLayout/clientLayout";
 import DashboardLayout from "./layouts/dashboardLayout/dashboardLayout";
@@ -23,8 +23,15 @@ import LandingPage from "./screens/landingPage/landingPage";
 import ProtectedRoute from "./hooks/protectedRoute";
 import ForgotPassword from "./screens/forgotPassword/main";
 import ResetPassword from "./screens/resetPassword/main";
+import { useEffect } from "react";
 
 function App() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scroll(0, 0);
+  }, [pathname]);
+
   const authRoute = [
     {
       path: routes.auth.login,
@@ -114,11 +121,7 @@ function App() {
     <Routes>
       <Route element={<ClientLayout />}>
         {mainRoutes.map((item) => (
-          <Route
-            key={item.path}
-            path={item.path}
-            element={<ProtectedRoute>{item.element}</ProtectedRoute>}
-          />
+          <Route key={item.path} path={item.path} element={item.element} />
         ))}
       </Route>
 
@@ -143,3 +146,4 @@ function App() {
 }
 
 export default App;
+

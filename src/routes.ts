@@ -2,15 +2,15 @@ export const routes = {
   auth: {
     landing: "/",
     login: "/login",
-    register: "/register",
+    register: "/register/:programTypeId/:departmentId",
     forgotPassword: "/forgot-password",
-    resetPassword: "reset-password",
+    resetPassword: "/reset-password",
   },
   main: {
     home: "/admission",
     contactUs: "/contact-us",
     studentLife: "/student-life",
-    courseDetails: "/course-details",
+    courseDetails: "/course-details/:id/:programTypeId",
     aboutUs: "/about-us",
   },
   dashboard: {

@@ -1,31 +1,36 @@
-import { Input, Select } from "../../custom";
+import { Button, Input, Select } from "../../custom";
 import { ReactComponent as Upload } from "../../assets/upload.svg";
 import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
 import React, { FC, useRef, useState } from "react";
-import { useMutation, useQueries } from "@tanstack/react-query";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
   getAllDisability,
   getAllGender,
   getAllMaritalStatus,
   getAllReligion,
+  getAllTitle,
   getCountries,
   getLgaByStateId,
   getPersonalInfoByApplicantId,
   getStateByCountryId,
 } from "../../utils/request";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtom, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
 import { object } from "yup";
 import { validator } from "../../utils/validator";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
+import { useResetAtom } from "jotai/utils";
+import { getProgramType } from "../../utils";
 
 interface ComponentProps {
-  onNextClick: () => void;
   isEdit?: boolean;
+  onClose: () => void;
 }
 
 interface PersonalInfoInit {
@@ -46,39 +51,48 @@ interface PersonalInfoInit {
   disability: string;
   description: string;
   lga: string;
+  title: string;
 }
 
-const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
+const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const user = useAtomValue(userAtom);
+  const [user, setUser] = useAtom(userAtom);
+  const resetUser = useResetAtom(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
+
   const { notification } = App.useApp();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const queries = useQueries({
     queries: [
       { queryKey: ["get-countries"], queryFn: getCountries },
       {
-        queryKey: ["get-state-id"],
+        queryKey: ["get-state-id", countryId],
         queryFn: () => getStateByCountryId(countryId),
         enabled: !!countryId,
+        refetchOnWindowFocus: true,
       },
       { queryKey: ["get-marital-status"], queryFn: getAllMaritalStatus },
 
       { queryKey: ["get-disability"], queryFn: getAllDisability },
       { queryKey: ["get-religion"], queryFn: getAllReligion },
       {
-        queryKey: ["get-lga-id"],
+        queryKey: ["get-lga-id", stateId],
         queryFn: () => getLgaByStateId(stateId),
         enabled: !!stateId,
+        refetchOnWindowFocus: true,
       },
       {
         queryKey: ["get-personal-info-id"],
         queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
       },
       { queryKey: ["get-all-gender"], queryFn: getAllGender },
+      { queryKey: ["get-all-title"], queryFn: getAllTitle },
     ],
   });
 
@@ -90,16 +104,26 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const LGAQuery = queries[5];
   const personalInfoQuery = queries[6];
   const genderQuery = queries[7];
+  const titleQuery = queries[8];
+
+  const {
+    data: personalInfo,
+    isLoading: isPersonalInfoLoading,
+    isError: isPersonalInfoError,
+    error: personalInfoError,
+  } = personalInfoQuery;
+
+  const { data: title, isLoading: isTitleLoading } = titleQuery;
 
   const countryData = countriesQuery?.data?.data ?? [];
   const stateData = stateQuery?.data?.data ?? [];
   const maritalStatusData = maritalStatusQuery?.data?.data ?? [];
   const disabilityData = disabilityQuery?.data?.data ?? [];
   const religionData = religionQuery?.data?.data ?? [];
-  const LGAData = LGAQuery?.data?.data ?? [];
-  const personalInfoData =
-    personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
+  const lgaData = LGAQuery?.data?.data ?? [];
+  const personalInfoData = personalInfo?.data ?? ({} as PersonalInfo);
   const genderData = genderQuery?.data?.data ?? [];
+  const titleData = title?.data ?? [];
 
   const isLgaLoading = LGAQuery?.isLoading;
 
@@ -110,7 +134,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
   const handlePersonalInfo = async (values: FormikValues) => {
     const formData = new FormData();
 
-    formData.append("Id", "0");
+    formData.append("Id", personalInfoData?.id?.toString() ?? "0");
     formData.append("ApplicantId", user?.applicantId);
     formData.append("FName", values.firstName);
     formData.append("MNane", values.middleName);
@@ -128,8 +152,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     formData.append("ZipCode", values.zipCode);
     formData.append("DisabilityId", values.disability);
     formData.append("DescribeDisability", values.description);
+    formData.append("IsActive", String(true));
+    formData.append("TitleId", values.title);
+    formData.append("City", values.city);
     if (uploadedImage) {
-      formData.append("Image", uploadedImage);
+      formData.append("Image", uploadedImage ?? personalInfoData?.imageUrl);
     }
 
     try {
@@ -140,7 +167,15 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
             description: data?.message,
           });
 
-          onNextClick();
+          queryClient.refetchQueries({ queryKey: ["get-personal-info-id"] });
+
+          if (user.programType?.toLowerCase()?.includes("msc")) {
+            pageIndex("3");
+          } else {
+            pageIndex("2");
+          }
+
+          onClose();
         },
       });
     } catch (error: any) {
@@ -174,13 +209,25 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     </option>
   ));
 
-  const LGAOptions = LGAData?.map((item) => {
+  const lgaOptions = lgaData?.map((item) => {
     if (isLgaLoading) {
       return <option value="">{<Spin size="small" />}</option>;
     } else {
       return (
         <option key={item?.id} value={item?.id}>
           {item?.lgaName}
+        </option>
+      );
+    }
+  });
+
+  const titleOptions = titleData?.map((item) => {
+    if (isTitleLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.id}>
+          {item?.titleName}
         </option>
       );
     }
@@ -218,7 +265,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     maritalStatus: validator.maritalStatus,
     religion: validator.religion,
     phoneNumber: validator.phoneNumber,
-    dob: validator.startDate,
+    dob: validator.dob,
     stateOfOrigin: validator.stateOfOrigin,
     email: validator.email,
     address: validator.address,
@@ -226,7 +273,52 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
     city: validator.city,
     zipCode: validator.zipCode,
     disability: validator.disability,
+    title: validator.title,
+    lga: validator.lga,
   });
+
+  const handleBackNavigate = () => {
+    localStorage.removeItem("student-info");
+    setUser({
+      isNewUser: null,
+      applicantId: "",
+      token: "",
+      programType: "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNo: "",
+    });
+
+    resetUser();
+    navigate(routes.auth.login);
+  };
+
+  const handleNextNavigation = () => {
+    if (Object.keys(personalInfoData)?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    }
+    else if (getProgramType(user.programType, "msc")) {
+      pageIndex("3");
+    } else {
+      pageIndex("2");
+    }
+  };
+
+  if (isPersonalInfoLoading) {
+    return (
+      <div className={styles.loader}>
+        <Spin size="large" />
+      </div>
+    );
+  }
+
+  if (isPersonalInfoError) {
+    return <div>{personalInfoError?.message}</div>;
+  }
 
   return (
     <>
@@ -287,23 +379,24 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
 
         <Formik<PersonalInfoInit>
           initialValues={{
-            firstName: personalInfoData?.fName ?? "",
+            firstName: personalInfoData?.fName ?? user?.firstName,
             middleName: personalInfoData?.mNane ?? "",
-            lastName: personalInfoData?.lName ?? "",
+            lastName: personalInfoData?.lName ?? user?.lastName,
             gender: personalInfoData?.genderId?.toString() ?? "",
             maritalStatus: personalInfoData?.maritalStatusId?.toString() ?? "",
             religion: personalInfoData?.religionId?.toString() ?? "",
-            phoneNumber: personalInfoData?.phoneNo ?? "",
+            phoneNumber: personalInfoData?.phoneNo ?? user?.phoneNo,
             dob: formatDate(personalInfoData?.dateOfBirth) ?? "",
             stateOfOrigin: personalInfoData?.stateOfOriginId?.toString() ?? "",
-            email: personalInfoData?.email ?? "",
+            email: personalInfoData?.email ?? user?.email,
             address: personalInfoData?.address ?? "",
             country: personalInfoData?.countryId?.toString() ?? "",
-            city: "",
             zipCode: personalInfoData?.zipCode?.toString() ?? "",
             disability: personalInfoData?.disabilityId?.toString() ?? "",
             description: personalInfoData?.describeDisability ?? "",
             lga: personalInfoData?.lgaId?.toString() ?? "",
+            title: personalInfoData?.titleId?.toString() ?? "",
+            city: personalInfoData?.city ?? "",
           }}
           validationSchema={validationSchema}
           onSubmit={(values) => {
@@ -313,23 +406,42 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
           {({ handleChange, setFieldValue, values }) => {
             setCountryId(Number(values?.country));
             setStateId(Number(values?.stateOfOrigin));
+            console.log(values);
+
             return (
               <Form>
                 <section className={styles.grid}>
+                  <Select
+                    name="title"
+                    label="Title"
+                    placeholder="Title"
+                    options={titleOptions}
+                    onChange={(e) => {
+                      handleChange(e);
+                      setFieldValue("title", e.target.value);
+                    }}
+                    asterisk
+                  />
                   <Input
+                    type="text"
                     name="firstName"
                     label="First Name"
                     placeholder="First name"
+                    asterisk
                   />
                   <Input
+                    type="text"
                     name="middleName"
                     label="Middle Name"
                     placeholder="Middle name"
+                    asterisk
                   />
                   <Input
+                    type="text"
                     name="lastName"
                     label="Last Name"
                     placeholder="Last name"
+                    asterisk
                   />
                   <Select
                     name="gender"
@@ -340,6 +452,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       handleChange(e);
                       setFieldValue("gender", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="maritalStatus"
@@ -350,6 +463,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       handleChange(e);
                       setFieldValue("maritalStatus", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="religion"
@@ -360,6 +474,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       handleChange(e);
                       setFieldValue("religion", e.target.value);
                     }}
+                    asterisk
                   />
 
                   <Input
@@ -367,6 +482,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                     name="dob"
                     label="Date of Birth"
                     placeholder="Date of Birth"
+                    asterisk
                   />
                   <Select
                     name="country"
@@ -378,6 +494,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       setCountryId(parseInt(e.target.value));
                       setFieldValue("country", e.target.value);
                     }}
+                    asterisk
                   />
                   <Select
                     name="stateOfOrigin"
@@ -389,27 +506,35 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       setFieldValue("stateOfOrigin", e.target.value);
                       setStateId(parseInt(e.target.value));
                     }}
+                    asterisk
                   />
 
                   <Select
                     name="lga"
                     label="LGA"
                     placeholder="LGA"
-                    options={LGAOptions}
+                    options={lgaOptions}
                     onChange={(e) => {
                       handleChange(e);
                       setFieldValue("lga", e.target.value);
                     }}
+                    asterisk
+                  />
+                  <Input
+                    name="email"
+                    label="Email"
+                    placeholder="Enter email"
+                    asterisk
                   />
                 </section>
 
                 <div className={styles.noGrid}>
-                  <Input name="email" label="Email" placeholder="Enter email" />
                   <Input
                     type="textarea"
                     name="address"
                     label="Address"
                     placeholder="Enter address"
+                    asterisk
                   />
                 </div>
 
@@ -418,13 +543,16 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                     name="phoneNumber"
                     label="Phone Number"
                     placeholder="Phone Number"
+                    asterisk
                   />
-                  <Input name="city" label="City" placeholder="City" />
+                  <Input name="city" label="City" placeholder="City" asterisk />
                   <Input
                     name="zipCode"
                     label="Zip Code"
                     placeholder="Enter zip code"
+                    asterisk
                   />
+
                   <Select
                     name="disability"
                     label="Disability"
@@ -435,22 +563,35 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onNextClick }) => {
                       setFieldValue("disability", e.target.value);
                       setStateId(parseInt(e.target.value));
                     }}
+                    asterisk
                   />
                 </section>
 
-                <div className={styles.noGrid}>
-                  <Input
-                    type="textarea"
-                    name="description"
-                    label="Describe in details"
-                    placeholder="Type here..."
+                {disabilityData?.find(
+                  (item) => item?.id === Number(values.disability)
+                )?.name === "None" && (
+                  <div className={styles.noGrid}>
+                    <Input
+                      type="textarea"
+                      name="description"
+                      label="Describe in details your disability"
+                      placeholder="Type here..."
+                    />
+                  </div>
+                )}
+
+                <div className={styles.btn}>
+                  <Button
+                    text="Save"
+                    type="submit"
+                    isLoading={createUpdatePersonalInfoMutation.isPending}
                   />
                 </div>
 
                 <OnboardingButtonGroup
-                  isLoading={createUpdatePersonalInfoMutation.isPending}
-                  onClick={() => {}}
-                  isPrevButton={false}
+                  backButtonText="Back"
+                  onClick={handleBackNavigate}
+                  onNextClick={handleNextNavigation}
                   isEdit={isEdit}
                 />
               </Form>

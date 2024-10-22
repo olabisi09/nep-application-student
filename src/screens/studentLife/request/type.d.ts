@@ -158,3 +158,17 @@ interface CampusExperienceImage {
   activeStatus: boolean;
   isDeleted: boolean;
 }
+
+interface NewsAndEventResponse extends Response {
+  data: EventData[];
+}
+
+interface EventData {
+  id: number;
+  title: string;
+  description: string;
+  imageUrl: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+  created: string;
+}

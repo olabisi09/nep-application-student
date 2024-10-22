@@ -92,11 +92,34 @@ interface WorkHistoryData {
   isDeleted: boolean;
 }
 
+interface QualificationResponse extends Response {
+  data: QualificationData[];
+}
+
+interface QualificationData {
+  id: number;
+  applicantId: string;
+  qualificationType: string;
+  examNumber: string;
+  subjects: Subject[];
+  certificateiUrl: string;
+  isDeleted: boolean;
+}
+
+interface Subject {
+  id: number;
+  qualificationId: number;
+  subject: string;
+  grade: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
 interface DisabilityResponse extends Response {
   data: DisabilityData[];
 }
 
-interface getDisability {
+interface DisabilityData {
   id: number;
   name: string;
   isActive: boolean;
@@ -160,6 +183,9 @@ interface PersonalInfo {
   disabilityId: number;
   describeDisability: string;
   imageUrl: string;
+  titleId: number;
+  title: string;
+  city: string;
 }
 
 interface ProcessPaymentPayload {
@@ -168,13 +194,24 @@ interface ProcessPaymentPayload {
   applicantId: string;
 }
 
-interface GenderResponse {
+interface GenderResponse extends Response {
   data: Gender[];
 }
 
 interface Gender {
   id: number;
   genderName: string;
+  activeStatus: boolean;
+  isDeleted: boolean;
+}
+
+interface TitleResponse extends Response {
+  data?: Title[];
+}
+
+interface Title {
+  id: number;
+  titleName: string;
   activeStatus: boolean;
   isDeleted: boolean;
 }

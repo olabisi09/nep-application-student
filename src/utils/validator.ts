@@ -20,6 +20,7 @@ export const validator = {
     .email("Invalid email Address")
     .required("Email Address  is required"),
   firstName: string().required("First Name is required"),
+  selectProgramType: string().required("Program Type is required"),
   lastName: string().required("Last Name is required"),
   phone: string().required("phone is required"),
   password: string()
@@ -65,6 +66,7 @@ export const validator = {
         return !startDate || new Date(value) >= new Date(startDate);
       }
     ),
+  dob: date().required("Date of birth is required"),
   upload: mixed()
     .notRequired()
     .test("is-pdf", "File must be a PDF", (value: any) => {
@@ -77,17 +79,17 @@ export const validator = {
       return true;
     }),
 
-  middleName: string().required("required"),
-  gender: string().required("required"),
-  maritalStatus: string(),
-  religion: string().required("required"),
-  dob: string().required("required"),
-  phoneNumber: string().required("required"),
-  stateOfOrigin: string().required("required"),
-  lga: string().required("required"),
-  address: string().required("required"),
-  country: string().required("required"),
-  city: string().required("required"),
-  zipCode: string().required("required"),
-  disability: string().required("required"),
+  middleName: string().required("Middle name is required"),
+  gender: string().required("Gender is required"),
+  maritalStatus: string().required("Marital status is required"),
+  religion: string().required("Religion is required"),
+  phoneNumber: string().required("Phone number is required"),
+  stateOfOrigin: string().required("State of origin required"),
+  lga: string().required("LGA is required"),
+  address: string().required("Address is required"),
+  country: string().required("Country is required"),
+  city: string().required("City is required"),
+  zipCode: string().required("Zip code is required"),
+  disability: string().required("Disability is required"),
+  title: string().required("Title is required"),
 };

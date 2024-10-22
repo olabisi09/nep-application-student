@@ -11,14 +11,15 @@ input {
   border: 1px solid #000000b2;
   border-radius: 1rem;
   padding-inline-start: 1rem;
-  // padding-block: 1rem;
   margin-block-start: 1rem;
+  padding-block: 1rem;
   width: 85%;
-  font-size: 1.4rem;
+  font-size: 1rem;
 
   @media screen and (min-width: 768px) {
     padding-block: 1.5rem;
-    width: 75%;
+    width: 100%;
+    font-size: 1.4rem;
   }
 }
 
@@ -70,4 +71,29 @@ input:focus-visible {
 .asterisk {
   color: red;
   font-weight: 700;
+}
+
+.wrapper {
+  width: 100%;
+}
+
+.showToggle {
+  position: absolute;
+  top: 2rem; 
+  right: 2rem;
+  transform: translateY(-50%);
+  right: 1rem;
+  color: blue;
+  background: transparent;
+  border: transparent;
+  font-size: 1rem;
+  cursor: pointer; 
+
+  @media screen and (min-width: 768px) {
+    top: 2.6rem; 
+  }
+}
+
+.inputContainer {
+  position: relative;
 }

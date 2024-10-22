@@ -1,9 +1,9 @@
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
-import { userAtom } from "../../../utils/store";
-import { FC, useEffect, useMemo, useState } from "react";
+import { pageIndexAtom, userAtom } from "../../../utils/store";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { App, Spin } from "antd";
 import {
@@ -15,14 +15,11 @@ import { format } from "date-fns";
 import WorkHistoryForm from "./form";
 import { formatMonthYear } from "../../../utils/formatDate";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
+import { getProgramType } from "../../../utils";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
-
-const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const WorkHistory = () => {
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
@@ -31,7 +28,7 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
 
   const { notification } = App.useApp();
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["get-work-history"],
     queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
   });
@@ -140,8 +137,31 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setActiveWorkHistoryId(0);
   };
 
+  const handlePrevState = () => {
+    if (getProgramType(user.programType, "msc")) {
+      pageIndex("3");
+    } else {
+      pageIndex("2");
+    }
+  };
+
+  const handleNextClick = () => {
+    if (workHistoryData?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("5");
+    }
+  };
+
   if (isLoading) {
     return <Spin size="large" />;
+  }
+
+  if (isError) {
+    return <div>{error?.message}</div>;
   }
 
   return (
@@ -196,7 +216,7 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </div>
         ))}
 
-        <hr />
+        {workHistoryData?.length > 1 && <hr />}
 
         {formVisible && (
           <WorkHistoryForm
@@ -221,9 +241,8 @@ const WorkHistory: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
         )}
 
         <OnboardingButtonGroup
-          onClick={onPrevClick}
-          onNextClick={onNextClick}
-          isLoading={false}
+          onClick={handlePrevState}
+          onNextClick={handleNextClick}
         />
       </div>
     </>

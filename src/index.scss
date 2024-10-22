@@ -95,6 +95,14 @@ button {
   font-family: "Questrial", sans-serif;
 }
 
+.btn-group {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: 0.571rem;
+  margin-block-start: 2.5rem;
+}
+
 // reusable styles
 .space-between {
   display: flex;

@@ -1,17 +1,20 @@
+import { useState } from "react";
+
 import { Form, FormikProvider, FormikValues, useFormik } from "formik";
+import { App, Spin, Table } from "antd";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
+import { mixed, object, string } from "yup";
+
 import { ReactComponent as Trash } from "../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../assets/pencil-paper.svg";
-import { Input } from "../../custom";
+import { Input, Select } from "../../custom";
 import Upload from "../../custom/upload/upload";
 import styles from "./styles.module.scss";
-import { FC, useState } from "react";
-import { App, Table } from "antd";
-import { mixed, object, string } from "yup";
-import { useMutation, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
+import { getGrades, getSubjects } from "../../utils/request";
 
 interface Subject {
   subject: string;
@@ -22,14 +25,12 @@ interface QualificationResponse extends Response {
   data: Qualification[];
 }
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
-
-const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const Qualification = () => {
   const { notification } = App.useApp();
+
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
+
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectToEdit, setSubjectToEdit] = useState<Subject>({
     subject: "",
@@ -38,6 +39,7 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
   const [isEditingQualification, setIsEditingQualification] = useState(false);
   const [isEditingSubject, setIsEditingSubject] = useState(false);
   const [currentId, setCurrentId] = useState(0);
+
   const validationRules = object().shape({
     qualificationType: string().required("Qualification type is required"),
     examNumber: string().required("Exam number is required"),
@@ -77,6 +79,32 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     }),
   });
 
+  const queries = useQueries({
+    queries: [
+      { queryKey: ["get-all-subject"], queryFn: getSubjects },
+      { queryKey: ["get-all-grades"], queryFn: getGrades },
+    ],
+  });
+
+  const [subjectQuery, gradeQuery] = queries;
+
+  const {
+    data: subjectData,
+    isLoading: isSubjectLoading,
+    isError: isSubjectError,
+    error: subjectError,
+  } = subjectQuery;
+
+  const {
+    data: gradeData,
+    isLoading: isGradeLoading,
+    isError: isGradeError,
+    error: gradeError,
+  } = gradeQuery;
+
+  const subject = subjectData?.data ?? [];
+  const grades = gradeData?.data ?? [];
+
   const createQualificationMutation = useMutation({
     mutationFn: async (payload: FormData) => {
       return (await api.post(
@@ -85,6 +113,7 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
       )) as Response;
     },
   });
+
   const deleteQualificationMutation = useMutation({
     mutationFn: async (id: string | number) => {
       return (await api.post(
@@ -92,6 +121,7 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
       )) as Response;
     },
   });
+
   const qualificationQuery = useQuery({
     queryKey: ["get-all-qualifications"],
     queryFn: async () => {
@@ -288,6 +318,49 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     }
   };
 
+  const handlePrevClick = () => {
+    pageIndex("1");
+  };
+
+  const handleNextClick = () => {
+    if (qualification?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("4");
+    }
+  };
+
+  const subjectOptions = subject?.map((item) => {
+    if (isSubjectLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isSubjectError) {
+      return <option value="">{subjectError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.subject}>
+          {item?.subject}
+        </option>
+      );
+    }
+  });
+
+  const gradeOptions = grades?.map((item) => {
+    if (isGradeLoading) {
+      return <option value="">{<Spin size="small" />}</option>;
+    } else if (isGradeError) {
+      return <option value="">{gradeError?.message}</option>;
+    } else {
+      return (
+        <option key={item?.id} value={item?.grade}>
+          {item?.grade}
+        </option>
+      );
+    }
+  });
+
   return (
     <FormikProvider value={formik}>
       <Form>
@@ -326,20 +399,42 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
                 </section>
               ))}
           <br />
-          <Input
-            name="qualificationType"
-            label="Qualification Type"
-            placeholder="Enter qualification"
-          />
-          <Input
-            name="examNumber"
-            label="Exam Number"
-            placeholder="Enter exam number"
-          />
-          <section className={styles.grid}>
-            <Input name="subject" label="Subject" placeholder="Subject" />
-            <Input name="grade" label="Grade" placeholder="Enter grade" />
-          </section>
+
+          <div className={styles.formWrapper}>
+            <Input
+              name="qualificationType"
+              label="Qualification Type"
+              placeholder="Enter qualification"
+            />
+            <Input
+              name="examNumber"
+              label="Exam Number"
+              placeholder="Enter exam number"
+            />
+
+            <section className={styles.grid}>
+              <Select
+                name="subject"
+                label="Subject"
+                placeholder="Select subject"
+                options={subjectOptions}
+                onChange={formik.handleChange}
+              />
+              <Select
+                name="grade"
+                label="Grade"
+                placeholder="Select grade"
+                options={gradeOptions}
+                onChange={formik.handleChange}
+              />
+            </section>
+
+            {/* <section className={styles.grid}>
+              <Input name="subject" label="Subject" placeholder="Subject" />
+              <Input name="grade" label="Grade" placeholder="Enter grade" />
+            </section> */}
+          </div>
+
           <button
             type="button"
             onClick={handleAddSubject}
@@ -390,10 +485,10 @@ const Qualification: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
               )}
             </span>
           </button>
+
           <OnboardingButtonGroup
-            onClick={onPrevClick}
-            onNextClick={onNextClick}
-            isLoading={false}
+            onClick={handlePrevClick}
+            onNextClick={handleNextClick}
           />
         </div>
       </Form>

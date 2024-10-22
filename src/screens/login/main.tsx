@@ -35,6 +35,7 @@ const Login = () => {
       email: values.email,
       password: values.password,
     };
+
     try {
       await loginMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -47,10 +48,19 @@ const Login = () => {
             token: data?.data?.token,
             isNewUser: data?.data?.isNewUser,
             applicantId: data?.data?.applicantId,
+            programType: data?.data?.programTypeName,
+            firstName: data?.data?.fName,
+            lastName: data?.data?.lName,
+            email: data?.data?.email,
+            phoneNo: data?.data?.phoneNo,
           });
 
           setTimeout(() => {
-            navigate(routes.onboarding);
+            if (data?.data?.isNewUser) {
+              navigate(routes.onboarding);
+            } else {
+              navigate(routes.dashboard.dashboard);
+            }
           }, 2000);
           // resetForm();
         },
@@ -61,6 +71,10 @@ const Login = () => {
         description: error?.response?.data?.message,
       });
     }
+  };
+
+  const handleBackNavigate = () => {
+    navigate(routes.auth.landing);
   };
 
   return (
@@ -99,7 +113,12 @@ const Login = () => {
                         </div>
 
                         <div>
-                          <div>
+                          <div className={styles.buttonGroup}>
+                            <Button
+                              text="Back to home"
+                              type="button"
+                              onClick={handleBackNavigate}
+                            />
                             <Button
                               text="LOG-IN"
                               type="submit"
@@ -119,9 +138,6 @@ const Login = () => {
           <div className={styles.footer}>
             <Link to={routes.auth.forgotPassword}>
               <p>Forgot Password</p>
-            </Link>
-            <Link to={routes.auth.register}>
-              <p>Don't have an account? Create One</p>
             </Link>
           </div>
         </Card>

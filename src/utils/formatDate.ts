@@ -51,3 +51,9 @@ export const formattedTime = (date: string) => {
     return "";
   }
 };
+
+export const newsDates = (event: EventData) => {
+  const formattedDates =
+    format(new Date(event?.eventDate), "dd MMMM, yyyy") || "N/A";
+  return formattedDates;
+};

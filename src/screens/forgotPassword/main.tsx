@@ -1,7 +1,7 @@
 import { Form, Formik, FormikValues } from "formik";
 import { Button, Card, Input } from "../../custom";
 import styles from "./style.module.scss";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import * as Yup from "yup";
 import { useMutation } from "@tanstack/react-query";
 import { App } from "antd";
@@ -15,7 +15,6 @@ const validationSchema = Yup.object().shape({
 
 const ForgotPassword = () => {
   const { notification } = App.useApp();
-  const navigate = useNavigate();
 
   const forgotPasswordMutation = useMutation({
     mutationKey: ["forgot-password"],
@@ -23,8 +22,8 @@ const ForgotPassword = () => {
   });
 
   const handleForgotPassword = async (
-    values: FormikValues
-    // resetForm: () => void
+    values: FormikValues,
+    resetForm: () => void
   ) => {
     const payload: ForgotPasswordPayload = {
       email: values.email,
@@ -68,8 +67,8 @@ const ForgotPassword = () => {
                     email: "",
                   }}
                   validationSchema={validationSchema}
-                  onSubmit={(values) => {
-                    handleForgotPassword(values);
+                  onSubmit={(values, {resetForm}) => {
+                    handleForgotPassword(values, resetForm);
                   }}
                 >
                   {(props) => {

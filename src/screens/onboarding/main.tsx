@@ -1,7 +1,6 @@
 import styles from "./main.module.scss";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import Stepper from "../../components/stepper/stepper";
-import { useCallback, useState } from "react";
 import {
   Institution,
   PersonalInfo,
@@ -9,52 +8,44 @@ import {
   Review,
   WorkHistory,
 } from "../../components/onboardingSteps";
+import { useAtomValue } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
+import { getProgramType } from "../../utils";
 
 const Onboarding = () => {
-  const [activeStep, setActiveStep] = useState(2);
-  const isFinalStep = activeStep === 5;
-  const nextStep = () => setActiveStep((prev) => (prev < 5 ? prev + 1 : prev));
-  const prevStep = () => setActiveStep((prev) => (prev > 1 ? prev - 1 : prev));
-
-  const handlePrevState = useCallback(() => {
-    prevStep();
-  }, []);
-
-  const handleNextState = useCallback(() => {
-    nextStep();
-  }, []);
-
+  const pageIndex = useAtomValue(pageIndexAtom);
+  const user = useAtomValue(userAtom);
+  
   const steps = () => {
-    switch (activeStep) {
+    switch (Number(pageIndex)) {
       case 1:
-        return <PersonalInfo onNextClick={nextStep} />;
+        return <PersonalInfo onClose={() => {}} />;
       case 2:
-        return (
-          <Qualification
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <Qualification />;
       case 3:
-        return (
-          <Institution
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <Institution />;
       case 4:
-        return (
-          <WorkHistory
-            onNextClick={handleNextState}
-            onPrevClick={handlePrevState}
-          />
-        );
+        return <WorkHistory />;
       case 5:
-        return <Review onPrevClick={handlePrevState} />;
+        return <Review />;
       default:
-        return <PersonalInfo onNextClick={handleNextState} />;
+        return <PersonalInfo onClose={() => {}} />;
     }
   };
+
+  const stepperList = [
+    "Bio-data",
+    "Institution",
+    "Work History",
+    "Review",
+    "Payment",
+  ];
+
+  const updatedStepperList = stepperList?.map((item) =>
+    item === "Institution" && getProgramType(user.programType, "bsc")
+      ? "Qualification"
+      : item
+  );  
 
   return (
     <main className={styles.onboarding}>
@@ -63,17 +54,7 @@ const Onboarding = () => {
       </nav>
       <hr className={styles.divider} />
       <br />
-      <Stepper
-        titles={[
-          "Bio-data",
-          "Institution",
-          "Work History",
-          "Review",
-          "Payment",
-        ]}
-        noOfSteps={5}
-        currentStep={activeStep}
-      />
+      <Stepper titles={updatedStepperList} noOfSteps={5} currentStep={Number(pageIndex)} />
       <br />
 
       <div className={styles.card}>

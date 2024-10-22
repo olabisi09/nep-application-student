@@ -10,6 +10,7 @@ import {
   getFitnessAthleticsByStudentLifeId,
   getFitnessAthleticsImageByFitnessId,
   getFitnessAthleticsItemByFitnessId,
+  getNewsAndEvents,
   getOverviewByStudentLifeId,
   getSchoolSummaryByStudentLifeId,
   getStudentActivityByStudentLifeId,
@@ -20,6 +21,9 @@ import {
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { useEffect, useState } from "react";
+import { newsDates } from "../../utils/formatDate";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
 
 const StudentLife = () => {
   const [studentLifeId, setStudentLifeId] = useState("");
@@ -27,6 +31,12 @@ const StudentLife = () => {
   const [supportGuidanceId, setSupportGuidanceId] = useState("");
   const [studentActivityId, setStudentActivityId] = useState("");
   const [fitnessAthleticsId, setFitnessAthleticsId] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleRegister = () => {
+    navigate(routes.main.home);
+  }
 
   const queries = useQueries({
     queries: [
@@ -96,12 +106,6 @@ const StudentLife = () => {
           getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
         enabled: !!parseInt(fitnessAthleticsId),
       },
-      {
-        queryKey: ["get-fitness-athletics-item-id"],
-        queryFn: () =>
-          getFitnessAthleticsItemByFitnessId(parseInt(fitnessAthleticsId)),
-        enabled: !!parseInt(fitnessAthleticsId),
-      },
     ],
   });
 
@@ -121,6 +125,10 @@ const StudentLife = () => {
           ),
         enabled: !!parseInt(campusExperienceId),
       },
+      {
+        queryKey: ["get-all-news-event"],
+        queryFn: getNewsAndEvents,
+      },
     ],
   });
 
@@ -137,22 +145,28 @@ const StudentLife = () => {
   const fitnessAthleticsItemQuery = queries[10];
 
   const fitnessAthleticsImageQuery = secondQuery[0];
-  const campusExperienceImageQuery = queries[1];
+  const campusExperienceImageQuery = secondQuery[1];
+  const newsAndEventQuery = secondQuery[2];
 
-  const studentLifeData = studentLifeQuery?.data?.data ?? [];
-  const overviewData = overviewQuery?.data?.data ?? [];
-  const schoolSummaryData = schoolSummaryQuery?.data?.data ?? [];
-  const campusExperienceData = campusExperienceQuery?.data?.data ?? [];
-  const campusExperienceItemData = campusExperienceItemQuery?.data?.data ?? [];
-  const supportGuidanceData = supportGuidanceQuery?.data?.data ?? [];
-  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data ?? [];
-  const studentActivityData = studentActivityQuery?.data?.data ?? [];
-  const studentActivityItemData = studentActivityItemQuery?.data?.data ?? [];
-  const fitnessAthleticsData = fitnessAthleticsQuery?.data?.data ?? [];
-  const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data ?? [];
+  const { data: newsAndEvent } = newsAndEventQuery;
+
+  const newsAndEventData = newsAndEvent?.data ?? [];
+
+  const studentLifeData = studentLifeQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const overviewData = overviewQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const schoolSummaryData = schoolSummaryQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const campusExperienceData = campusExperienceQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const campusExperienceItemData = campusExperienceItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const supportGuidanceData = supportGuidanceQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const supportGuidanceItemData = supportGuidanceItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const studentActivityData = studentActivityQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const studentActivityItemData = studentActivityItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const fitnessAthleticsData = fitnessAthleticsQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const fitnessAthleticsItemData = fitnessAthleticsItemQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
   const fitnessAthleticsImageData =
-    fitnessAthleticsImageQuery?.data?.data ?? [];
-    const campusExperienceImageData = campusExperienceImageQuery?.data?.data ?? [];
+    fitnessAthleticsImageQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
+  const campusExperienceImageData =
+    campusExperienceImageQuery?.data?.data?.filter(item => item?.activeStatus === true) ?? [];
 
   const overviewToDisplay = overviewData[overviewData?.length - 1];
 
@@ -177,10 +191,14 @@ const StudentLife = () => {
   const thirdFitnessImage =
     fitnessAthleticsImageData[fitnessAthleticsImageData?.length - 1]?.imagePath;
 
-  const firstCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 4]?.imageUrl;
-  const secondCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 3]?.imageUrl;
-  const thirdCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 2]?.imageUrl;
-  const fourthCampusImage = campusExperienceImageData[campusExperienceImageData?.length - 1]?.imageUrl;
+  const firstCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 4]?.imageUrl;
+  const secondCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 3]?.imageUrl;
+  const thirdCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 2]?.imageUrl;
+  const fourthCampusImage =
+    campusExperienceImageData[campusExperienceImageData?.length - 1]?.imageUrl;
 
   const id = studentLifeData[0]?.id?.toString();
   const campusId = displayStudentActivity?.id?.toString();
@@ -224,7 +242,7 @@ const StudentLife = () => {
 
             <div>
               <div>
-                <Button text="Register" />
+                <Button text="Register" onClick={handleRegister} />
               </div>
             </div>
           </div>
@@ -251,7 +269,7 @@ const StudentLife = () => {
         </div>
 
         <div>
-          <Image width="100%" height={480} src="/student_overview.png" />
+          <Image width="100%" height={480} src={overviewToDisplay?.imageUrl} />
         </div>
       </section>
 
@@ -399,13 +417,15 @@ const StudentLife = () => {
           <span className={styles.linkLine}></span>
         </div>
 
-        <div>
-          {newsData.map((item, index) => (
-            <div>
-              <Image height={200} src={item.img} />
-              <h4>{item.heading}</h4>
-              <p>{item.date}</p>
-              <p>{item.content}</p>
+        <div className={styles.posts}>
+          {newsAndEventData.map((item) => (
+            <div key={item.id}>
+              <div className={styles.newsImg}>
+                <img src={item?.imageUrl} alt="" />
+              </div>
+              <h4>{item.title}</h4>
+              <p>{newsDates(item)}</p>
+              <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
             </div>
           ))}
         </div>
@@ -415,30 +435,6 @@ const StudentLife = () => {
 };
 
 export default StudentLife;
-
-const newsData = [
-  {
-    img: "news_1.png",
-    heading: "4th Workshop “Advanced Materials”",
-    date: "May 23rd, 2023",
-    content:
-      "Capacity Building Workshop on Distance Learning Running a capacity building workshop on Distance Learning for Estuar university, jointly organised by the University of London Centre.",
-  },
-  {
-    img: "news_2.png",
-    heading: "Life as a Distance Learning Student",
-    date: "April 29th, 2023",
-    content:
-      "Effective Time Management Traditionally, most people find the norm in education to involve lectures in physical classrooms.  Tutor-student interaction is perceived as being only physical.",
-  },
-  {
-    img: "news_3.png",
-    heading: "Improve your English and Prepare for College Transfer",
-    date: "April 11th, 2023",
-    content:
-      "Learn English From U.S. Instructors, Locals or Mentors Prospective international students may also want to consider learning American English through a summer program.",
-  },
-];
 
 const summary = [
   "Overview",

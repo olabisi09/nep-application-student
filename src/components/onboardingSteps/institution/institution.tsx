@@ -2,14 +2,9 @@ import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
-import { useAtomValue } from "jotai";
-import { FC, useEffect, useMemo, useState } from "react";
-import {
-  useMutation,
-  useQueries,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useAtomValue, useSetAtom } from "jotai";
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdateInstitution,
   createUpdateUploadNysc,
@@ -17,7 +12,7 @@ import {
   getInstitutionByApplicantId,
   getUploadNyscByApplicantId,
 } from "../../../utils/request";
-import { userAtom } from "../../../utils/store";
+import { pageIndexAtom, userAtom } from "../../../utils/store";
 import { App, Spin } from "antd";
 import InstitutionForm from "./form";
 import { format } from "date-fns";
@@ -25,13 +20,9 @@ import { Form, Formik } from "formik";
 import { Button, Upload } from "../../../custom";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-  onNextClick: () => void;
-}
-
-const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
+const Institution = () => {
   const user = useAtomValue(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
@@ -59,6 +50,9 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
 
   const isInstitutionLoading = institutionQuery?.isLoading;
   const isNyscLoading = nyscUploadQuery?.isLoading;
+
+  const isInstitutionError = institutionQuery?.isError;
+  const institutionError = institutionQuery?.error;
 
   const nyscUploadData = useMemo(() => {
     return nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
@@ -131,6 +125,8 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
             message: "Success",
             description: data?.message,
           });
+
+          setFormVisible((prevState) => !prevState);
 
           queryClient.refetchQueries({ queryKey: ["get-institution"] });
         },
@@ -207,8 +203,27 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
     setNyscUrl("");
   };
 
+  const handlePrevClick = () => {
+    pageIndex("1");
+  };
+
+  const handleNextClick = () => {
+    if (institutionData?.length === 0) {
+      notification.error({
+        message: "Error",
+        description: "Please completely fill the form to proceed",
+      });
+    } else {
+      pageIndex("4");
+    }
+  };
+
   if (isInstitutionLoading || isNyscLoading) {
     return <Spin size="large" />;
+  }
+
+  if (isInstitutionError) {
+    return <div>{institutionError?.message}</div>;
   }
 
   return (
@@ -263,7 +278,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
           </div>
         ))}
 
-        <hr />
+        {institutionData?.length > 1 && <hr />}
 
         {formVisible && (
           <InstitutionForm
@@ -310,7 +325,7 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
                   <div className={styles.nyscUpload}>
                     <Upload
                       name="nyscUpload"
-                      label="Upload Certificate"
+                      label="Upload NYSC Certificate"
                       fileName={values.nyscUpload ? values.nyscUpload.name : ""}
                       onChange={(e) => {
                         const file = e.target.files;
@@ -329,9 +344,8 @@ const Institution: FC<ComponentProps> = ({ onNextClick, onPrevClick }) => {
         </Formik>
 
         <OnboardingButtonGroup
-          onClick={onPrevClick}
-          onNextClick={onNextClick}
-          isLoading={false}
+          onClick={handlePrevClick}
+          onNextClick={handleNextClick}
         />
       </div>
     </>

@@ -1,28 +1,32 @@
-import { App, Divider, Spin } from "antd";
+import { App, Divider, Image, Spin } from "antd";
 import styles from "./styles.module.scss";
 import { ReactComponent as FileIcon } from "../../assets/file.svg";
 import { useMutation, useQueries } from "@tanstack/react-query";
 import {
   getInstitutionByApplicantId,
   getPersonalInfoByApplicantId,
+  getQualificationByApplicantId,
   getUploadNyscByApplicantId,
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtomValue } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtom, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import { FC, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../../custom";
+import { routes } from "../../routes";
 
-interface ComponentProps {
-  onPrevClick: () => void;
-}
-
-const Review: FC<ComponentProps> = ({ onPrevClick }) => {
-  const user = useAtomValue(userAtom);
+const Review = () => {
+  const [user, setUser] = useAtom(userAtom);
+  const pageIndex = useSetAtom(pageIndexAtom);
+  const [visible, setVisible] = useState(false);
 
   const { notification } = App.useApp();
+
+  const navigate = useNavigate();
 
   const queries = useQueries({
     queries: [
@@ -42,6 +46,10 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
         queryKey: ["get-personal-info-id"],
         queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
       },
+      {
+        queryKey: ["get-all-qualification"],
+        queryFn: () => getQualificationByApplicantId(user?.applicantId),
+      },
     ],
   });
 
@@ -49,12 +57,14 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
   const workHistoryQuery = queries[1];
   const nyscUploadQuery = queries[2];
   const personalInfoQuery = queries[3];
+  const qualificationQuery = queries[4];
+
   const personalInfoData =
     personalInfoQuery?.data?.data ?? ({} as PersonalInfo);
-
   const institutionData = institutionQuery?.data?.data ?? [];
   const workHistoryData = workHistoryQuery?.data?.data ?? [];
   const nyscUploadData = nyscUploadQuery?.data?.data ?? ({} as NyscUpload);
+  const qualificationData = qualificationQuery?.data?.data ?? [];
 
   const isInstitutionLoading = institutionQuery?.isLoading;
   const isWorkHistoryLoading = workHistoryQuery?.isLoading;
@@ -67,7 +77,7 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
   const handleProcessPayment = async () => {
     const payload: ProcessPaymentPayload = {
       amount: 0,
-      redirectUrl: "http://localhost:3000/payments",
+      redirectUrl: "http://174.142.93.40:3031/payments",
       applicantId: user?.applicantId,
     };
 
@@ -95,6 +105,25 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
     const redirectUrl = `https://payment.staging.cyberpay.ng/pay?reference=${paymentReference}`;
     window.location.replace(redirectUrl);
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
+
+  const handlePrevClick = () => {
+    pageIndex("4");
+  };
+
+  const handleExit = useCallback(() => {
+    setUser({
+      isNewUser: null,
+      applicantId: "",
+      token: "",
+      programType: "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNo: "",
+    });
+
+    navigate(routes.auth.landing);
+  }, [navigate, setUser]);
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
     return <Spin size="large" />;
@@ -128,12 +157,26 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
 
               <div className={styles.textWrapper}>
                 <div className={styles.image}>
-                  <img
+                  <Image
                     width={120}
                     height={100}
                     src={personalInfoData?.imageUrl}
                     alt="review"
+                    preview={{
+                      width: "500",
+                      height: "600",
+                      visible,
+                      scaleStep: 1,
+                      src: personalInfoData?.imageUrl,
+                      onVisibleChange: (value) => {
+                        setVisible(value);
+                      },
+                    }}
                   />
+                </div>
+
+                <div>
+                  <Button text="View Image" onClick={() => setVisible(true)} />
                 </div>
 
                 <div className={styles.institutionReview}>
@@ -181,84 +224,123 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
           </div>
         </section>
 
-        <section className={styles.reviewContainer}>
-          <div>
-            <div>
-              <h5>2.</h5>
-              <h5>Institution</h5>
-            </div>
-
+        {user.programType?.toLowerCase()?.includes("msc") && (
+          <section className={styles.reviewContainer}>
             <div>
               <div>
-                <Divider className={styles.divider} type="vertical" />
-                <Divider
-                  className={styles.dashedDivider}
-                  type="vertical"
-                  dashed
-                />
+                <h5>2.</h5>
+                <h5>Institution</h5>
               </div>
 
-              <div className={styles.textWrapper}>
-                {institutionData?.map((item) => (
-                  <div key={item?.id} className={styles.institutionReview}>
-                    <div>
-                      <p>Institution Attended:</p>
-                      <p>{item?.institutionName}</p>
-                    </div>
-                    <div>
-                      <p>Discipline:</p>
-                      <p>{item?.discipline}</p>
-                    </div>
-                    <div>
-                      <p>Year(start date):</p>
-                      <p>{formatDate(item?.startDate)}</p>
-                    </div>
-                    <div>
-                      <p>Year(end date):</p>
-                      <p>{formatDate(item?.endDate)}</p>
-                    </div>
-                    <div>
-                      <p>Grade:</p>
-                      <p>{item?.cgpa}/5.0</p>
-                    </div>
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
 
-                    <div className={styles.docStyle}>
-                      <FileIcon />
-                      <p>{item?.certificateUrl}</p>
-                      {/* <p>{item.size}</p> */}
-                    </div>
-                  </div>
-                ))}
+                <div className={styles.textWrapper}>
+                  {institutionData?.map((item) => (
+                    <div key={item?.id} className={styles.institutionReview}>
+                      <div>
+                        <p>Institution Attended:</p>
+                        <p>{item?.institutionName}</p>
+                      </div>
+                      <div>
+                        <p>Discipline:</p>
+                        <p>{item?.discipline}</p>
+                      </div>
+                      <div>
+                        <p>Year(start date):</p>
+                        <p>{formatDate(item?.startDate)}</p>
+                      </div>
+                      <div>
+                        <p>Year(end date):</p>
+                        <p>{formatDate(item?.endDate)}</p>
+                      </div>
+                      <div>
+                        <p>Grade:</p>
+                        <p>{item?.cgpa}/5.0</p>
+                      </div>
 
-                <div className={styles.result}>
-                  <p>O'level Result:</p>
-                  <div>
-                    <div>
-                      <p>Mathematics</p>
-                      <p>A1</p>
+                      <div className={styles.docStyle}>
+                        <FileIcon />
+                        <p>{item?.certificateUrl}</p>
+                        {/* <p>{item.size}</p> */}
+                      </div>
+
+                      <hr />
                     </div>
-                    <div>
-                      <p>English</p>
-                      <p>B2</p>
-                    </div>
-                    <div>
-                      <p>Accounting</p>
-                      <p>C5</p>
-                    </div>
-                    <div>
-                      <p>Civic Education</p>
-                      <p>A1</p>
-                    </div>
-                    <div>
-                      <p>Vocational Studies</p>
-                      <p>A1</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
+
+        {user.programType?.toLowerCase()?.includes("bsc") && (
+          <section className={styles.reviewContainer}>
+            <div>
+              <div>
+                <h5>2.</h5>
+                <h5>Qualification</h5>
+              </div>
+
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
+
+                <div className={styles.textWrapper}>
+                  {qualificationData &&
+                    qualificationData?.map((item) => (
+                      <div key={item?.id} className={styles.institutionReview}>
+                        <div>
+                          <p>Qualification Type:</p>
+                          <p>{item?.qualificationType}</p>
+                        </div>
+
+                        <div>
+                          <p>Exam Number:</p>
+                          <p>{item?.examNumber}</p>
+                        </div>
+
+                        <div className={styles.qualification}>
+                          <p>O'level Result:</p>
+                          <div className={styles.subject}>
+                            {item?.subjects?.map((subject) => (
+                              <div>
+                                <div>
+                                  <p>{subject?.subject}</p>
+                                  <p>{subject?.grade}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={styles.docStyle}>
+                          <FileIcon />
+                          <p>{item?.certificateiUrl}</p>
+                          {/* <p>{item.size}</p> */}
+                        </div>
+
+                        <hr />
+                      </div>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className={styles.reviewContainer}>
           <div>
@@ -301,40 +383,43 @@ const Review: FC<ComponentProps> = ({ onPrevClick }) => {
           </div>
         </section>
 
-        <section className={styles.reviewContainer}>
-          <div>
-            <div>
-              <h5>4.</h5>
-              <h5>Document Upload</h5>
-            </div>
-
+        {Object.keys(nyscUploadData)?.length > 0 && (
+          <section className={styles.reviewContainer}>
             <div>
               <div>
-                <Divider className={styles.divider} type="vertical" />
-                <Divider
-                  className={styles.dashedDivider}
-                  type="vertical"
-                  dashed
-                />
+                <h5>4.</h5>
+                <h5>Document Upload</h5>
               </div>
 
-              <div className={styles.textWrapper}>
-                <div className={styles.docStyle}>
-                  <p>NYSC Document</p>
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
+                  />
+                </div>
 
-                  <FileIcon />
+                <div className={styles.textWrapper}>
+                  <div className={styles.docStyle}>
+                    <p>NYSC Document</p>
 
-                  <p>{nyscUploadData?.nyscUrl}</p>
+                    <FileIcon />
+
+                    <p>{nyscUploadData?.nyscUrl}</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
 
       <OnboardingButtonGroup
-        onClick={onPrevClick}
+        onClick={handlePrevClick}
         onNextClick={handleProcessPayment}
+        onExit={handleExit}
         isLoading={processPaymentMutation?.isPending}
         isReview
       />

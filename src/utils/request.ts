@@ -89,6 +89,14 @@ export const deleteInstitution = async (id: number) => {
   )?.data as Response;
 };
 
+export const getQualificationByApplicantId = async (id: string) => {
+  return (
+    await api.get(
+      `/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`
+    )
+  )?.data as QualificationResponse;
+};
+
 export const getAllDisability = async () => {
   return (await api.get(`/Utilities/Utilities/GetAllDisability`))
     ?.data as DisabilityResponse;
@@ -148,6 +156,46 @@ export const getAllGender = async () => {
 };
 
 export const getPaymentHistoryByApplicantId = async (id: string) => {
-  return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))
+  return (await api.get(`/Payment/PaymentHistoryByApplicantId?Id=${id}`))?.data;
+};
+
+export const getAllProgramTypes = async () => {
+  return (await api.get("/Academics/GetAllProgramTypesAsync"))
+    ?.data as programTypeResponse;
+};
+
+export const getAllTitle = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllTitle"))
+    ?.data as TitleResponse;
+};
+
+export const getGrades = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllGrade"))
+    ?.data as GradeResponse;
+};
+
+export const getSubjects = async () => {
+  return (await api.get("/Utilities/Utilities/GetAllSubj"))
+    ?.data as SubjectResponse;
+};
+
+export const CreateUpdateSubject = async (payload: SubjectPayload) => {
+  return (await api.post("/Utilities/Utilities/CreateUpdateSubject", payload))
     ?.data;
+};
+
+export const getSubjectsByApplicantId = async (id: string) => {
+  return (
+    await api.get(`/Utilities/Utilities/GetSubjectByApplicantId?id=${id}`)
+  )?.data as SubjectByApplicantResponse;
+};
+
+export const deleteSubjectByApplicantId = async (
+  payload: DeleteSubjectPayload
+) => {
+  return (
+    await api.delete(
+      `/Utilities/Utilities/DeleteSubjectbyApplicantId?applicantId=${payload.applicantId}&Id=${payload.id}`
+    )
+  )?.data;
 };

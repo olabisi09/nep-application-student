@@ -264,3 +264,10 @@ max-height: 298px;
 .management h3, .history h3{
   text-align: center;
 }
+
+.loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-block-start: 4rem;
+}

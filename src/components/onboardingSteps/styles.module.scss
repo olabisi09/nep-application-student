@@ -6,7 +6,7 @@
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr;
-    row-gap: 0;
+    // row-gap: 0;
   }
 }
 
@@ -38,6 +38,10 @@
     font-size: 1.8rem;
   }
 } 
+
+.btn {
+  margin-block-start: 3rem;
+}
 
 .docSection {
   gap: 2rem;
@@ -259,6 +263,10 @@
   flex-direction: column;
   gap: 2rem;
   font-size: 1.4rem;
+
+  & > div:nth-child(2) {
+    width: 30%;
+  }
 }
 
 .institutionReview {
@@ -270,6 +278,12 @@
     display: flex;
     gap: 0.5rem;
   }
+}
+
+.formWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
 }
 
 .result {
@@ -287,6 +301,22 @@
 .result > div > div {
   display: flex;
   justify-content: space-between;
+}
+
+.qualification {
+  display: flex;
+  // gap: 5rem;
+}
+
+.subject {
+  display: flex;
+  flex-direction: column;
+  margin-inline-start: 1rem;
+}
+
+.subject > div > div {
+  display: flex;
+  gap: 2rem;
 }
 
 .docStyle {
@@ -338,4 +368,9 @@
 
 .buttonSize {
   width: 25%;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
 }

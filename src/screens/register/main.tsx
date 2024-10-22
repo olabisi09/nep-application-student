@@ -1,10 +1,11 @@
+import { App } from "antd";
 import { Form, Formik, FormikValues } from "formik";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useMutation, useQueries } from "@tanstack/react-query";
+import * as Yup from "yup";
+
 import { Button, Card, Input, Select } from "../../custom";
 import styles from "./styles.module.scss";
-import { Link, useNavigate } from "react-router-dom";
-import { App, Spin } from "antd";
-import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
-import * as Yup from "yup";
 import {
   getAllApplicationBatch,
   getAllModeOfStudy,
@@ -13,20 +14,19 @@ import {
 } from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
+import { getAllProgramTypes } from "../../utils/request";
 
 const Register = () => {
   const { notification } = App.useApp();
   const navigate = useNavigate();
+  const { programTypeId, departmentId } = useParams();
 
   const registerMutation = useMutation({
     mutationKey: ["register"],
     mutationFn: registerUser,
   });
 
-  const handleRegister = async (
-    values: FormikValues
-    // resetForm: () => void
-  ) => {
+  const handleRegister = async (values: FormikValues) => {
     const payload: RegisterPayload = {
       email: values.email,
       firstName: values.firstName,
@@ -34,10 +34,12 @@ const Register = () => {
       phoneNumber: values.phone,
       password: values.password,
       confirmPassword: values.confirmPassword,
-      programId: values.selectProgram,
+      programId: Number(departmentId),
       modeOfStudyId: values.selectModeOfStudy,
       applicationBatchId: values.selectApplication,
+      programTypeId: Number(programTypeId),
     };
+
     try {
       await registerMutation.mutateAsync(payload, {
         onSuccess: (data) => {
@@ -58,7 +60,7 @@ const Register = () => {
     }
   };
 
-  const quaries = useQueries({
+  const queries = useQueries({
     queries: [
       {
         queryKey: ["get-application-batch"],
@@ -76,18 +78,38 @@ const Register = () => {
         queryFn: getAllPrograms,
         retry: 1,
       },
+      {
+        queryKey: ["get-programsTypes"],
+        queryFn: getAllProgramTypes,
+        retry: 1,
+      },
     ],
   });
 
-  const applicationBatchDataQuery = quaries[0];
-  const modeOfStudyDataQuery = quaries[1];
-  const programDataQuery = quaries[2];
+  const applicationBatchDataQuery = queries[0];
+  const modeOfStudyDataQuery = queries[1];
+  const programDataQuery = queries[2];
+  const programTypeQuery = queries[3];
 
   const applicationBatchData = applicationBatchDataQuery?.data?.data ?? [];
-
   const modeOfStudyData = modeOfStudyDataQuery?.data?.data ?? [];
-
   const programData = programDataQuery?.data?.data ?? [];
+
+  const programTypeData = programTypeQuery?.data?.data ?? [];
+
+  // const programTypeOptions = programTypeData?.map((item) => (
+  //   <option key={item?.id} value={item.id}>
+  //     {item.name}
+  //   </option>
+  // ));
+
+  const findProgramType = programTypeData?.find(
+    (item) => item?.id === Number(programTypeId)
+  );
+
+  const findDepartment = programData?.find(
+    (item) => item?.id === Number(departmentId)
+  );
 
   const applicationBatchOptions = applicationBatchData?.map((item) => (
     <option key={item?.id} value={item.id}>
@@ -101,11 +123,11 @@ const Register = () => {
     </option>
   ));
 
-  const programOptions = programData?.map((item) => (
-    <option key={item?.id} value={item?.id}>
-      {item?.name}
-    </option>
-  ));
+  // const programOptions = programData?.map((item) => (
+  //   <option key={item?.id} value={item?.id}>
+  //     {item?.name}
+  //   </option>
+  // ));
 
   const validationSchema = Yup.object().shape({
     email: validator.email,
@@ -117,7 +139,12 @@ const Register = () => {
     selectProgram: validator.selectProgram,
     selectModeOfStudy: validator.selectModeOfStudy,
     selectApplication: validator.selectApplication,
+    programType: validator.selectProgramType,
   });
+
+  const handleBackNavigation = () => {
+    navigate(-1);
+  };
 
   return (
     <section className={styles.container}>
@@ -141,13 +168,15 @@ const Register = () => {
                     confirmPassword: "",
                     selectApplication: "",
                     selectModeOfStudy: "",
-                    selectProgram: "",
+                    selectProgram: findDepartment?.name ?? "",
+                    programType: findProgramType?.name ?? "",
                   }}
                   onSubmit={(values, resetForm) => {
                     handleRegister(values);
                   }}
                   enableReinitialize={true}
-                  validationSchema={validationSchema}>
+                  validationSchema={validationSchema}
+                >
                   {({ handleChange }) => {
                     return (
                       <Form>
@@ -183,22 +212,49 @@ const Register = () => {
                             onChange={handleChange}
                           />
 
-                          <Select
+                          {/* <Select
+                            name="programType"
+                            placeholder="Select Program Type"
+                            label="Select Program Type:"
+                            options={programTypeOptions}
+                            onChange={handleChange}
+                          /> */}
+
+                          <Input
+                            name="programType"
+                            label="Program Type"
+                            readOnly
+                            disabled
+                          />
+                          <Input
+                            name="selectProgram"
+                            label="Department"
+                            readOnly
+                            disabled
+                          />
+
+                          {/* <Select
                             label="Select Program:"
                             name="selectProgram"
                             placeholder="Select Program"
                             options={programOptions}
                             onChange={handleChange}
-                          />
+                          /> */}
                         </div>
 
                         <div>
-                          <div>
+                          <div className={styles.buttonGroup}>
                             <Button
                               type="submit"
-                              text="SIGN-UP"
+                              text="REGISTER"
                               disabled={registerMutation.isPending}
                               isLoading={registerMutation?.isPending}
+                            />
+
+                            <Button
+                              type="button"
+                              text="BACK"
+                              onClick={handleBackNavigation}
                             />
                           </div>
                         </div>
@@ -211,9 +267,6 @@ const Register = () => {
           </div>
 
           <div className={styles.footer}>
-            <Link to="">
-              <p>Forgot Password?</p>
-            </Link>
             <Link to={routes.auth.login}>
               <p>Already have an account? Login</p>
             </Link>
