@@ -8,47 +8,58 @@ import { ReactComponent as BulbIcon } from "../../assets/bulb.svg";
 import { ReactComponent as NextIcon } from "../../assets/next.svg";
 import { ReactComponent as PreviousIcon } from "../../assets/previous.svg";
 import { useQueries } from "@tanstack/react-query";
-import { getAllAboutUs, getAllHistory, getAllManagement } from "../../requests/aboutUs";
+import {
+  getAllAboutUs,
+  getAllHistory,
+  getAllManagement,
+  SchoolMgt,
+  History,
+} from "../../requests/aboutUs";
 import DOMPurify from "dompurify";
 
 const AboutUs = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const queries = useQueries({
-    queries: [
-      {
-        queryKey: ["get-about-us"],
-        queryFn: getAllAboutUs,
-      },
-      {
-        queryKey: ["get-history"],
-        queryFn: getAllHistory,
-      },
-      {
-        queryKey: ["get-management"],
-        queryFn: getAllManagement,
-      },
-    ],
-  });
+  const [getAllAboutUsQuery, getAllHistoryQuery, getAllManagementQuery] =
+    useQueries({
+      queries: [
+        {
+          queryKey: ["get-about-us"],
+          queryFn: getAllAboutUs,
+        },
+        {
+          queryKey: ["get-history"],
+          queryFn: getAllHistory,
+        },
+        {
+          queryKey: ["get-management"],
+          queryFn: getAllManagement,
+        },
+      ],
+    });
 
-  const getAllAboutUsQuery = queries[0];
-  const getAllHistoryQuery = queries[1];
-  const getAllManagementQuery = queries[2];
-
-  const aboutUsData = getAllAboutUsQuery?.data?.data;
-  const historyData = getAllHistoryQuery?.data?.data;
-  const managementData = getAllManagementQuery?.data?.data;
+  const aboutUsData = getAllAboutUsQuery?.data?.data as AboutUs[];
+  const historyData = getAllHistoryQuery?.data?.data as History[];
+  const managementData = getAllManagementQuery?.data?.data as SchoolMgt[];
 
   const handlePrevClick = () => {
     managementData &&
-    setCurrentIndex((prevIndex) => (prevIndex < 0 ? prevIndex - 1 : managementData.length - 3));
+      setCurrentIndex((prevIndex) =>
+        prevIndex < 0 ? prevIndex - 1 : managementData.length - 3
+      );
   };
 
   const handleNextClick = () => {
-   managementData && setCurrentIndex((prevIndex) => (prevIndex < managementData.length - 3 ? prevIndex + 1 : 0));
+    managementData &&
+      setCurrentIndex((prevIndex) =>
+        prevIndex < managementData.length - 3 ? prevIndex + 1 : 0
+      );
   };
 
-  const displayItems = managementData && managementData.length < 3 ? managementData : managementData?.slice(currentIndex, currentIndex + 3);
+  const displayItems =
+    managementData && managementData.length < 3
+      ? managementData
+      : managementData?.slice(currentIndex, currentIndex + 3);
 
   return (
     <div>
@@ -66,12 +77,20 @@ const AboutUs = () => {
                     <Card className={styles.cardStyle}>
                       <div className={styles.cardChildren}>
                         <h3>{item?.title}</h3>
-                        <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.description) }}></p>
+                        <p
+                          dangerouslySetInnerHTML={{
+                            __html: DOMPurify.sanitize(item.description),
+                          }}
+                        ></p>
                       </div>
                     </Card>
 
                     <IconLabel>
-                      <img src={item?.imageUrl} alt="about-us" className="logos" />
+                      <img
+                        src={item?.imageUrl}
+                        alt="about-us"
+                        className="logos"
+                      />
                       {/* <TargetIcon /> */}
                     </IconLabel>
                   </div>
@@ -132,7 +151,11 @@ const AboutUs = () => {
             item?.activeStatus === true && (
               <section className={styles.history} key={item?.id}>
                 <div>
-                  <img src={item?.imageUrl} alt="history" className={styles.historyImg} />
+                  <img
+                    src={item?.imageUrl}
+                    alt="history"
+                    className={styles.historyImg}
+                  />
                 </div>
 
                 <div>
@@ -143,7 +166,11 @@ const AboutUs = () => {
                     </div>
                   </div>
 
-                  <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.description) }}></p>
+                  <p
+                    dangerouslySetInnerHTML={{
+                      __html: DOMPurify.sanitize(item.description),
+                    }}
+                  ></p>
                 </div>
               </section>
             )
@@ -166,11 +193,15 @@ const AboutUs = () => {
             </div>
           )}
 
-          {displayItems &&  displayItems.map((item, index) => (
-            <div key={index}>
-              <Card className={styles.managementCard}>
+          {displayItems &&
+            displayItems.map((item, index) => (
+              <Card key={index} className={styles.managementCard}>
                 <div>
-                  <img src={item.imageUrl} alt="management" className={styles.managementImg}/>
+                  <img
+                    src={item.imageUrl}
+                    alt="management"
+                    className={styles.managementImg}
+                  />
 
                   <div>
                     <h4>{item.title}</h4>
@@ -178,8 +209,7 @@ const AboutUs = () => {
                   </div>
                 </div>
               </Card>
-            </div>
-          ))}
+            ))}
 
           {managementData && managementData?.length > 3 && (
             <div className={styles.nextButton} onClick={handleNextClick}>
