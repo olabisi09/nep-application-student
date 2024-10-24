@@ -31,7 +31,11 @@ const QualificationForm: FC<ComponentProps> = ({
   onSubmit,
 }) => {
   const { notification } = App.useApp();
-  const [subjects, setSubjects] = useState<FormSubject[]>([]);
+  const [subjects, setSubjects] = useState<FormSubject[]>(
+    Array.from(qualification?.subjects!, (subject, index) => {
+      return { subject: subject.subject, grade: subject.grade };
+    }) || []
+  );
   const [isEditingSubject, setIsEditingSubject] = useState(false);
   const [subjectToEdit, setSubjectToEdit] = useState<FormSubject>({
     subject: "",
@@ -69,24 +73,14 @@ const QualificationForm: FC<ComponentProps> = ({
     !!str ? str.slice(str.lastIndexOf("/") + 1) : str;
 
   const qualSubjects = qualification?.subjects as Subject[];
-  const updatedArray = qualSubjects?.map((item) => {
-    return {
-      subject: item.subject,
-      grade: item.grade,
-    } as FormSubject;
-  });
 
   useEffect(() => {
     setImageUrl(certificateUrl ?? "");
   }, [certificateUrl]);
 
-  useEffect(() => {
-    setSubjects(updatedArray);
-  }, [updatedArray]);
-
-  const handleRemoveImageUrl = () => {
-    setImageUrl("");
-  };
+  // const handleRemoveImageUrl = () => {
+  //   setImageUrl("");
+  // };
 
   const columns = [
     {
@@ -240,7 +234,7 @@ const QualificationForm: FC<ComponentProps> = ({
     initialValues: {
       qualificationType: qualification?.qualificationType ?? "",
       examNumber: qualification?.examNumber ?? "",
-      //subjects: qualification?.subjects?? [],
+      subjects: [],
       certificateUrl: imageUrl,
       subject: "",
       grade: "",
@@ -280,6 +274,15 @@ const QualificationForm: FC<ComponentProps> = ({
   return (
     <FormikProvider value={formik}>
       <Form>
+        {qualSubjects?.length > 0 && (
+          <Table
+            dataSource={qualSubjects}
+            columns={columns}
+            pagination={false}
+            rowKey={(record) => record.id}
+          />
+        )}
+        <br />
         <div className={styles.formWrapper}>
           <Input
             name="qualificationType"

@@ -20,6 +20,11 @@ interface QualificationResponse {
   data: Qualification;
 }
 
+interface FormSubject {
+  subject: string;
+  grade: string;
+}
+
 const documentName = (str: string) =>
   !!str ? str.slice(str.lastIndexOf("/") + 1) : str;
 
@@ -60,11 +65,11 @@ const QualificationView = () => {
       payload.append("ApplicantId", user?.applicantId);
       payload.append("QualificationType", values.qualificationType);
       payload.append("ExamNumber", values.examNumber);
-      if (values.certificate) {
+      if (values.certificateUrl) {
         payload.append("Certificate", values.certificate);
       }
       payload.append("CertificateiUrl", "");
-      values.subjects?.forEach((subject: Subject, index: number) => {
+      values.subjects?.forEach((subject: FormSubject, index: number) => {
         payload.append(`Subjects[${index}].subject`, subject.subject);
         payload.append(`Subjects[${index}].grade`, subject.grade);
         payload.append(`Subjects[${index}].activeStatus`, "true");
