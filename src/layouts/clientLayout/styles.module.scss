@@ -5,7 +5,7 @@
 }
 
 @mixin space-between {
-	display: flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
 }
@@ -16,14 +16,18 @@
   flex-direction: column;
 }
 
-.header { 
+.header {
   display: flex;
   align-items: center;
   // justify-content: space-between;
   padding-inline: 3rem;
   padding-block-start: 2.375rem;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   gap: 5rem;
+
+  @media (max-width: 1024px) {
+    justify-content: space-between;
+  }
 }
 
 .links {
@@ -32,8 +36,7 @@
   flex: 1;
   gap: 4rem;
   align-items: center;
-  gap: 4.688rem;
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   font-weight: 700;
   font-size: 1.5rem;
 
@@ -49,6 +52,25 @@
 
   @media (max-width: 1024px) {
     display: none;
+  }
+}
+
+.sideLink {
+  @extend .links;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-start;
+
+  @media (max-width: 1024px) {
+    display: flex;
+  }
+}
+
+.menu {
+  display: none;
+
+  @media (max-width: 1024px) {
+    display: block;
   }
 }
 
@@ -101,9 +123,8 @@
 
   & .smallGap {
     display: flex;
-  align-items: center;
-	gap: 0.938rem;
-
+    align-items: center;
+    gap: 0.938rem;
   }
   @media (max-width: 768px) {
     & .smallGap {
@@ -126,7 +147,7 @@
 
   & ul {
     list-style-position: inside;
-    font-family: 'Questrial', sans-serif;
+    font-family: "Questrial", sans-serif;
     font-size: var(--font-bigger);
   }
 

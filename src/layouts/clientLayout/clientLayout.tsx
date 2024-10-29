@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
+import { ReactComponent as MenuIcon } from "../../assets/menu.svg";
 // import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";
 import { ReactComponent as Phone } from "../../assets/phone.svg";
@@ -12,9 +13,20 @@ import styles from "./styles.module.scss";
 import { Fragment } from "react/jsx-runtime";
 import classNames from "classnames";
 import { routes } from "../../routes";
+import { Drawer } from "antd";
+import { useState } from "react";
 
 const ClientLayout = () => {
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const showDrawer = () => {
+    setOpen((prevState) => !prevState);
+  };
+
+  const onClose = () => {
+    setOpen((prevState) => !prevState);
+  };
 
   const handleNavigation = (route: string) => {
     navigate(route);
@@ -103,7 +115,83 @@ const ClientLayout = () => {
             <Magnifier />
             <input type="text" placeholder="Type here..." />
           </div> */}
+
+          <MenuIcon className={styles.menu} onClick={showDrawer} />
         </nav>
+
+        <Drawer onClose={onClose} open={open}>
+          <ul className={styles.sideLink}>
+            <li onClick={onClose}>
+              <NavLink to={"/admission"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Admission</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+
+            <li onClick={onClose}>
+              <NavLink to={"/student-life"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Student Life</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+
+            <li onClick={onClose}>
+              <NavLink to={"/about-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>About Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+
+            <li onClick={onClose}>
+              <NavLink to={"/contact-us"}>
+                {({ isActive }) => (
+                  <>
+                    <span>Contact Us</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+
+            <li onClick={onClose}>
+              <NavLink to={routes.auth.login}>
+                {({ isActive }) => (
+                  <>
+                    <span>Login</span>
+                    {isActive ? (
+                      <span className={styles.linkLine}></span>
+                    ) : null}
+                    <span className={styles.linkHover}></span>
+                  </>
+                )}
+              </NavLink>
+            </li>
+          </ul>
+        </Drawer>
 
         <nav className={styles.contact}>
           <section className={styles.smallGap}>
@@ -141,10 +229,13 @@ const ClientLayout = () => {
               <ul>
                 {link.links.map((l) => (
                   <li key={l.path}>
-                    <Link to={'#'} onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigation(l.path)
-                      }}>
+                    <Link
+                      to={"#"}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigation(l.path);
+                      }}
+                    >
                       {l.title}
                     </Link>
                   </li>

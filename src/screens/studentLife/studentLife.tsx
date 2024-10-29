@@ -349,7 +349,7 @@ const StudentLife = () => {
 
           <div>
             {summary.map((item, index) => (
-              <div key={index} onClick={item.action}>
+              <div className={styles.summary} key={index} onClick={item.action}>
                 <p>{item.name}</p>
                 {index < summary.length - 1 && <hr />}
               </div>

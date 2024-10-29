@@ -89,6 +89,11 @@
   }
 }
 
+.summary {
+  cursor: pointer;
+}
+
+//Overview
 .overview {
   display: flex;
   flex-direction: column;
@@ -111,6 +116,16 @@
   & h3 {
     text-align: left;
     font-weight: 800;
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
@@ -163,7 +178,8 @@
   padding: 2rem;
 
   @media screen and (min-width: 1024px) {
-    padding-inline-start: 5rem;
+    padding-inline: 5rem;
+    padding-block-start: 3rem;
   }
 
   p {
@@ -174,6 +190,16 @@
   h3 {
     text-align: center;
     font-weight: 800;
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
@@ -276,17 +302,19 @@
 .fitness {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 1rem;
   padding: 2rem;
 
   @media screen and (min-width: 1024px) {
-    padding: 5rem;
+    padding-inline: 5rem;
+    gap: 3rem;
   }
 
   & h3 {
     text-align: center;
     font-weight: 800;
   }
+
 
   & h5 {
     font-weight: 800;
@@ -295,6 +323,16 @@
   & p {
     margin-block-start: 0;
     font-size: 1.4rem;
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
@@ -338,18 +376,29 @@
 //section 5
 .support {
   padding-inline: 2rem;
- 
+
   & h3 {
     text-align: center;
   }
 
   @media screen and (min-width: 1024px) {
     padding-inline: 5rem;
+    padding-block-start: 3rem;
   }
 
   p {
     font-size: 1.4rem;
     color: var(--color-black);
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
@@ -371,8 +420,8 @@
 
 //section six
 .activities {
-
-  // padding-inline: 2rem;
+  padding-inline: 2rem;
+  padding-block-start: 2rem;
   padding-block-end: 3rem;
 
   & h3 {
@@ -386,6 +435,16 @@
   p {
     font-size: 1.4rem;
     color: var(--color-black);
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
@@ -426,16 +485,22 @@
 
 //section six
 .eventSection {
-
   padding-inline: 2rem;
+  padding-block-end: 2rem;
 
   @media screen and (min-width: 768px) {
-    padding: 5rem;
+    padding-inline: 5rem;
   }
 
   h3 {
     text-align: center;
     font-weight: 800;
+  }
+
+  @media screen and (max-width: 767px) {
+    h3 {
+      font-size: 1.6rem;
+    }
   }
 }
 
@@ -461,6 +526,16 @@
   & p {
     margin-block-start: 0;
     font-size: 1.4rem;
+  }
+
+  @media screen and (max-width: 767px) {
+    h4 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
   }
 }
 
