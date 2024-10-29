@@ -163,7 +163,7 @@
   padding: 2rem;
 
   @media screen and (min-width: 1024px) {
-    padding: 5rem;
+    padding-inline-start: 5rem;
   }
 
   p {
@@ -249,7 +249,7 @@
   & > div {
     width: min-content;
     text-wrap: wrap;
-    flex: 1;  
+    flex: 1;
 
     & > p:nth-of-type(1) {
       font-size: 1rem;
@@ -337,14 +337,14 @@
 
 //section 5
 .support {
-  padding: 2rem;
-
+  padding-inline: 2rem;
+ 
   & h3 {
     text-align: center;
   }
 
   @media screen and (min-width: 1024px) {
-    padding: 5rem;
+    padding-inline: 5rem;
   }
 
   p {
@@ -371,7 +371,8 @@
 
 //section six
 .activities {
-  padding-inline: 2rem;
+
+  // padding-inline: 2rem;
   padding-block-end: 3rem;
 
   & h3 {
@@ -425,7 +426,8 @@
 
 //section six
 .eventSection {
-  padding: 2rem;
+
+  padding-inline: 2rem;
 
   @media screen and (min-width: 768px) {
     padding: 5rem;
