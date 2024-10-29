@@ -20,10 +20,20 @@ import {
   getSupportItemBySupportGuidanceId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
-import { useEffect, useState } from "react";
+import { RefObject, useEffect, useRef, useState } from "react";
 import { newsDates } from "../../utils/formatDate";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
 
 const StudentLife = () => {
+  const navigate = useNavigate();
+
+  const overViewSectionRef = useRef<HTMLDivElement | null>(null);
+  const campusExperienceSectionRef = useRef<HTMLDivElement | null>(null);
+  const fitnessAthleticsSectionRef = useRef<HTMLDivElement | null>(null);
+  const supportGuidanceSectionRef = useRef<HTMLDivElement | null>(null);
+  const StudentActivitiesSectionRef = useRef<HTMLDivElement | null>(null);
+
   const [studentLifeId, setStudentLifeId] = useState("");
   const [campusExperienceId, setCampusExperienceId] = useState("");
   const [supportGuidanceId, setSupportGuidanceId] = useState("");
@@ -220,6 +230,55 @@ const StudentLife = () => {
     setFitnessAthleticsId(fitnessId);
   }, [id, campusId, supportId, activityId, fitnessId]);
 
+  const scrollToOverview = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const scrollToTheCampusExperience = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const scrollToFitnessAthletics = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const scrollToSupportGuidance = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const scrollToStudentActivities = (ref: RefObject<HTMLDivElement>) => {
+    if (ref.current) {
+      ref.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const summary = [
+    { name: "Overview", action: () => scrollToOverview(overViewSectionRef) },
+    {
+      name: "The Campus Experience",
+      action: () => scrollToTheCampusExperience(campusExperienceSectionRef),
+    },
+    {
+      name: "Fitness & Athletics",
+      action: () => scrollToFitnessAthletics(fitnessAthleticsSectionRef),
+    },
+    {
+      name: "Support & Guidance",
+      action: () => scrollToSupportGuidance(supportGuidanceSectionRef),
+    },
+    {
+      name: "Student Activities",
+      action: () => scrollToStudentActivities(StudentActivitiesSectionRef),
+    },
+  ];
   return (
     <div className={styles.container}>
       <section className={styles.studentLife}>
@@ -234,15 +293,18 @@ const StudentLife = () => {
 
             <div>
               <div>
-                <Button text="Register" />
+                <Button
+                  text="Register"
+                  onClick={() => navigate(routes.auth.register)}
+                />
               </div>
             </div>
           </div>
 
           <div>
             {summary.map((item, index) => (
-              <div key={index}>
-                <p>{item}</p>
+              <div key={index} onClick={item.action}>
+                <p>{item.name}</p>
                 {index < summary.length - 1 && <hr />}
               </div>
             ))}
@@ -250,7 +312,7 @@ const StudentLife = () => {
         </div>
       </section>
 
-      <section className={styles.overview}>
+      <section className={styles.overview} ref={overViewSectionRef}>
         <div>
           <h3>{overviewToDisplay?.title}</h3>
           <div
@@ -276,7 +338,9 @@ const StudentLife = () => {
         </div>
       </section>
 
-      <section className={styles.campusExperience}>
+      <section
+        className={styles.campusExperience}
+        ref={campusExperienceSectionRef}>
         <div>
           <h3>{displayStudentActivity?.title}</h3>
           <div
@@ -312,7 +376,7 @@ const StudentLife = () => {
         </div>
       </section>
 
-      <section className={styles.fitness}>
+      <section className={styles.fitness} ref={fitnessAthleticsSectionRef}>
         <h3>{fitnessAthleticsToDisplay?.title}</h3>
         <div
           dangerouslySetInnerHTML={sanitizeHtml(
@@ -346,14 +410,13 @@ const StudentLife = () => {
         </div>
       </section>
 
-      <section className={styles.support}>
+      <section className={styles.support} ref={supportGuidanceSectionRef}>
         <div>
           <h3>{supportToDisplay?.title}</h3>
           <div
             dangerouslySetInnerHTML={sanitizeHtml(
               supportToDisplay?.description
-            )}
-          ></div>
+            )}></div>
         </div>
 
         <div>
@@ -373,7 +436,7 @@ const StudentLife = () => {
         </div>
       </section>
 
-      <section className={styles.activities}>
+      <section className={styles.activities} ref={StudentActivitiesSectionRef}>
         <h3>{studentActivityToDisplay?.title}</h3>
         <div
           dangerouslySetInnerHTML={sanitizeHtml(
@@ -427,11 +490,3 @@ const StudentLife = () => {
 };
 
 export default StudentLife;
-
-const summary = [
-  "Overview",
-  "The Campus Experience",
-  "Fitness & Athletics",
-  "Support & Guidance",
-  "Student Activities",
-];
