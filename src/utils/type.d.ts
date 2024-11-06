@@ -3,10 +3,13 @@ interface UserData {
   applicantId: string;
   isNewUser: any;
   programType: string;
+  programTypeId: number;
   firstName: string;
   lastName: string;
   email: string;
   phoneNo: string;
+  applicationName: string;
+  sessionId: number;
 }
 
 interface ForgotPasswordPayload {
@@ -88,4 +91,26 @@ interface SubjectByApplicant {
 interface DeleteSubjectPayload {
   id: number;
   applicantId: string;
+}
+
+interface DisplayTabResponse extends Response {
+  data: DisplayTab[];
+}
+
+interface DisplayTab {
+  id: number;
+  batchId: number;
+  tabId: number;
+  tabNumber: number;
+  tabName: string;
+  batchName: string;
+  sessionId: number;
+  sessionName: string;
+  isActive: boolean;
+}
+
+interface DisplayTabPayload {
+  sessionId: number;
+  batchName: string;
+  programType: number;
 }

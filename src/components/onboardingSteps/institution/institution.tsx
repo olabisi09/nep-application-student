@@ -2,7 +2,7 @@ import { ReactComponent as Trash } from "../../../assets/trash.svg";
 import { ReactComponent as Edit } from "../../../assets/pencil-paper.svg";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import styles from "../styles.module.scss";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
@@ -22,7 +22,7 @@ import OnboardingButtonGroup from "../onboardingButtonGroup";
 
 const Institution = () => {
   const user = useAtomValue(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeInstitutionId, setActiveInstitutionId] = useState(0);
@@ -204,7 +204,7 @@ const Institution = () => {
   };
 
   const handlePrevClick = () => {
-    pageIndex("1");
+    setPageIndex(pageIndex - 1);
   };
 
   const handleNextClick = () => {
@@ -214,7 +214,7 @@ const Institution = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      pageIndex("4");
+      setPageIndex(pageIndex + 1);
     }
   };
 

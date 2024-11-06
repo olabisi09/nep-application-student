@@ -9,7 +9,7 @@ import {
   getPaymentHistoryByApplicantId,
   queryProcessedPayment,
 } from "../../../utils/request";
-import { useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { userAtom } from "../../../utils/store";
 import styles from "../dashboardPage.module.scss";
 import statusStyles from "./style.module.scss";
@@ -17,7 +17,7 @@ import { formatFullDate, formattedTime } from "../../../utils/formatDate";
 
 const Payments = () => {
   const [showModal, setShowModal] = useState(false);
-  const [user, setUser] = useAtom(userAtom);
+  const user = useAtomValue(userAtom);
 
   const { notification } = App.useApp();
 
@@ -26,10 +26,6 @@ const Payments = () => {
 
   const PAYMENT_FAILED = "Failed";
   const PAYMENT_SUCCESSFUL = "Successful";
-
-  useEffect(() => {
-    setUser({ ...user, isNewUser: true });
-  }, [user, setUser]);
 
   const queries = useQueries({
     queries: [

@@ -30,6 +30,9 @@ const Sidebar = () => {
       lastName: "",
       email: "",
       phoneNo: "",
+      applicationName: "",
+      sessionId: 0,
+      programTypeId: 0,
     });
 
     navigate("/");

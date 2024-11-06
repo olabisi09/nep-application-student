@@ -1,4 +1,4 @@
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
@@ -19,7 +19,7 @@ import { getProgramType } from "../../../utils";
 
 const WorkHistory = () => {
   const user = useAtomValue(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
@@ -138,11 +138,13 @@ const WorkHistory = () => {
   };
 
   const handlePrevState = () => {
-    if (getProgramType(user.programType, "msc")) {
-      pageIndex("3");
-    } else {
-      pageIndex("2");
-    }
+    // if (getProgramType(user.programType, "msc")) {
+    //   pageIndex("3");
+    // } else {
+    //   pageIndex("2");
+    // }
+
+    setPageIndex(pageIndex - 1);
   };
 
   const handleNextClick = () => {
@@ -152,7 +154,7 @@ const WorkHistory = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      pageIndex("5");
+      setPageIndex(pageIndex + 1);
     }
   };
 

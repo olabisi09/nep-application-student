@@ -10,7 +10,7 @@ import {
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
@@ -21,7 +21,7 @@ import { routes } from "../../routes";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
   const [visible, setVisible] = useState(false);
 
   const { notification } = App.useApp();
@@ -107,7 +107,7 @@ const Review = () => {
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
 
   const handlePrevClick = () => {
-    pageIndex("4");
+    setPageIndex(pageIndex - 1);
   };
 
   const handleExit = useCallback(() => {
@@ -120,6 +120,9 @@ const Review = () => {
       lastName: "",
       email: "",
       phoneNo: "",
+      applicationName: "",
+      sessionId: 0,
+      programTypeId: 0,
     });
 
     navigate(routes.auth.landing);

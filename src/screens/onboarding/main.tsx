@@ -10,51 +10,80 @@ import {
 } from "../../components/onboardingSteps";
 import { useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
-import { getProgramType } from "../../utils";
+import { useQuery } from "@tanstack/react-query";
+import { getAllDisplayTab } from "../../utils/request";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
   const user = useAtomValue(userAtom);
-  
-  const steps = () => {
-    switch (Number(pageIndex)) {
-      case 1:
-        return <PersonalInfo onClose={() => {}} />;
-      case 2:
-        return <Qualification />;
-      case 3:
-        return <Institution />;
-      case 4:
-        return <WorkHistory />;
-      case 5:
-        return <Review />;
-      default:
-        return <PersonalInfo onClose={() => {}} />;
-    }
+
+  const tabParams = {
+    sessionId: user.sessionId,
+    batchName: user.applicationName,
+    programType: user.programTypeId,
   };
 
-  const stepperList = [
-    "Bio-data",
-    "Institution",
-    "Work History",
-    "Review",
-    "Payment",
-  ];
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["get-display-tab"],
+    queryFn: () => getAllDisplayTab(tabParams),
+  });
 
-  const updatedStepperList = stepperList?.map((item) =>
-    item === "Institution" && getProgramType(user.programType, "bsc")
-      ? "Qualification"
-      : item
-  );  
+  // Define a type for the allowed tab names
+  type TabNames =
+    | "Personal Information"
+    | "Work Experience"
+    | "Institution"
+    | "Qualification"
+    | "Review";
+
+  // Map each tab name to the corresponding component with type annotations
+  const tabComponents: Record<TabNames, JSX.Element> = {
+    "Personal Information": <PersonalInfo onClose={() => {}} />,
+    "Work Experience": <WorkHistory />,
+    Institution: <Institution />,
+    Qualification: <Qualification />,
+    Review: <Review />,
+  };
+
+  // Type guard to check if a value is a valid TabName
+  const isValidTabName = (tabName: string): tabName is TabNames => {
+    return tabName in tabComponents;
+  };
+
+  // Dynamically render component based on pageIndex and fetched data
+  const steps = () => {
+    if (isLoading) return <p>Loading...</p>;
+    if (isError) return <p>Error: {error.message}</p>;
+
+    const currentTab = data?.data.find(
+      (tab) => tab.tabNumber === Number(pageIndex)
+    );
+
+    if (currentTab && isValidTabName(currentTab.tabName.trim())) {
+      return tabComponents[currentTab.tabName.trim() as TabNames];
+    }
+    return <PersonalInfo onClose={() => {}} />;
+  };
+
+  const displaySteps =
+    data?.data?.map((item) => {
+      return item?.tabName;
+    }) ?? [];
 
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>
         <Logo />
       </nav>
+
       <hr className={styles.divider} />
       <br />
-      <Stepper titles={updatedStepperList} noOfSteps={5} currentStep={Number(pageIndex)} />
+
+      <Stepper
+        titles={displaySteps}
+        noOfSteps={displaySteps?.length}
+        currentStep={Number(pageIndex)}
+      />
       <br />
 
       <div className={styles.card}>

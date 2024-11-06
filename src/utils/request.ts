@@ -199,3 +199,11 @@ export const deleteSubjectByApplicantId = async (
     )
   )?.data;
 };
+
+export const getAllDisplayTab = async (params: DisplayTabPayload) => {
+  return (
+    await api.get(
+      `/Utilities/Utilities/GetAllTabDisplaybysessionId?id=${params.sessionId}&batchName=${params.batchName}&programType=${params.programType}`
+    )
+  )?.data as DisplayTabResponse;
+};

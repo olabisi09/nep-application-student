@@ -53,6 +53,9 @@ const Login = () => {
             lastName: data?.data?.lName,
             email: data?.data?.email,
             phoneNo: data?.data?.phoneNo,
+            applicationName: data?.data?.applicationName,
+            sessionId: data?.data?.sessionId,
+            programTypeId: data?.data?.programTypeId!
           });
 
           setTimeout(() => {

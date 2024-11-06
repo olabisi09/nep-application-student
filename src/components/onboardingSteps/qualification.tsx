@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Form, FormikProvider, FormikValues, useFormik } from "formik";
 import { App, Spin, Table } from "antd";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { mixed, object, string } from "yup";
 
@@ -29,7 +29,7 @@ const Qualification = () => {
   const { notification } = App.useApp();
 
   const user = useAtomValue(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectToEdit, setSubjectToEdit] = useState<Subject>({
@@ -319,7 +319,7 @@ const Qualification = () => {
   };
 
   const handlePrevClick = () => {
-    pageIndex("1");
+    setPageIndex(pageIndex - 1);
   };
 
   const handleNextClick = () => {
@@ -329,7 +329,7 @@ const Qualification = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      pageIndex("4");
+      setPageIndex(pageIndex + 1);
     }
   };
 

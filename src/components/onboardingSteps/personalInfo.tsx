@@ -62,7 +62,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const [user, setUser] = useAtom(userAtom);
   const resetUser = useResetAtom(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
   const navigate = useNavigate();
@@ -169,11 +169,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
           queryClient.refetchQueries({ queryKey: ["get-personal-info-id"] });
 
-          if (user.programType?.toLowerCase()?.includes("msc")) {
-            pageIndex("3");
-          } else {
-            pageIndex("2");
-          }
+          // if (user.programType?.toLowerCase()?.includes("msc")) {
+          //   setPageIndex("3");
+          // } else {
+          //   setPageIndex("2");
+          // }
 
           onClose();
         },
@@ -288,6 +288,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       lastName: "",
       email: "",
       phoneNo: "",
+      applicationName: '',
+      sessionId: 0,
+      programTypeId: 0,
     });
 
     resetUser();
@@ -301,10 +304,13 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         description: "Please completely fill the form to proceed",
       });
     }
-    else if (getProgramType(user.programType, "msc")) {
-      pageIndex("3");
-    } else {
-      pageIndex("2");
+    // else if (getProgramType(user.programType, "msc")) {
+    //   pageIndex("3");
+    // } 
+    else {
+      setPageIndex(pageIndex + 1);
+      console.log('entering');
+      
     }
   };
 
@@ -314,11 +320,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         <Spin size="large" />
       </div>
     );
-  }
+  };
 
   if (isPersonalInfoError) {
     return <div>{personalInfoError?.message}</div>;
-  }
+  };
 
   return (
     <>
@@ -406,7 +412,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           {({ handleChange, setFieldValue, values }) => {
             setCountryId(Number(values?.country));
             setStateId(Number(values?.stateOfOrigin));
-            console.log(values);
 
             return (
               <Form>
@@ -569,7 +574,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
                 {disabilityData?.find(
                   (item) => item?.id === Number(values.disability)
-                )?.name === "None" && (
+                )?.name !== "None" && (
                   <div className={styles.noGrid}>
                     <Input
                       type="textarea"

@@ -25,6 +25,7 @@ interface LoginData {
   fName: string;
   phoneNo: string;
   lName: string;
+  sessionId: number;
 }
 
 interface LoginPayload {
