@@ -17,7 +17,7 @@ import {
   getPersonalInfoByApplicantId,
   getStateByCountryId,
 } from "../../utils/request";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
@@ -26,7 +26,6 @@ import { validator } from "../../utils/validator";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { useResetAtom } from "jotai/utils";
-import { getProgramType } from "../../utils";
 
 interface ComponentProps {
   isEdit?: boolean;
@@ -288,7 +287,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       lastName: "",
       email: "",
       phoneNo: "",
-      applicationName: '',
+      applicationName: "",
       sessionId: 0,
       programTypeId: 0,
     });
@@ -304,13 +303,8 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         description: "Please completely fill the form to proceed",
       });
     }
-    // else if (getProgramType(user.programType, "msc")) {
-    //   pageIndex("3");
-    // } 
     else {
       setPageIndex(pageIndex + 1);
-      console.log('entering');
-      
     }
   };
 
@@ -320,11 +314,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         <Spin size="large" />
       </div>
     );
-  };
+  }
 
   if (isPersonalInfoError) {
     return <div>{personalInfoError?.message}</div>;
-  };
+  }
 
   return (
     <>
