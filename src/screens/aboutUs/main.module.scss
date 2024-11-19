@@ -206,6 +206,7 @@
 
   @media screen and (min-width: 768px) {
     flex-direction: row;
+    align-items: flex-start;
     margin-block: 4rem;
   }
 
@@ -226,7 +227,14 @@
   & p {
     font-size: 1.2rem;
   }
+
+  & > div {
+    width: 100%;
+    min-height: 40rem;
+  }
 }
+
+
 
 .managementCard > div > div {
   margin-inline: 1.5rem;
@@ -250,17 +258,18 @@
   }
 }
 
-.historyImg{
+.historyImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.managementImg{
-  max-width: 374px;
-max-height: 298px;
 
+.managementImg {
+  height: 29.8rem;
 }
-.management h3, .history h3{
+
+.management h3,
+.history h3 {
   text-align: center;
 }
 

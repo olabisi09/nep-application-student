@@ -116,7 +116,8 @@
 .tabs {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4rem;
+  // justify-content: space-between;
   
   @media (min-width: 1024px) {
     margin-inline: 5.625rem;
