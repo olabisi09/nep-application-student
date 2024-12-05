@@ -12,7 +12,7 @@ import { userAtom } from "../../utils/store";
 
 const LandingPage = () => {
   const user = useAtomValue(userAtom);
-   
+
   const navigate = useNavigate();
 
   const handleNavigation = (route: string) => {
@@ -20,14 +20,12 @@ const LandingPage = () => {
   };
 
   useEffect(() => {
-    if (!user || !user?.token) {
-      navigate(routes.auth.landing);
-    } else if (user?.isNewUser) {
-      navigate(routes.onboarding)
-    } else {
-      navigate(routes.dashboard.bioData)
+    if (user?.isNewUser) {
+      navigate(routes.onboarding);
+    } else if (user?.token) {
+      navigate(routes.dashboard.bioData);
     }
-  }, [user, navigate])
+  }, [navigate, user?.isNewUser, user?.token]);
 
   return (
     <section className={styles.container}>

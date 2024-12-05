@@ -2,13 +2,13 @@ import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { newsDates } from "../../utils/formatDate";
 import { getAllExplore } from "./request";
-import { RefObject, useRef } from "react";
+import { RefObject, useEffect, useRef } from "react";
 import { Spin } from "antd";
 import { routes } from "../../routes";
 
@@ -16,6 +16,16 @@ const Home = () => {
   const facultySectionRef = useRef<HTMLDivElement | null>(null);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.getElementById(location.hash.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
 
   const faqQuery = useQuery({
     queryKey: ["get-faq"],
@@ -109,7 +119,7 @@ const Home = () => {
 
   return (
     <div>
-      <section className={styles.hero}>
+      <section id="admission" className={styles.hero}>
         <h1>
           Leadership is not about being in charge. It's about taking care of
           those in your charge.

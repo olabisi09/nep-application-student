@@ -278,6 +278,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const handleBackNavigate = () => {
     localStorage.removeItem("student-info");
+    
     setUser({
       isNewUser: null,
       applicantId: "",

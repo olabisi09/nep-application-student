@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Card } from "../../custom";
 import styles from "./main.module.scss";
@@ -13,9 +13,21 @@ import {
 } from "../../requests/aboutUs";
 import DOMPurify from "dompurify";
 import { Spin } from "antd";
+import { useLocation } from "react-router-dom";
 
 const AboutUs = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.getElementById(location.hash.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
 
   const queries = useQueries({
     queries: [
@@ -44,7 +56,7 @@ const AboutUs = () => {
     isError: isAboutUsError,
     error: aboutUsError,
   } = getAllAboutUsQuery;
-
+  
   const aboutUsData = getAllAboutUsData?.data;
   const historyData = getAllHistoryQuery?.data?.data;
   const managementData = getAllManagementQuery?.data?.data;

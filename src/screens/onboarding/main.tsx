@@ -18,9 +18,9 @@ const Onboarding = () => {
   const user = useAtomValue(userAtom);
 
   const tabParams = {
-    sessionId: user.sessionId,
-    batchName: user.applicationName,
-    programType: user.programTypeId,
+    sessionId: user?.sessionId ?? '',
+    batchName: user?.applicationName ?? '',
+    programType: user?.programTypeId ?? '',
   };
 
   const { data, isLoading, isError, error } = useQuery({

@@ -246,24 +246,28 @@ const Review = () => {
                 </div>
 
                 <div className={styles.textWrapper}>
-                  {institutionData?.map((item) => (
+                  {institutionData?.map((item, index) => (
                     <div key={item?.id} className={styles.institutionReview}>
                       <div>
                         <p>Institution Attended:</p>
                         <p>{item?.institutionName}</p>
                       </div>
+
                       <div>
                         <p>Discipline:</p>
                         <p>{item?.discipline}</p>
                       </div>
+
                       <div>
                         <p>Year(start date):</p>
                         <p>{formatDate(item?.startDate)}</p>
                       </div>
+
                       <div>
                         <p>Year(end date):</p>
                         <p>{formatDate(item?.endDate)}</p>
                       </div>
+
                       <div>
                         <p>Grade:</p>
                         <p>{item?.cgpa}/5.0</p>
@@ -271,11 +275,17 @@ const Review = () => {
 
                       <div className={styles.docStyle}>
                         <FileIcon />
-                        <p>{item?.certificateUrl}</p>
-                        {/* <p>{item.size}</p> */}
+                        <a
+                          href={item?.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.certificateLink}
+                        >
+                          View Certificate
+                        </a>
                       </div>
 
-                      <hr />
+                      {index + 1 < institutionData?.length && <hr />}
                     </div>
                   ))}
                 </div>
@@ -304,7 +314,7 @@ const Review = () => {
 
                 <div className={styles.textWrapper}>
                   {qualificationData &&
-                    qualificationData?.map((item) => (
+                    qualificationData?.map((item, index) => (
                       <div key={item?.id} className={styles.institutionReview}>
                         <div>
                           <p>Qualification Type:</p>
@@ -318,6 +328,7 @@ const Review = () => {
 
                         <div className={styles.qualification}>
                           <p>O'level Result:</p>
+                          
                           <div className={styles.subject}>
                             {item?.subjects?.map((subject) => (
                               <div>
@@ -332,11 +343,18 @@ const Review = () => {
 
                         <div className={styles.docStyle}>
                           <FileIcon />
-                          <p>{item?.certificateiUrl}</p>
-                          {/* <p>{item.size}</p> */}
+
+                          <a
+                            href={item?.certificateiUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.certificateLink}
+                          >
+                            View Certificate
+                          </a>
                         </div>
 
-                        <hr />
+                        {index + 1 < qualificationData?.length && <hr />}
                       </div>
                     ))}
                 </div>
@@ -363,7 +381,7 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                {workHistoryData?.map((item) => (
+                {workHistoryData?.map((item, index) => (
                   <div key={item?.id} className={styles.institutionReview}>
                     <div>
                       <p>Company:</p>
@@ -379,6 +397,8 @@ const Review = () => {
                         item?.endDate
                       )}`}</p>
                     </div>
+
+                    {index + 1 < workHistoryData?.length && <hr />}
                   </div>
                 ))}
               </div>
@@ -410,7 +430,14 @@ const Review = () => {
 
                     <FileIcon />
 
-                    <p>{nyscUploadData?.nyscUrl}</p>
+                    <a
+                      href={nyscUploadData?.nyscUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.certificateLink}
+                    >
+                      View Certificate
+                    </a>
                   </div>
                 </div>
               </div>

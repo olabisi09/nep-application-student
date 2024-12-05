@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
 import { ReactComponent as Logo } from "../../assets/logo.svg";
 import { ReactComponent as MenuIcon } from "../../assets/menu.svg";
 // import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
@@ -17,7 +17,6 @@ import { Drawer } from "antd";
 import { useState } from "react";
 
 const ClientLayout = () => {
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
   const showDrawer = () => {
@@ -26,10 +25,6 @@ const ClientLayout = () => {
 
   const onClose = () => {
     setOpen((prevState) => !prevState);
-  };
-
-  const handleNavigation = (route: string) => {
-    navigate(route);
   };
 
   return (
@@ -230,11 +225,11 @@ const ClientLayout = () => {
                 {link.links.map((l) => (
                   <li key={l.path}>
                     <Link
-                      to={"#"}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigation(l.path);
-                      }}
+                      to={l.path}
+                      // onClick={(e) => {
+                      //   e.preventDefault();
+                      //   handleNavigation(l.path);
+                      // }}
                     >
                       {l.title}
                     </Link>
@@ -270,28 +265,30 @@ const footerLinks = [
     title: "Explore",
     links: [
       { title: "Home", path: "/" },
-      { title: "About", path: "/about-us" },
+      { title: "About", path: "/about-us#about-us" },
       // { title: "Academics", path: "/academics" },
       { title: "Admission", path: "/admission" },
-      { title: "Student Life", path: "/student-life" },
+      { title: "Student Life", path: "/student-life#student-life" },
     ],
   },
   {
     title: "Information For",
     links: [
       // { title: "How To Apply", path: "/how-to-apply" },
-      { title: "Student Activities", path: "/student-life" },
-      { title: "Support & Guidance", path: "/student-life" },
+      { title: "Campus Experience", path: "/student-life#campus-experience" },
+      { title: "Student Activities", path: "/student-life#student-activities" },
+      { title: "Support & Guidance", path: "/student-life#support-guidance" },
+      { title: "Fitness & Athletics", path: "/student-life#fitness-athletics" },
     ],
   },
   {
     title: "Student And Staff",
     links: [
-      { title: "Apply Now", path: "/admission" },
+      { title: "Apply Now", path: "/admission#admission" },
       // { title: "Student Portal", path: "/student-portal" },
       // { title: "Teachers", path: "/teachers" },
       // { title: "Alumni Club", path: "/alumni-club" },
-      { title: "Blog", path: "/student-life" },
+      { title: "Blog", path: "/student-life#student-life" },
     ],
   },
 ];
