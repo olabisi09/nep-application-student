@@ -11,7 +11,7 @@ const Dashboard = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["dashboard-status"],
-    queryFn: () => getDashboardStatus(user?.applicantId),
+    queryFn: () => getDashboardStatus(user?.applicantId ?? ''),
   });
 
   const dashboardData = data?.data ?? ({} as DashboardStatus);
@@ -46,7 +46,7 @@ const Dashboard = () => {
           </p>
         </div>
 
-        {user.programType?.toLowerCase()?.includes("msc") && (
+        {user && user.programType?.toLowerCase()?.includes("msc") && (
           <div className={styles.rectangle}>
             <p>Institution</p>
             <p className={displayStyle(dashboardData?.isInstitutionSubmitted)}>
@@ -55,7 +55,7 @@ const Dashboard = () => {
           </div>
         )}
 
-        {user.programType?.toLowerCase()?.includes("bsc") && (
+        {user && user?.programType?.toLowerCase()?.includes("bsc") && (
           <div className={styles.rectangle}>
             <p>Qualification</p>
             <p

@@ -139,7 +139,7 @@ const Qualification = () => {
     const payload = new FormData();
     try {
       payload.append("Id", currentId ? `${currentId}` : "0");
-      payload.append("ApplicantId", user?.applicantId);
+      payload.append("ApplicantId", user?.applicantId ?? '');
       payload.append("QualificationType", values.qualificationType);
       payload.append("ExamNumber", values.examNumber);
       if (values.certificate) {

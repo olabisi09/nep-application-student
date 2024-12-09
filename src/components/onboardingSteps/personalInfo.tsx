@@ -88,7 +88,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       },
       {
         queryKey: ["get-personal-info-id"],
-        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
       },
       { queryKey: ["get-all-gender"], queryFn: getAllGender },
       { queryKey: ["get-all-title"], queryFn: getAllTitle },
@@ -134,7 +134,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
     const formData = new FormData();
 
     formData.append("Id", personalInfoData?.id?.toString() ?? "0");
-    formData.append("ApplicantId", user?.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? "");
     formData.append("FName", values.firstName);
     formData.append("MNane", values.middleName);
     formData.append("LName", values.lastName);
@@ -278,23 +278,28 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const handleBackNavigate = () => {
     localStorage.removeItem("student-info");
-    
-    setUser({
-      isNewUser: null,
-      applicantId: "",
-      token: "",
-      programType: "",
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNo: "",
-      applicationName: "",
-      sessionId: 0,
-      programTypeId: 0,
-    });
+
+    // setUser({
+    //   isNewUser: null,
+    //   applicantId: "",
+    //   token: "",
+    //   programType: "",
+    //   firstName: "",
+    //   lastName: "",
+    //   email: "",
+    //   phoneNo: "",
+    //   applicationName: "",
+    //   sessionId: 0,
+    //   programTypeId: 0,
+    // });
+
+    setUser(undefined);
 
     resetUser();
-    navigate(routes.auth.login);
+
+    setTimeout(() => {
+      navigate(routes.auth.login);
+    }, 1000);
   };
 
   const handleNextNavigation = () => {
@@ -303,8 +308,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         message: "Error",
         description: "Please completely fill the form to proceed",
       });
-    }
-    else {
+    } else {
       setPageIndex(pageIndex + 1);
     }
   };

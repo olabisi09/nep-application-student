@@ -8,10 +8,7 @@ import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "../dashboardPage.module.scss";
 import { App, Modal, Spin, Table } from "antd";
-import { data } from "../payments/data";
-import FilterSelect from "../../../custom/filterSelect/filterSelect";
 import { useState } from "react";
-import AddWorkHistory from "./addWorkHistory";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -37,7 +34,7 @@ const WorkHistory = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["get-work-history"],
-    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ''),
   });
 
   const workHistoryData = data?.data ?? [];
@@ -54,7 +51,7 @@ const WorkHistory = () => {
     const formData = new FormData();
 
     formData.append("Id", "0");
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("CompanyName", values.company);
     formData.append("Position", values.position);
     formData.append("IsCurrentJob", String(values.currentJob));

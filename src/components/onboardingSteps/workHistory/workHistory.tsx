@@ -30,7 +30,7 @@ const WorkHistory = () => {
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["get-work-history"],
-    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ''),
   });
 
   const workHistoryData = useMemo(() => {
@@ -75,7 +75,7 @@ const WorkHistory = () => {
     const formData = new FormData();
 
     formData.append("Id", activeWorkHistoryId.toString());
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("CompanyName", values.company);
     formData.append("Position", values.position);
     formData.append("IsCurrentJob", String(values.currentJob));

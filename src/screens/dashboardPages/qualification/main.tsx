@@ -3,7 +3,7 @@ import { ReactComponent as Add } from "../../../assets/Plus Math.svg";
 import { ReactComponent as Delete } from "../../../assets/deleteIcon.svg";
 import { ReactComponent as View } from "../../../assets/view.svg";
 //import { ReactComponent as Print } from "../../../assets/Print.svg";
-import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+// import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "../dashboardPage.module.scss";
@@ -112,7 +112,7 @@ const Qualification = () => {
     const payload = new FormData();
     try {
       payload.append("Id", "0");
-      payload.append("ApplicantId", user?.applicantId);
+      payload.append("ApplicantId", user?.applicantId ?? '');
       payload.append("QualificationType", values.qualificationType);
       payload.append("ExamNumber", values.examNumber);
       if (values.certificate) {

@@ -1,5 +1,5 @@
 import Button from "../../../custom/button/button";
-import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+// import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Error } from "../../../assets/Error.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { App, Modal, Spin, Table } from "antd";
@@ -36,7 +36,7 @@ const Payments = () => {
       },
       {
         queryKey: ["get-payment-history"],
-        queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId),
+        queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId ?? ''),
       },
     ],
   });

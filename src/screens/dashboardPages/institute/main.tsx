@@ -3,7 +3,7 @@ import { ReactComponent as Add } from "../../../assets/Plus Math.svg";
 import { ReactComponent as Delete } from "../../../assets/deleteIcon.svg";
 import { ReactComponent as View } from "../../../assets/view.svg";
 import { ReactComponent as Cancel } from "../../../assets/cancel.svg";
-import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
+// import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import styles from "../dashboardPage.module.scss";
 import { App, Modal, Spin, Table } from "antd";
@@ -32,7 +32,7 @@ const Institute = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["get-institution"],
-    queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+    queryFn: () => getInstitutionByApplicantId(user?.applicantId ?? ''),
   });
 
   const createUpdateInstitutionMutation = useMutation({
@@ -47,7 +47,7 @@ const Institute = () => {
     const formData = new FormData();
 
     formData.append("Id", "0");
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("InstitutionName", values.institutionName);
     formData.append("Discipline", values.discipline);
     formData.append("CGPA", values.cgpa);

@@ -82,7 +82,7 @@ const Sidebar = () => {
           </span>
         </NavLink>
 
-        {user.programType?.toLowerCase()?.includes("msc") && (
+        {user && user?.programType?.toLowerCase()?.includes("msc") && (
           <NavLink
             className={({ isActive }) => (isActive ? styles.activeLink : "")}
             to={"/institute"}
@@ -97,7 +97,7 @@ const Sidebar = () => {
           </NavLink>
         )}
 
-        {user.programType?.toLowerCase()?.includes("bsc") && (
+        {user && user?.programType?.toLowerCase()?.includes("bsc") && (
           <NavLink
             className={({ isActive }) => (isActive ? styles.activeLink : "")}
             to={"/qualification"}

@@ -36,11 +36,11 @@ const Institution = () => {
     queries: [
       {
         queryKey: ["get-institution"],
-        queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId ?? ''),
       },
       {
         queryKey: ["get-nysc-upload"],
-        queryFn: () => getUploadNyscByApplicantId(user?.applicantId),
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId ?? ''),
       },
     ],
   });
@@ -108,7 +108,7 @@ const Institution = () => {
     const formData = new FormData();
 
     formData.append("Id", activeInstitutionId.toString());
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("InstitutionName", values.institutionName);
     formData.append("Discipline", values.discipline);
     formData.append("CGPA", values.cgpa);
@@ -163,7 +163,7 @@ const Institution = () => {
     const formData = new FormData();
 
     formData.append("Id", nyscUploadData?.id?.toString() ?? "0");
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     if (values.nyscUpload) {
       formData.append("Nysc", values.nyscUpload);
     }
