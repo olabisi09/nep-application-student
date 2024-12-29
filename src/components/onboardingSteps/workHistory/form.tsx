@@ -1,7 +1,7 @@
 import { Form, Formik } from "formik";
 import { Button, CheckBox, Input, Upload } from "../../../custom";
 import styles from "../styles.module.scss";
-import { FC, useEffect, useState } from "react";
+import React, { FC, useEffect, useState } from "react";
 import { ReactComponent as Image } from "../../../assets/image.svg";
 import { object } from "yup";
 import { validator } from "../../../utils/validator";
@@ -42,6 +42,12 @@ const WorkHistoryForm: FC<ComponentProps> = ({
     upload: validator.upload,
   });
 
+  useEffect(() => {
+    if (editIndex !== null) {
+      setIsCurrentJob(workHistory[editIndex]?.currentJob ?? false);
+    }
+  }, [editIndex, workHistory])
+
   return (
     <Formik<WorkHistory>
       initialValues={
@@ -62,7 +68,6 @@ const WorkHistoryForm: FC<ComponentProps> = ({
       }}
     >
       {({ setFieldValue, values }) => {
-        setIsCurrentJob(values.currentJob);
         return (
           <Form>
             <div>
@@ -77,6 +82,11 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                   name="currentJob"
                   label="Current Job"
                   isChecked={values.currentJob}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    const { checked } = e.target;
+                    setFieldValue("currentJob", checked);
+                    setIsCurrentJob(checked);
+                  }}
                 />
               </div>
             </div>

@@ -168,9 +168,11 @@ const Qualification = () => {
         },
       });
     } catch (error: any) {
+      console.log(error);
+      
       notification.error({
         message: "Error",
-        description: error?.message || error?.response?.data?.message,
+        description: error?.response?.data?.message,
       });
     }
   };
@@ -443,7 +445,9 @@ const Qualification = () => {
             <span>+</span>
             <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
           </button>
+
           <br />
+
           {subjects?.length > 0 && (
             <Table
               dataSource={subjects}
@@ -452,7 +456,9 @@ const Qualification = () => {
               rowKey={(record) => record?.subject}
             />
           )}
+
           <br />
+
           <Upload
             fileName={formik.values.certificate?.name}
             fileSize={formik.values.certificate?.size}
@@ -460,7 +466,9 @@ const Qualification = () => {
             name="certificate"
             label="Upload Certificate"
           />
+
           <br />
+
           <button
             onClick={handleSubmitForm}
             type="button"
@@ -489,6 +497,7 @@ const Qualification = () => {
           <OnboardingButtonGroup
             onClick={handlePrevClick}
             onNextClick={handleNextClick}
+            disabled={qualification?.length === 0}
           />
         </div>
       </Form>

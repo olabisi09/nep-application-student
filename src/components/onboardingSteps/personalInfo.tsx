@@ -3,7 +3,7 @@ import { ReactComponent as Upload } from "../../assets/upload.svg";
 import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import React, { FC, useRef, useState } from "react";
+import React, { FC, useEffect, useRef, useState } from "react";
 import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
@@ -304,6 +304,8 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const handleNextNavigation = () => {
     if (Object.keys(personalInfoData)?.length === 0) {
+      console.log("this");
+
       notification.error({
         message: "Error",
         description: "Please completely fill the form to proceed",
@@ -312,6 +314,16 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       setPageIndex(pageIndex + 1);
     }
   };
+
+  console.log(pageIndex);
+
+  useEffect(() => {
+    setCountryId(personalInfoData?.countryId ?? 0);
+  }, [personalInfoData?.countryId]);
+
+  useEffect(() => {
+    setStateId(personalInfoData?.stateOfOriginId ?? 0);
+  }, [personalInfoData?.stateOfOriginId]);
 
   if (isPersonalInfoLoading) {
     return (
@@ -409,9 +421,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           }}
         >
           {({ handleChange, setFieldValue, values }) => {
-            setCountryId(Number(values?.country));
-            setStateId(Number(values?.stateOfOrigin));
-
             return (
               <Form>
                 <section className={styles.grid}>
@@ -549,7 +558,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                     placeholder="Phone Number"
                     asterisk
                   />
+
                   <Input name="city" label="City" placeholder="City" asterisk />
+
                   <Input
                     name="zipCode"
                     label="Zip Code"

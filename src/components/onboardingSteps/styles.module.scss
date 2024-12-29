@@ -22,7 +22,8 @@
   padding-block: 2.125rem;
 }
 
-.section, .docSection {
+.section,
+.docSection {
   display: flex;
   flex-direction: column;
   gap: 0rem;
@@ -37,7 +38,19 @@
   & > p {
     font-size: 1.8rem;
   }
-} 
+
+  @media screen and (max-width: 767px) {
+    & > h2 {
+      font-size: 1.8rem;
+    }
+
+    & > p {
+      font-size: 1.6rem;
+    }
+
+    padding-inline: 4rem;
+  }
+}
 
 .btn {
   margin-block-start: 3rem;
@@ -48,7 +61,7 @@
 }
 
 .date {
-  color: #959AA4;
+  color: #959aa4;
 }
 
 .image {
