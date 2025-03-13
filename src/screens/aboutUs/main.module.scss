@@ -219,6 +219,7 @@
   padding: 0;
   box-shadow: 0px 6px 25px #ce993840;
   padding-block-end: 5rem;
+  width: 30rem;
 
   & img {
     width: 100%;
@@ -230,7 +231,7 @@
 
   & > div {
     width: 100%;
-    min-height: 40rem;
+    height: 45rem;
   }
 }
 

@@ -64,7 +64,7 @@ const Login = () => {
             } else {
               navigate(routes.dashboard.dashboard);
             }
-          }, 2000);
+          }, 1000);
           // resetForm();
         },
       });
@@ -102,7 +102,7 @@ const Login = () => {
                     handleLogin(values);
                   }}
                 >
-                  {(props) => {
+                  {() => {
                     return (
                       <Form>
                         <div className={styles.formStyle}>

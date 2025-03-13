@@ -102,7 +102,7 @@ const Review = () => {
 
   useEffect(() => {
     if (processPaymentMutation?.data?.paymentReference === undefined) return;
-    const redirectUrl = `https://payment.staging.cyberpay.ng/pay?reference=${paymentReference}`;
+    const redirectUrl = `http://checkout.staging.cyberpay.ng?reference=${paymentReference}`;
     window.location.replace(redirectUrl);
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
 

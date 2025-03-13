@@ -1,18 +1,22 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 
 import styles from "./style.module.scss";
 import { ReactComponent as LogoIcon } from "../../assets/logo.svg";
+import { routes } from "../../routes";
 
 const AuthLayout = () => {
+  const navigate = useNavigate();
+  const handleNavigation = () => navigate(routes.auth.landing);
+
   return (
     <section className={styles.container}>
       <header className={styles.header}>
         <div>
-          <div>
+          <div onClick={handleNavigation}>
             <LogoIcon height="70" />
-            <h4>
+            {/* <h4>
               KWARARAFA <br /> UNIVERSITY WUKARI
-            </h4>
+            </h4> */}
           </div>
         </div>
       </header>

@@ -108,6 +108,7 @@ const WorkHistoryForm: FC<ComponentProps> = ({
                 label="Start Date"
                 placeholder="Enter date"
               />
+              
               <Input
                 type="date"
                 name="endDate"

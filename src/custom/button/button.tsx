@@ -31,7 +31,7 @@ const Button: React.FC<ButtonProps> = ({
       disabled={disabled}
     >
       {iconBefore}
-      {isLoading ? <Spin size="small" className={styles.spinner} /> : text}
+      {isLoading ? <Spin size="small" /> : text}
     </button>
   );
 };
