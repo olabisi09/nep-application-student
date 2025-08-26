@@ -5,6 +5,7 @@ import { ReactComponent as PlusIcon } from "../../assets/plus_icon.svg";
 import { ReactComponent as UserIcon } from "../../assets/user_icon.svg";
 import { ReactComponent as WebIcon } from "../../assets/web_icon.svg";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import { routes } from "../../routes";
 import { useEffect } from "react";
 import { useAtomValue } from "jotai";
@@ -38,7 +39,11 @@ const LandingPage = () => {
 
             <div>
               {data.map((item, index) => (
-                <div key={index}>
+                <motion.div key={index} whileHover={{
+                  scale: 1.1,
+                  rotate: 2,
+                  boxShadow: "0px 4px 15px rgba(0, 0, 0, 0.2)"
+                }}>
                   <button
                     className={styles.buttonStyle}
                     onClick={() => handleNavigation(item?.route)}
@@ -48,7 +53,7 @@ const LandingPage = () => {
                       <p>{item.text}</p>
                     </div>
                   </button>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

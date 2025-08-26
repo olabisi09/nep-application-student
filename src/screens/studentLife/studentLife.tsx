@@ -1,4 +1,5 @@
 import { Image, Spin } from "antd";
+import { motion, useInView } from "framer-motion";
 import styles from "./styles.module.scss";
 import { Button, Card } from "../../custom";
 import { Accordion } from "../../components";
@@ -20,14 +21,18 @@ import {
   getSupportItemBySupportGuidanceId,
 } from "./request";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { newsDates } from "../../utils/formatDate";
 import { useLocation, useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
+import MotionBox from "../../custom/motionBox";
 
 const StudentLife = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const athleticRef = useRef(null);
+
+  const isInView = useInView(athleticRef, { once: true });
 
   useEffect(() => {
     if (location.hash) {
@@ -344,9 +349,14 @@ const StudentLife = () => {
           />
         </div>
 
-        <div>
-          <Image width="100%" height={480} src={overviewToDisplay?.imageUrl} />
-        </div>
+        <MotionBox>
+          <img
+            width="100%"
+            height={480}
+            src={overviewToDisplay?.imageUrl}
+            alt="overview"
+          />
+        </MotionBox>
       </section>
 
       <section className={styles.summary}>
@@ -413,19 +423,47 @@ const StudentLife = () => {
           ))}
         </div>
 
-        <div className={styles.athletics}>
+        <div className={styles.athletics} ref={athleticRef}>
           <div>
-            <div>
-              <img src={firstFitnessImage} alt="sport1" />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, type: "spring" }}
+            >
+              <motion.img
+                src={firstFitnessImage}
+                alt="sport1"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              />
+            </motion.div>
 
-            <div className={styles.centeredImage}>
-              <img src={secondFitnessImage} alt="sport2" />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, x: 100 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, type: "spring", delay: 0.2 }}
+              className={styles.centeredImage}
+            >
+              <motion.img
+                src={secondFitnessImage}
+                alt="sport2"
+                whileHover={{ scale: 1.1, rotate: -5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              />
+            </motion.div>
 
-            <div>
-              <img src={thirdFitnessImage} alt="sport3" />
-            </div>
+            <motion.div
+              initial={{ opacity: 0, x: -100 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, type: "spring", delay: 0.4 }}
+            >
+              <motion.img
+                src={thirdFitnessImage}
+                alt="sport3"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -476,14 +514,14 @@ const StudentLife = () => {
             />
           </div>
 
-          <div>
-            <Image
+          <MotionBox>
+            <img
               width="100%"
               height={400}
               src={studentActivityItemToDisplay?.imageUrl}
               alt="activities"
             />
-          </div>
+          </MotionBox>
         </div>
       </section>
 
@@ -495,14 +533,14 @@ const StudentLife = () => {
 
         <div className={styles.posts}>
           {newsAndEventData.map((item) => (
-            <div key={item.id}>
+            <MotionBox key={item.id}>
               <div className={styles.newsImg}>
                 <img src={item?.imageUrl} alt="" />
               </div>
               <h4>{item.title}</h4>
               <p>{newsDates(item)}</p>
               <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
-            </div>
+            </MotionBox>
           ))}
         </div>
       </section>

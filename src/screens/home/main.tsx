@@ -11,6 +11,9 @@ import { getAllExplore } from "./request";
 import { RefObject, useEffect, useRef } from "react";
 import { Spin } from "antd";
 import { routes } from "../../routes";
+import { motion } from "framer-motion";
+import WhyKwararafa from "./whyKwararafa";
+import MotionBox from "../../custom/motionBox";
 
 const Home = () => {
   const facultySectionRef = useRef<HTMLDivElement | null>(null);
@@ -87,15 +90,19 @@ const Home = () => {
   const programs = programQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as ProgramData[];
+
   const whys = whyQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as WhyUs[];
+
   const events = newsQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as Event[];
+
   const faqItems = faqItemQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as Faq[];
+
   const exploreData =
     exploreQuery?.data?.data?.filter((item) => item?.isActive === true) ?? [];
 
@@ -115,6 +122,7 @@ const Home = () => {
         <Spin size="large" />
       </div>
     );
+
   if (isExploreError) return <div>{exploreError?.message}</div>;
 
   return (
@@ -124,9 +132,17 @@ const Home = () => {
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button onClick={() => scrollToFaculty(facultySectionRef)}>
+
+        <motion.button
+          whileHover={{
+            scale: 1.1,
+          }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 300 }}
+          onClick={() => scrollToFaculty(facultySectionRef)}
+        >
           Apply Now
-        </button>
+        </motion.button>
       </section>
 
       <section ref={facultySectionRef} className={styles.programmes}>
@@ -186,24 +202,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className={styles.whySchool}>
-        <div className={styles.heading}>
-          <h2>Why Kwararafa University?</h2>
-          <span className="underline"></span>
-        </div>
-
-        <div className={styles.smallGap}>
-          {whys &&
-            whys?.length > 0 &&
-            whys?.map((item) => (
-              <div className={styles.why} key={item.id}>
-                <img src={item.iconUrl} alt="icon" className={styles.whyIcon} />
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-        </div>
-      </section>
+      <WhyKwararafa whys={whys} />
 
       <section className={styles.faq}>
         <div className={styles.faqHeading}>
@@ -256,14 +255,14 @@ const Home = () => {
         <div className={styles.posts}>
           {events &&
             events?.map((item) => (
-              <div key={item.id}>
+              <MotionBox key={item?.id}>
                 <div className={styles.newsImg}>
                   <img className={styles.image} src={item?.imageUrl} alt="" />
                 </div>
                 <h4>{item.title}</h4>
                 <p>{newsDates(item)}</p>
                 <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
-              </div>
+              </MotionBox>
             ))}
         </div>
       </section>
