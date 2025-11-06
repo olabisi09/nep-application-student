@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { ReactComponent as Logo } from "../../assets/logo.svg";
+import { ReactComponent as Logo } from "../../assets/James-Hope-University-Logo.svg";
 import { ReactComponent as MenuIcon } from "../../assets/menu.svg";
 // import { ReactComponent as Magnifier } from "../../assets/magnifier.svg";
 import { ReactComponent as Envelope } from "../../assets/envelope.svg";

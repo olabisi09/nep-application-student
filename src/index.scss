@@ -26,9 +26,12 @@ body {
   font-size: 62.5%;
   line-height: 1.875rem;
   background-color: #ffffff;
-  --color-primary: #43a749;
+  --color-primary: #800020;
   --color-light-green: #8dc467;
-  --color-secondary: #ce9938;
+  --color-secondary: #111;
+  --color-light-secondary: #ae152d;
+  --color-light-tertiary: #f597b0;
+  --color-light-quaternary: #F6F2F3;
   --color-white: #ffffff;
   --color-black: #000000;
 
@@ -93,6 +96,7 @@ h5 {
 button {
   cursor: pointer;
   font-family: "Questrial", sans-serif;
+  color: var(--color-white);
 }
 
 .btn-group {

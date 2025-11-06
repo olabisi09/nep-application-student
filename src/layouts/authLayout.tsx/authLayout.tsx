@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from "react-router-dom";
 
 import styles from "./style.module.scss";
-import { ReactComponent as LogoIcon } from "../../assets/logo.svg";
+import { ReactComponent as LogoIcon } from "../../assets/James-Hope-University-Logo.svg";
 import { routes } from "../../routes";
 
 const AuthLayout = () => {

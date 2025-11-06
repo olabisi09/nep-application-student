@@ -121,12 +121,14 @@ const Login = () => {
                               text="Back to home"
                               type="button"
                               onClick={handleBackNavigate}
+                              className={styles.backButton}
                             />
                             <Button
                               text="LOG-IN"
                               type="submit"
                               disabled={loginMutation?.isPending}
                               isLoading={loginMutation?.isPending}
+                              className={styles.loginButton}
                             />
                           </div>
                         </div>
@@ -140,7 +142,7 @@ const Login = () => {
 
           <div className={styles.footer}>
             <Link to={routes.auth.forgotPassword}>
-              <p>Forgot Password</p>
+              <p>Forgot Password?</p>
             </Link>
           </div>
         </Card>

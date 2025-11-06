@@ -19,7 +19,7 @@ const WhyKwararafa: FC<ComponentProps> = ({ whys }) => {
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className={styles.heading}>
-        <h2>Why Kwararafa University?</h2>
+        <h2>Why James Hope University?</h2>
         <span className="underline"></span>
       </div>
 

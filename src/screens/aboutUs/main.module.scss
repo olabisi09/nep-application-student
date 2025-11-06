@@ -55,7 +55,7 @@
 }
 
 .cardStyle {
-  box-shadow: 0px 6px 25px #ce993840;
+  box-shadow: 0px 6px 25px var(--color-light-tertiary);
 }
 
 .cardChildren {
@@ -217,7 +217,7 @@
 
 .managementCard {
   padding: 0;
-  box-shadow: 0px 6px 25px #ce993840;
+  box-shadow: 0px 6px 25px var(--color-light-tertiary);
   padding-block-end: 5rem;
   width: 30rem;
 

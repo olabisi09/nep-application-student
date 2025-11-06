@@ -1,5 +1,5 @@
 import styles from "./main.module.scss";
-import { ReactComponent as Logo } from "../../assets/logo.svg";
+import { ReactComponent as Logo } from "../../assets/James-Hope-University-Logo.svg";
 import Stepper from "../../components/stepper/stepper";
 import {
   Institution,
