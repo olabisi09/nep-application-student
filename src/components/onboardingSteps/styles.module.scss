@@ -22,7 +22,8 @@
   padding-block: 2.125rem;
 }
 
-.section, .docSection {
+.section,
+.docSection {
   display: flex;
   flex-direction: column;
   gap: 0rem;
@@ -37,7 +38,19 @@
   & > p {
     font-size: 1.8rem;
   }
-} 
+
+  @media screen and (max-width: 767px) {
+    & > h2 {
+      font-size: 1.8rem;
+    }
+
+    & > p {
+      font-size: 1.6rem;
+    }
+
+    padding-inline: 4rem;
+  }
+}
 
 .btn {
   margin-block-start: 3rem;
@@ -48,7 +61,7 @@
 }
 
 .date {
-  color: #959AA4;
+  color: #959aa4;
 }
 
 .image {
@@ -272,11 +285,21 @@
 .institutionReview {
   display: flex;
   flex-direction: column;
+  width: 100%;
   gap: 1rem;
 
   & > div {
     display: flex;
     gap: 0.5rem;
+
+    & > p:first-child {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    & > p:last-child {
+      white-space: nowrap;
+    }
   }
 }
 
@@ -373,4 +396,15 @@
 .loader {
   display: flex;
   justify-content: center;
+}
+
+.certificateLink {
+  color: var(--color-light-green) !important;
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.certificateLink:hover {
+  text-decoration: none;
 }

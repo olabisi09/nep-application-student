@@ -3,7 +3,7 @@ import { ReactComponent as Upload } from "../../assets/upload.svg";
 import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import React, { FC, useRef, useState } from "react";
+import React, { FC, useEffect, useRef, useState } from "react";
 import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
   createUpdatePersonalInfo,
@@ -17,7 +17,7 @@ import {
   getPersonalInfoByApplicantId,
   getStateByCountryId,
 } from "../../utils/request";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
@@ -26,7 +26,6 @@ import { validator } from "../../utils/validator";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { useResetAtom } from "jotai/utils";
-import { getProgramType } from "../../utils";
 
 interface ComponentProps {
   isEdit?: boolean;
@@ -62,7 +61,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const [user, setUser] = useAtom(userAtom);
   const resetUser = useResetAtom(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
   const navigate = useNavigate();
@@ -89,7 +88,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
       },
       {
         queryKey: ["get-personal-info-id"],
-        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
       },
       { queryKey: ["get-all-gender"], queryFn: getAllGender },
       { queryKey: ["get-all-title"], queryFn: getAllTitle },
@@ -135,7 +134,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
     const formData = new FormData();
 
     formData.append("Id", personalInfoData?.id?.toString() ?? "0");
-    formData.append("ApplicantId", user?.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? "");
     formData.append("FName", values.firstName);
     formData.append("MNane", values.middleName);
     formData.append("LName", values.lastName);
@@ -169,11 +168,11 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
           queryClient.refetchQueries({ queryKey: ["get-personal-info-id"] });
 
-          if (user.programType?.toLowerCase()?.includes("msc")) {
-            pageIndex("3");
-          } else {
-            pageIndex("2");
-          }
+          // if (user.programType?.toLowerCase()?.includes("msc")) {
+          //   setPageIndex("3");
+          // } else {
+          //   setPageIndex("2");
+          // }
 
           onClose();
         },
@@ -279,34 +278,52 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
   const handleBackNavigate = () => {
     localStorage.removeItem("student-info");
-    setUser({
-      isNewUser: null,
-      applicantId: "",
-      token: "",
-      programType: "",
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNo: "",
-    });
+
+    // setUser({
+    //   isNewUser: null,
+    //   applicantId: "",
+    //   token: "",
+    //   programType: "",
+    //   firstName: "",
+    //   lastName: "",
+    //   email: "",
+    //   phoneNo: "",
+    //   applicationName: "",
+    //   sessionId: 0,
+    //   programTypeId: 0,
+    // });
+
+    setUser(undefined);
 
     resetUser();
-    navigate(routes.auth.login);
+
+    setTimeout(() => {
+      navigate(routes.auth.login);
+    }, 1000);
   };
 
   const handleNextNavigation = () => {
     if (Object.keys(personalInfoData)?.length === 0) {
+      console.log("this");
+
       notification.error({
         message: "Error",
         description: "Please completely fill the form to proceed",
       });
-    }
-    else if (getProgramType(user.programType, "msc")) {
-      pageIndex("3");
     } else {
-      pageIndex("2");
+      setPageIndex(pageIndex + 1);
     }
   };
+
+  console.log(pageIndex);
+
+  useEffect(() => {
+    setCountryId(personalInfoData?.countryId ?? 0);
+  }, [personalInfoData?.countryId]);
+
+  useEffect(() => {
+    setStateId(personalInfoData?.stateOfOriginId ?? 0);
+  }, [personalInfoData?.stateOfOriginId]);
 
   if (isPersonalInfoLoading) {
     return (
@@ -404,10 +421,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           }}
         >
           {({ handleChange, setFieldValue, values }) => {
-            setCountryId(Number(values?.country));
-            setStateId(Number(values?.stateOfOrigin));
-            console.log(values);
-
             return (
               <Form>
                 <section className={styles.grid}>
@@ -545,7 +558,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                     placeholder="Phone Number"
                     asterisk
                   />
+
                   <Input name="city" label="City" placeholder="City" asterisk />
+
                   <Input
                     name="zipCode"
                     label="Zip Code"
@@ -569,7 +584,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
                 {disabilityData?.find(
                   (item) => item?.id === Number(values.disability)
-                )?.name === "None" && (
+                )?.name !== "None" && (
                   <div className={styles.noGrid}>
                     <Input
                       type="textarea"

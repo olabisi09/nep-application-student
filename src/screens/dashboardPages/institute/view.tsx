@@ -51,7 +51,7 @@ const Institute = () => {
     const formData = new FormData();
 
     formData.append("Id", id ?? "");
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("InstitutionName", values.institutionName);
     formData.append("Discipline", values.discipline);
     formData.append("CGPA", values.cgpa);

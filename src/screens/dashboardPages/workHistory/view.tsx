@@ -52,7 +52,7 @@ const WorkHistoryView = () => {
     const formData = new FormData();
 
     formData.append("Id", id ?? "");
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? '');
     formData.append("CompanyName", values.company);
     formData.append("Position", values.position);
     formData.append("IsCurrentJob", String(values.currentJob));

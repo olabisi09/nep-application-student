@@ -10,7 +10,7 @@ import {
   getWorkHistoryByApplicantId,
   processPayment,
 } from "../../utils/request";
-import { useAtom, useSetAtom } from "jotai";
+import { useAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
@@ -21,7 +21,7 @@ import { routes } from "../../routes";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
   const [visible, setVisible] = useState(false);
 
   const { notification } = App.useApp();
@@ -32,23 +32,23 @@ const Review = () => {
     queries: [
       {
         queryKey: ["get-institution"],
-        queryFn: () => getInstitutionByApplicantId(user?.applicantId),
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId ?? ''),
       },
       {
         queryKey: ["get-work-history"],
-        queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+        queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ''),
       },
       {
         queryKey: ["get-nysc-upload"],
-        queryFn: () => getUploadNyscByApplicantId(user?.applicantId),
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId ?? ''),
       },
       {
         queryKey: ["get-personal-info-id"],
-        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId),
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ''),
       },
       {
         queryKey: ["get-all-qualification"],
-        queryFn: () => getQualificationByApplicantId(user?.applicantId),
+        queryFn: () => getQualificationByApplicantId(user?.applicantId ?? ''),
       },
     ],
   });
@@ -78,7 +78,7 @@ const Review = () => {
     const payload: ProcessPaymentPayload = {
       amount: 0,
       redirectUrl: "http://174.142.93.40:3031/payments",
-      applicantId: user?.applicantId,
+      applicantId: user?.applicantId ?? '',
     };
 
     try {
@@ -102,12 +102,12 @@ const Review = () => {
 
   useEffect(() => {
     if (processPaymentMutation?.data?.paymentReference === undefined) return;
-    const redirectUrl = `https://payment.staging.cyberpay.ng/pay?reference=${paymentReference}`;
+    const redirectUrl = `http://checkout.staging.cyberpay.ng?reference=${paymentReference}`;
     window.location.replace(redirectUrl);
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
 
   const handlePrevClick = () => {
-    pageIndex("4");
+    setPageIndex(pageIndex - 1);
   };
 
   const handleExit = useCallback(() => {
@@ -120,6 +120,9 @@ const Review = () => {
       lastName: "",
       email: "",
       phoneNo: "",
+      applicationName: "",
+      sessionId: 0,
+      programTypeId: 0,
     });
 
     navigate(routes.auth.landing);
@@ -224,7 +227,7 @@ const Review = () => {
           </div>
         </section>
 
-        {user.programType?.toLowerCase()?.includes("msc") && (
+        {user && user?.programType?.toLowerCase()?.includes("msc") && (
           <section className={styles.reviewContainer}>
             <div>
               <div>
@@ -243,24 +246,28 @@ const Review = () => {
                 </div>
 
                 <div className={styles.textWrapper}>
-                  {institutionData?.map((item) => (
+                  {institutionData?.map((item, index) => (
                     <div key={item?.id} className={styles.institutionReview}>
                       <div>
                         <p>Institution Attended:</p>
                         <p>{item?.institutionName}</p>
                       </div>
+
                       <div>
                         <p>Discipline:</p>
                         <p>{item?.discipline}</p>
                       </div>
+
                       <div>
                         <p>Year(start date):</p>
                         <p>{formatDate(item?.startDate)}</p>
                       </div>
+
                       <div>
                         <p>Year(end date):</p>
                         <p>{formatDate(item?.endDate)}</p>
                       </div>
+
                       <div>
                         <p>Grade:</p>
                         <p>{item?.cgpa}/5.0</p>
@@ -268,11 +275,17 @@ const Review = () => {
 
                       <div className={styles.docStyle}>
                         <FileIcon />
-                        <p>{item?.certificateUrl}</p>
-                        {/* <p>{item.size}</p> */}
+                        <a
+                          href={item?.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.certificateLink}
+                        >
+                          View Certificate
+                        </a>
                       </div>
 
-                      <hr />
+                      {index + 1 < institutionData?.length && <hr />}
                     </div>
                   ))}
                 </div>
@@ -281,7 +294,7 @@ const Review = () => {
           </section>
         )}
 
-        {user.programType?.toLowerCase()?.includes("bsc") && (
+        {user && user?.programType?.toLowerCase()?.includes("bsc") && (
           <section className={styles.reviewContainer}>
             <div>
               <div>
@@ -301,7 +314,7 @@ const Review = () => {
 
                 <div className={styles.textWrapper}>
                   {qualificationData &&
-                    qualificationData?.map((item) => (
+                    qualificationData?.map((item, index) => (
                       <div key={item?.id} className={styles.institutionReview}>
                         <div>
                           <p>Qualification Type:</p>
@@ -315,6 +328,7 @@ const Review = () => {
 
                         <div className={styles.qualification}>
                           <p>O'level Result:</p>
+                          
                           <div className={styles.subject}>
                             {item?.subjects?.map((subject) => (
                               <div>
@@ -329,11 +343,18 @@ const Review = () => {
 
                         <div className={styles.docStyle}>
                           <FileIcon />
-                          <p>{item?.certificateiUrl}</p>
-                          {/* <p>{item.size}</p> */}
+
+                          <a
+                            href={item?.certificateiUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.certificateLink}
+                          >
+                            View Certificate
+                          </a>
                         </div>
 
-                        <hr />
+                        {index + 1 < qualificationData?.length && <hr />}
                       </div>
                     ))}
                 </div>
@@ -360,7 +381,7 @@ const Review = () => {
               </div>
 
               <div className={styles.textWrapper}>
-                {workHistoryData?.map((item) => (
+                {workHistoryData?.map((item, index) => (
                   <div key={item?.id} className={styles.institutionReview}>
                     <div>
                       <p>Company:</p>
@@ -376,6 +397,8 @@ const Review = () => {
                         item?.endDate
                       )}`}</p>
                     </div>
+
+                    {index + 1 < workHistoryData?.length && <hr />}
                   </div>
                 ))}
               </div>
@@ -407,7 +430,14 @@ const Review = () => {
 
                     <FileIcon />
 
-                    <p>{nyscUploadData?.nyscUrl}</p>
+                    <a
+                      href={nyscUploadData?.nyscUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.certificateLink}
+                    >
+                      View Certificate
+                    </a>
                   </div>
                 </div>
               </div>

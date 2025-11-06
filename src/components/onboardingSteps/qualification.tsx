@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Form, FormikProvider, FormikValues, useFormik } from "formik";
 import { App, Spin, Table } from "antd";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { mixed, object, string } from "yup";
 
@@ -29,7 +29,7 @@ const Qualification = () => {
   const { notification } = App.useApp();
 
   const user = useAtomValue(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectToEdit, setSubjectToEdit] = useState<Subject>({
@@ -139,7 +139,7 @@ const Qualification = () => {
     const payload = new FormData();
     try {
       payload.append("Id", currentId ? `${currentId}` : "0");
-      payload.append("ApplicantId", user?.applicantId);
+      payload.append("ApplicantId", user?.applicantId ?? '');
       payload.append("QualificationType", values.qualificationType);
       payload.append("ExamNumber", values.examNumber);
       if (values.certificate) {
@@ -168,9 +168,11 @@ const Qualification = () => {
         },
       });
     } catch (error: any) {
+      console.log(error);
+      
       notification.error({
         message: "Error",
-        description: error?.message || error?.response?.data?.message,
+        description: error?.response?.data?.message,
       });
     }
   };
@@ -319,7 +321,7 @@ const Qualification = () => {
   };
 
   const handlePrevClick = () => {
-    pageIndex("1");
+    setPageIndex(pageIndex - 1);
   };
 
   const handleNextClick = () => {
@@ -329,7 +331,7 @@ const Qualification = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      pageIndex("4");
+      setPageIndex(pageIndex + 1);
     }
   };
 
@@ -443,7 +445,9 @@ const Qualification = () => {
             <span>+</span>
             <span>{isEditingSubject ? "Save" : "Add"} Subject</span>
           </button>
+
           <br />
+
           {subjects?.length > 0 && (
             <Table
               dataSource={subjects}
@@ -452,7 +456,9 @@ const Qualification = () => {
               rowKey={(record) => record?.subject}
             />
           )}
+
           <br />
+
           <Upload
             fileName={formik.values.certificate?.name}
             fileSize={formik.values.certificate?.size}
@@ -460,7 +466,9 @@ const Qualification = () => {
             name="certificate"
             label="Upload Certificate"
           />
+
           <br />
+
           <button
             onClick={handleSubmitForm}
             type="button"
@@ -489,6 +497,7 @@ const Qualification = () => {
           <OnboardingButtonGroup
             onClick={handlePrevClick}
             onNextClick={handleNextClick}
+            disabled={qualification?.length === 0}
           />
         </div>
       </Form>

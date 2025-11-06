@@ -25,6 +25,8 @@ import { Spin } from "antd";
 
 const CourseDetails = () => {
   const [active, setActive] = useState(1);
+  const [activeYearTab, setActiveYearTab] = useState(1);
+  const [activeCurriculumTab, setActiveCurriculumTab] = useState(1);
   const [prospectId, setProspectId] = useState("");
   const [admissionReqId, setAdmissionReqId] = useState("");
   const [tuitionId, setTuitionId] = useState("");
@@ -339,7 +341,7 @@ const CourseDetails = () => {
 
         <br />
 
-        <div className={styles.tableContainer}>
+        {/* <div className={styles.tableContainer}>
           <table className={styles.table}>
             <thead>
               {tuitionYearData?.map((item) => (
@@ -361,7 +363,37 @@ const CourseDetails = () => {
               </tr>
             </tbody>
           </table>
+        </div> */}
+
+        <div className={styles.tabs}>
+          {tuitionYearData?.map((tab, index) => (
+            <div className={styles.tabWrapper} key={index}>
+              <button
+                onClick={() => setActiveYearTab(index + 1)}
+                className={classNames(
+                  styles.tab,
+                  activeYearTab === index + 1 ? "active" : ""
+                )}
+              >
+                {tab?.levelName}
+              </button>
+
+              {activeYearTab === index + 1 ? (
+                <div className={styles.active}></div>
+              ) : null}
+            </div>
+          ))}
         </div>
+
+        <br />
+        <hr />
+        <br />
+
+        <div
+          dangerouslySetInnerHTML={sanitizeHtml(
+            tuitionYearData[activeYearTab - 1]?.feeDescription
+          )}
+        />
       </section>
 
       <section id="curriculum" className={styles.curriculum}>
@@ -371,15 +403,16 @@ const CourseDetails = () => {
           {curriculumData?.map((tab, index) => (
             <div className={styles.tabWrapper} key={index}>
               <button
-                onClick={() => setActive(index + 1)}
+                onClick={() => setActiveCurriculumTab(index + 1)}
                 className={classNames(
                   styles.tab,
-                  active === index + 1 ? "active" : ""
+                  activeCurriculumTab === index + 1 ? "active" : ""
                 )}
               >
                 {tab?.levelName}
               </button>
-              {active === index + 1 ? (
+              
+              {activeCurriculumTab === index + 1 ? (
                 <div className={styles.active}></div>
               ) : null}
             </div>
@@ -391,7 +424,7 @@ const CourseDetails = () => {
 
         <div
           dangerouslySetInnerHTML={sanitizeHtml(
-            curriculumData[active - 1]?.description
+            curriculumData[activeCurriculumTab - 1]?.description
           )}
         />
       </section>

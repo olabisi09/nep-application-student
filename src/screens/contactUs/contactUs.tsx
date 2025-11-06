@@ -87,7 +87,7 @@ const ContactUs = () => {
 
   const validationSchema = Yup.object().shape({
     fName: Yup.string().required("First Name name is required"),
-    lName: Yup.string().required("Last Name code is required"),
+    lName: Yup.string().required("Last Name is required"),
     phone: Yup.number().required("Phone Number is required"),
     title: Yup.string().required("Title is required"),
     email: Yup.string().required("Email is required"),
@@ -126,8 +126,7 @@ const ContactUs = () => {
                     validationSchema={validationSchema}
                     onSubmit={(values, { resetForm }) => {
                       handleContactForm(values, resetForm);
-                    }}
-                  >
+                    }}>
                     {({ handleChange, setFieldValue }) => {
                       return (
                         <Form>

@@ -55,7 +55,7 @@
 }
 
 .cardStyle {
-  box-shadow: 0px 6px 25px #ce993840;
+  box-shadow: 0px 6px 25px var(--color-light-tertiary);
 }
 
 .cardChildren {
@@ -207,6 +207,7 @@
 
   @media screen and (min-width: 768px) {
     flex-direction: row;
+    align-items: flex-start;
     margin-block: 4rem;
   }
 
@@ -217,8 +218,9 @@
 
 .managementCard {
   padding: 0;
-  box-shadow: 0px 6px 25px #ce993840;
+  box-shadow: 0px 6px 25px var(--color-light-tertiary);
   padding-block-end: 5rem;
+  width: 30rem;
 
   & img {
     width: 100%;
@@ -227,7 +229,14 @@
   & p {
     font-size: 1.2rem;
   }
+
+  & > div {
+    width: 100%;
+    height: 45rem;
+  }
 }
+
+
 
 .managementCard > div > div {
   margin-inline: 1.5rem;
@@ -251,17 +260,18 @@
   }
 }
 
-.historyImg{
+.historyImg {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
-.managementImg{
-  max-width: 374px;
-max-height: 298px;
 
+.managementImg {
+  height: 29.8rem;
 }
-.management h3, .history h3{
+
+.management h3,
+.history h3 {
   text-align: center;
 }
 

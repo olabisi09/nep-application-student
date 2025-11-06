@@ -2,20 +2,33 @@ import Accordion from "../../components/accordion/accordion";
 import styles from "./main.module.scss";
 import { ReactComponent as Scroll } from "../../assets/scroll.svg";
 import { ReactComponent as Arrow } from "../../assets/arrow.svg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import api from "../../utils/api";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import { newsDates } from "../../utils/formatDate";
 import { getAllExplore } from "./request";
-import { RefObject, useRef } from "react";
+import { RefObject, useEffect, useRef } from "react";
 import { Spin } from "antd";
 import { routes } from "../../routes";
+import { motion } from "framer-motion";
+import WhyKwararafa from "./whyKwararafa";
+import MotionBox from "../../custom/motionBox";
 
 const Home = () => {
   const facultySectionRef = useRef<HTMLDivElement | null>(null);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.getElementById(location.hash.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
 
   const faqQuery = useQuery({
     queryKey: ["get-faq"],
@@ -77,15 +90,19 @@ const Home = () => {
   const programs = programQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as ProgramData[];
+
   const whys = whyQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as WhyUs[];
+
   const events = newsQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as Event[];
+
   const faqItems = faqItemQuery.data?.data?.filter(
     (item) => item?.activeStatus === true
   ) as Faq[];
+
   const exploreData =
     exploreQuery?.data?.data?.filter((item) => item?.isActive === true) ?? [];
 
@@ -105,18 +122,27 @@ const Home = () => {
         <Spin size="large" />
       </div>
     );
+
   if (isExploreError) return <div>{exploreError?.message}</div>;
 
   return (
     <div>
-      <section className={styles.hero}>
+      <section id="admission" className={styles.hero}>
         <h1>
           Leadership is not about being in charge. It's about taking care of
           those in your charge.
         </h1>
-        <button onClick={() => scrollToFaculty(facultySectionRef)}>
+
+        <motion.button
+          whileHover={{
+            scale: 1.1,
+          }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 300 }}
+          onClick={() => scrollToFaculty(facultySectionRef)}
+        >
           Apply Now
-        </button>
+        </motion.button>
       </section>
 
       <section ref={facultySectionRef} className={styles.programmes}>
@@ -176,24 +202,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className={styles.whySchool}>
-        <div className={styles.heading}>
-          <h2>Why Kwararafa University?</h2>
-          <span className="underline"></span>
-        </div>
-
-        <div className={styles.smallGap}>
-          {whys &&
-            whys?.length > 0 &&
-            whys?.map((item) => (
-              <div className={styles.why} key={item.id}>
-                <img src={item.iconUrl} alt="icon" className={styles.whyIcon} />
-                <h3>{item.name}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-        </div>
-      </section>
+      <WhyKwararafa whys={whys} />
 
       <section className={styles.faq}>
         <div className={styles.faqHeading}>
@@ -246,14 +255,14 @@ const Home = () => {
         <div className={styles.posts}>
           {events &&
             events?.map((item) => (
-              <div key={item.id}>
+              <MotionBox key={item?.id}>
                 <div className={styles.newsImg}>
                   <img className={styles.image} src={item?.imageUrl} alt="" />
                 </div>
                 <h4>{item.title}</h4>
                 <p>{newsDates(item)}</p>
                 <div dangerouslySetInnerHTML={sanitizeHtml(item.description)} />
-              </div>
+              </MotionBox>
             ))}
         </div>
       </section>

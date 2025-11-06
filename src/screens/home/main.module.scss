@@ -1,6 +1,6 @@
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: hidden !important;
 }
 
 .hero {
@@ -16,7 +16,6 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  overflow-x: hidden !important;
 
   @media screen and (min-width: 768px) {
     width: 100%;
@@ -86,6 +85,7 @@ body {
   font-weight: 400;
   font-size: 24px;
   line-height: 30px;
+  overflow-x: hidden;
 }
 
 .course {
@@ -179,15 +179,21 @@ body {
 }
 
 .faqHeading {
-  width: 510px;
+  // width: 510px;
+  @media screen and (min-width: 768px) {
+    // width: 1px;
+  }
 }
 
 .faqDescription {
   font-size: 1.5rem;
+  @media screen and (min-width: 768px) {
+    font-size: 0.5px;
+  }
 }
 
 .answers {
-  width: 780px;
+  width: 100%;
   background-color: #fff;
   font-family: "Questrial", sans-serif;
   font-size: 1.5rem;
@@ -196,6 +202,17 @@ body {
   padding-block: 2.083rem;
   display: flex;
   flex-direction: column;
+  @media screen and (min-width: 768px) {
+    width: 780px;
+    background-color: #fff;
+    font-family: "Questrial", sans-serif;
+    font-size: 1.5rem;
+    position: relative;
+    padding-inline: 1.25rem;
+    padding-block: 2.083rem;
+    display: flex;
+    flex-direction: column;
+  }
 
   & details summary {
     list-style: none;

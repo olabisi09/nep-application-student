@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { ReactComponent as KwarafaLogo } from "../../assets/logo.svg";
+import { ReactComponent as JHULogo } from "../../assets/James-Hope-University-Logo.svg";
 import { ReactComponent as BioData } from "../../assets/biodata.svg";
 import { ReactComponent as Institute } from "../../assets/institute.svg";
 import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
@@ -30,6 +30,9 @@ const Sidebar = () => {
       lastName: "",
       email: "",
       phoneNo: "",
+      applicationName: "",
+      sessionId: 0,
+      programTypeId: 0,
     });
 
     navigate("/");
@@ -42,12 +45,12 @@ const Sidebar = () => {
   return (
     <>
       <div className={styles.wrapper}>
-        <KwarafaLogo className={styles.logo} onClick={handleNavigateToHome} />
+        <JHULogo className={styles.logo} onClick={handleNavigateToHome} />
 
-        <span className={styles.name}>
+        {/* <span className={styles.name}>
           <p>KWARARAFA</p>
           <p>UNIVERSITY</p>
-        </span>
+        </span> */}
       </div>
 
       <nav className={styles.sidebarNav}>
@@ -79,7 +82,7 @@ const Sidebar = () => {
           </span>
         </NavLink>
 
-        {user.programType?.toLowerCase()?.includes("msc") && (
+        {user && user?.programType?.toLowerCase()?.includes("msc") && (
           <NavLink
             className={({ isActive }) => (isActive ? styles.activeLink : "")}
             to={"/institute"}
@@ -94,7 +97,7 @@ const Sidebar = () => {
           </NavLink>
         )}
 
-        {user.programType?.toLowerCase()?.includes("bsc") && (
+        {user && user?.programType?.toLowerCase()?.includes("bsc") && (
           <NavLink
             className={({ isActive }) => (isActive ? styles.activeLink : "")}
             to={"/qualification"}

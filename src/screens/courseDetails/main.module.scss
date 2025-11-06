@@ -7,7 +7,7 @@
   min-height: 622px;
   padding-inline: 3rem;
   padding-block: 5.25rem;
-  background: #CE993833;
+  background: var(--color-light-quaternary);
   display: flex;
   align-items: center;
 
@@ -116,7 +116,8 @@
 .tabs {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4rem;
+  // justify-content: space-between;
   
   @media (min-width: 1024px) {
     margin-inline: 5.625rem;

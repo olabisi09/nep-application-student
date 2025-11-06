@@ -1,4 +1,4 @@
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import styles from "../styles.module.scss";
 import { ReactComponent as TrashIcon } from "../../../assets/trash.svg";
 import { ReactComponent as EditIcon } from "../../../assets/pencil-paper.svg";
@@ -15,11 +15,10 @@ import { format } from "date-fns";
 import WorkHistoryForm from "./form";
 import { formatMonthYear } from "../../../utils/formatDate";
 import OnboardingButtonGroup from "../onboardingButtonGroup";
-import { getProgramType } from "../../../utils";
 
 const WorkHistory = () => {
   const user = useAtomValue(userAtom);
-  const pageIndex = useSetAtom(pageIndexAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const [editIndex, setEditIndex] = useState<number | null>(null);
   const [activeWorkHistoryId, setActiveWorkHistoryId] = useState(0);
@@ -30,7 +29,7 @@ const WorkHistory = () => {
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["get-work-history"],
-    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId),
+    queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ""),
   });
 
   const workHistoryData = useMemo(() => {
@@ -66,7 +65,7 @@ const WorkHistory = () => {
       position: item?.position,
       currentJob: item?.isCurrentJob,
       startDate: formatDate(item?.startDate),
-      endDate: formatDate(item?.endDate),
+      endDate: item?.isCurrentJob ? "" : formatDate(item?.endDate),
       upload: null,
     };
   });
@@ -75,12 +74,12 @@ const WorkHistory = () => {
     const formData = new FormData();
 
     formData.append("Id", activeWorkHistoryId.toString());
-    formData.append("ApplicantId", user.applicantId);
+    formData.append("ApplicantId", user?.applicantId ?? "");
     formData.append("CompanyName", values.company);
     formData.append("Position", values.position);
     formData.append("IsCurrentJob", String(values.currentJob));
     formData.append("StartDate", values.startDate);
-    formData.append("EndDate", values.endDate);
+    formData.append("EndDate", values.currentJob ? "" : values.endDate);
     if (values.upload) {
       formData.append("Emplyment", values.upload);
     }
@@ -138,11 +137,7 @@ const WorkHistory = () => {
   };
 
   const handlePrevState = () => {
-    if (getProgramType(user.programType, "msc")) {
-      pageIndex("3");
-    } else {
-      pageIndex("2");
-    }
+    setPageIndex(pageIndex - 1);
   };
 
   const handleNextClick = () => {
@@ -152,7 +147,7 @@ const WorkHistory = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      pageIndex("5");
+      setPageIndex(pageIndex + 1);
     }
   };
 
@@ -180,7 +175,9 @@ const WorkHistory = () => {
                 <h5>{item?.companyName}</h5>
                 <p className={styles.date}>
                   {formatMonthYear(item?.startDate)} -{" "}
-                  {formatMonthYear(item?.endDate)}
+                  {item?.isCurrentJob
+                    ? "till date"
+                    : formatMonthYear(item?.endDate)}
                 </p>
               </div>
 

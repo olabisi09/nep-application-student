@@ -88,7 +88,7 @@ const AddSubject: FC<ComponentProps> = ({ onClose, record }) => {
       subject: values.subject,
       grade: values.grade,
       activeStatus: true,
-      applicantId: user?.applicantId,
+      applicantId: user?.applicantId ?? '',
     };
 
     try {

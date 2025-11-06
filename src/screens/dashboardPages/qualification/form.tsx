@@ -108,7 +108,7 @@ const QualificationForm: FC<ComponentProps> = ({
             type="button"
             onClick={() => {
               setIsEditingSubject(true);
-              setSubjectToEdit(record);
+               setSubjectToEdit(record);
               formik.setFieldValue("subject", record?.subject);
               formik.setFieldValue("grade", record?.grade);
             }}

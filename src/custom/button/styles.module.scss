@@ -1,6 +1,5 @@
 $white: #fff;
-$success:var(--color-primary);
-
+$success: var(--color-primary);
 
 .button {
   display: flex;
@@ -12,7 +11,7 @@ $success:var(--color-primary);
   padding-inline: 2.19rem;
   padding-block: 1.2rem;
   color: $white;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: bold;
   outline: none;
   border: none;
@@ -26,5 +25,5 @@ $success:var(--color-primary);
   width: 20px;
   height: 20px;
   // color: white;
-  z-index: 1000;
+  z-index: 100000;
 }
