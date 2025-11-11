@@ -56,6 +56,7 @@ interface PersonalInfoInit {
 const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
+  const [shouldSubmit, setShouldSubmit] = useState(false);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -175,6 +176,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           // }
 
           onClose();
+          if (shouldSubmit) {
+            handleNextNavigation();
+          }
         },
       });
     } catch (error: any) {
@@ -315,8 +319,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
     }
   };
 
-  console.log(pageIndex);
-
   useEffect(() => {
     setCountryId(personalInfoData?.countryId ?? 0);
   }, [personalInfoData?.countryId]);
@@ -420,7 +422,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
             handlePersonalInfo(values);
           }}
         >
-          {({ handleChange, setFieldValue, values }) => {
+          {({ handleChange, setFieldValue, values, submitForm }) => {
             return (
               <Form>
                 <section className={styles.grid}>
@@ -447,7 +449,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                     name="middleName"
                     label="Middle Name"
                     placeholder="Middle name"
-                    asterisk
                   />
                   <Input
                     type="text"
@@ -565,7 +566,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                     name="zipCode"
                     label="Zip Code"
                     placeholder="Enter zip code"
-                    asterisk
                   />
 
                   <Select
@@ -604,9 +604,14 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                 </div>
 
                 <OnboardingButtonGroup
+                  isPrevButton={false}
                   backButtonText="Back"
                   onClick={handleBackNavigate}
-                  onNextClick={handleNextNavigation}
+                  onNextClick={() => {
+                    setShouldSubmit(true);
+                    submitForm();
+                  }}
+                  isLoading={createUpdatePersonalInfoMutation.isPending}
                   isEdit={isEdit}
                 />
               </Form>

@@ -8,8 +8,9 @@ import { App } from "antd";
 import { loginUser } from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
-import { useSetAtom } from "jotai";
-import { userAtom } from "../../utils/store";
+import { useAtom, useSetAtom } from "jotai";
+import { pageIndexAtom, userAtom } from "../../utils/store";
+import { useEffect } from "react";
 
 const validationSchema = Yup.object().shape({
   email: validator.email,
@@ -17,7 +18,8 @@ const validationSchema = Yup.object().shape({
 });
 
 const Login = () => {
-  const setUser = useSetAtom(userAtom);
+  const [user, setUser] = useAtom(userAtom);
+  const setPageIndex = useSetAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
   const navigate = useNavigate();
@@ -26,6 +28,34 @@ const Login = () => {
     mutationKey: ["login"],
     mutationFn: loginUser,
   });
+
+  useEffect(() => {
+    if (user?.token) {
+      handleRouting();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.token]);
+
+  const handleRouting = () => {
+    if (user?.isNewUser) {
+      setPageIndex(1);
+      navigate(routes.onboarding);
+    } else {
+      navigate(routes.dashboard.dashboard);
+    }
+  };
+
+  // const getDefaultTabIndex = (user: UserData) => {
+  //   if (user.isPersonalInfoSubmitted === false) {
+  //     return 1;
+  //   } else if (user.isworkhistorySubmitted === false) {
+  //     return 2;
+  //   } else if (user.iInstitutionSubmitted === false) {
+  //     return 3;
+  //   } else if (user.isqualificationSubmitted === false) {
+  //     return 4;
+  //   }
+  // }
 
   const handleLogin = async (
     values: FormikValues
@@ -48,6 +78,7 @@ const Login = () => {
             token: data?.data?.token,
             isNewUser: data?.data?.isNewUser,
             applicantId: data?.data?.applicantId,
+            applicationBatchId: data?.data?.applicationBatchId,
             programType: data?.data?.programTypeName,
             firstName: data?.data?.fName,
             lastName: data?.data?.lName,
@@ -55,11 +86,15 @@ const Login = () => {
             phoneNo: data?.data?.phoneNo,
             applicationName: data?.data?.applicationName,
             sessionId: data?.data?.sessionId,
-            programTypeId: data?.data?.programTypeId!
+            programTypeId: data?.data?.programTypeId!,
+            amount: data?.data?.amount,
+            earlyApplicationAmount: data?.data?.earlyApplicationAmount || 0,
+            lateApplicationAmount: data?.data?.lateApplicationAmount || 0,
           });
 
           setTimeout(() => {
             if (data?.data?.isNewUser) {
+              setPageIndex(1);
               navigate(routes.onboarding);
             } else {
               navigate(routes.dashboard.dashboard);

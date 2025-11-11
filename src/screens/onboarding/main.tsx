@@ -12,10 +12,15 @@ import { useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { useQuery } from "@tanstack/react-query";
 import { getAllDisplayTab } from "../../utils/request";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
+import { useResetAtom } from "jotai/utils";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
   const user = useAtomValue(userAtom);
+  const resetUser = useResetAtom(userAtom);
+  const navigate = useNavigate();
 
   const tabParams = {
     sessionId: user?.sessionId ?? 0,
@@ -70,13 +75,22 @@ const Onboarding = () => {
         return item?.tabName;
       }) ?? [];
 
-  console.log(displaySteps);
+  const handleLogout = () => {
+    resetUser();
+    localStorage.clear();
+    setTimeout(() => {
+      navigate(routes.auth.login);
+    }, 1000);
+  };
 
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>
         <Logo />
       </nav>
+      <button onClick={handleLogout} className={styles.logout}>
+        Logout
+      </button>
 
       <hr className={styles.divider} />
       <br />

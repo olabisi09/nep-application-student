@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   width: 100%;
+  position: relative;
 
   & input, select {
     border-radius: 3px;
@@ -12,11 +13,43 @@
   }
 }
 
+.logout {
+  position: absolute;
+  top: 1.5rem;
+  right: 3rem;
+  padding: 1rem 2rem;
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-size: 16px;
+  cursor: pointer;
+
+  @media (max-width: 768px) {
+    top: 1rem;
+    right: 1.5rem;
+  }
+}
+
 .nav {
   display: flex;
   align-items: center;
   padding-block: 0.5rem;
   padding-inline: 3rem;
+
+  @media (max-width: 768px) {
+    padding-block: 2rem;
+  }
+
+  & svg {
+    width: auto;
+    height: auto;
+
+    @media (max-width: 768px) {
+      width: 15rem;
+      height: auto;
+    }
+  }
 }
 
 .divider {

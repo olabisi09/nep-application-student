@@ -79,7 +79,7 @@ export const validator = {
       return true;
     }),
 
-  middleName: string().required("Middle name is required"),
+  middleName: string(),
   gender: string().required("Gender is required"),
   maritalStatus: string().required("Marital status is required"),
   religion: string().required("Religion is required"),
@@ -89,7 +89,7 @@ export const validator = {
   address: string().required("Address is required"),
   country: string().required("Country is required"),
   city: string().required("City is required"),
-  zipCode: string().required("Zip code is required"),
+  zipCode: string(),
   disability: string().required("Disability is required"),
   title: string().required("Title is required"),
 };

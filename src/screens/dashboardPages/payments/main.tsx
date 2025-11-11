@@ -4,7 +4,7 @@ import { ReactComponent as Error } from "../../../assets/Error.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { App, Modal, Spin, Table } from "antd";
 import { useEffect, useState } from "react";
-import { useQueries } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import {
   getPaymentHistoryByApplicantId,
   queryProcessedPayment,
@@ -27,24 +27,18 @@ const Payments = () => {
   const PAYMENT_FAILED = "Failed";
   const PAYMENT_SUCCESSFUL = "Successful";
 
-  const queries = useQueries({
-    queries: [
-      {
-        queryKey: ["query-process-payment"],
-        queryFn: () => queryProcessedPayment(transactionRef),
-        enabled: !!transactionRef,
-      },
-      {
-        queryKey: ["get-payment-history"],
-        queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId ?? ''),
-      },
-    ],
+  const queryProcessedPaymentQuery = useQuery({
+    queryKey: ["query-process-payment"],
+    queryFn: () => queryProcessedPayment(transactionRef),
+    enabled: !!transactionRef,
+  });
+  const queryProcessedPaymentData = queryProcessedPaymentQuery?.data;
+  const paymentHistoryQuery = useQuery({
+    queryKey: ["get-payment-history"],
+    queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId ?? ""),
+    enabled: !!queryProcessedPaymentData,
   });
 
-  const queryProcessedPaymentQuery = queries[0];
-  const paymentHistoryQuery = queries[1];
-
-  const queryProcessedPaymentData = queryProcessedPaymentQuery?.data;
   const isQueryProcessedPaymentLoading = queryProcessedPaymentQuery?.isLoading;
 
   const paymentHistoryData = paymentHistoryQuery?.data?.data;
@@ -91,7 +85,7 @@ const Payments = () => {
       render: (text: string) => (
         <div className={statusStyles.date}>
           <p>{formatFullDate(text)}</p>
-          <p>{formattedTime(text)}</p>
+          {/* <p>{formattedTime(text)}</p> */}
         </div>
       ),
     },

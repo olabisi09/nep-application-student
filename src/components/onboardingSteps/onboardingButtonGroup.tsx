@@ -39,7 +39,13 @@ const OnboardingButtonGroup: FC<ComponentProps> = ({
       {!isEdit && (
         <Button
           type={type}
-          text={isEdit ? "Edit" : isReview ? "Proceed to payment" : "Continue"}
+          text={
+            isEdit
+              ? "Edit"
+              : isReview
+              ? "Proceed to payment"
+              : "Save and Continue"
+          }
           isLoading={isLoading}
           onClick={onNextClick}
           disabled={disabled}

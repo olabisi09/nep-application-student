@@ -192,6 +192,7 @@ interface ProcessPaymentPayload {
   amount: number;
   redirectUrl: string;
   applicantId: string;
+  couponCode?: string;
 }
 
 interface GenderResponse extends Response {

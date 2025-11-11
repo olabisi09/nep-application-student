@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { ReactComponent as JHULogo } from "../../assets/James-Hope-University-Logo.svg";
+import { ReactComponent as JHULogo } from "../../assets/jhu-logo.svg";
 import { ReactComponent as BioData } from "../../assets/biodata.svg";
 import { ReactComponent as Institute } from "../../assets/institute.svg";
 import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
@@ -35,7 +35,9 @@ const Sidebar = () => {
       programTypeId: 0,
     });
 
-    navigate("/");
+    localStorage.clear();
+
+    navigate(routes.auth.login);
   };
 
   const handleNavigateToHome = () => {
@@ -45,7 +47,9 @@ const Sidebar = () => {
   return (
     <>
       <div className={styles.wrapper}>
-        <JHULogo className={styles.logo} onClick={handleNavigateToHome} />
+        <div className={styles.logo}>
+          <JHULogo onClick={handleNavigateToHome} />
+        </div>
 
         {/* <span className={styles.name}>
           <p>KWARARAFA</p>

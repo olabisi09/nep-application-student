@@ -146,8 +146,7 @@ export const processPayment = async (payload: ProcessPaymentPayload) => {
 };
 
 export const queryProcessedPayment = async (id: string) => {
-  return (await api.get(`/Payment/QueryProcessedPayment?reference=${id}`))
-    ?.data;
+  return (await api.get(`/Payment/QueryProcessedPayment?ref=${id}`))?.data;
 };
 
 export const getAllGender = async () => {
@@ -206,4 +205,12 @@ export const getAllDisplayTab = async (params: DisplayTabPayload) => {
       `/Utilities/Utilities/GetAllTabDisplaybysessionId?id=${params.sessionId}&batchName=${params.batchName}&programType=${params.programType}`
     )
   )?.data as DisplayTabResponse;
+};
+
+export const getCouponDiscount = async (payload: CouponDiscountPayload) => {
+  return (
+    await api.get(
+      `/Payment/getProcessPayment?CouponCode=${payload.couponCode}&ApplicantId=${payload.applicantId}`
+    )
+  )?.data as APIResponse<CouponDiscount>;
 };

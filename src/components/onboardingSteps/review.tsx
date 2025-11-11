@@ -3,6 +3,7 @@ import styles from "./styles.module.scss";
 import { ReactComponent as FileIcon } from "../../assets/file.svg";
 import { useMutation, useQueries } from "@tanstack/react-query";
 import {
+  getCouponDiscount,
   getInstitutionByApplicantId,
   getPersonalInfoByApplicantId,
   getQualificationByApplicantId,
@@ -18,11 +19,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../custom";
 import { routes } from "../../routes";
+import { formatCurrency } from "../../utils/currency";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
   const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
   const [visible, setVisible] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
 
   const { notification } = App.useApp();
 
@@ -73,13 +76,19 @@ const Review = () => {
   const processPaymentMutation = useMutation({
     mutationFn: processPayment,
   });
+  const applyDiscountMutation = useMutation({
+    mutationFn: getCouponDiscount,
+  });
 
   const handleProcessPayment = async () => {
-    const payload: ProcessPaymentPayload = {
+    let payload: ProcessPaymentPayload = {
       amount: 0,
-      redirectUrl: "http://174.142.93.40:3031/payments",
+      redirectUrl: "http://localhost:3000/payments",
       applicantId: user?.applicantId ?? "",
     };
+    if (couponCode) {
+      payload.couponCode = couponCode;
+    }
 
     try {
       await processPaymentMutation?.mutateAsync(payload, {
@@ -98,11 +107,37 @@ const Review = () => {
     }
   };
 
+  const handleApplyDiscount = async () => {
+    const payload: CouponDiscountPayload = {
+      couponCode: couponCode,
+      applicantId: user?.applicantId ?? "",
+    };
+    try {
+      await applyDiscountMutation?.mutateAsync(payload, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+        },
+      });
+    } catch (error: any) {
+      setCouponCode("");
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
+  const discountAmount = applyDiscountMutation?.data?.data?.discountAmount ?? 0;
+  const totalAmount =
+    applyDiscountMutation?.data?.data?.discountedAmount ?? user?.amount ?? 0;
   const paymentReference = processPaymentMutation?.data?.paymentReference;
 
   useEffect(() => {
     if (processPaymentMutation?.data?.paymentReference === undefined) return;
-    const redirectUrl = `http://checkout.staging.cyberpay.ng?reference=${paymentReference}`;
+    const redirectUrl = `https://checkout.staging.cyberpay.ng?reference=${paymentReference}`;
     window.location.replace(redirectUrl);
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
 
@@ -123,10 +158,21 @@ const Review = () => {
       applicationName: "",
       sessionId: 0,
       programTypeId: 0,
+      amount: 0,
+      earlyApplicationAmount: 0,
+      lateApplicationAmount: 0,
     });
+
+    localStorage.clear();
 
     navigate(routes.auth.landing);
   }, [navigate, setUser]);
+
+  const shouldPayLateApplicationFee =
+    user?.lateApplicationAmount !== undefined &&
+    user?.amount === user?.lateApplicationAmount;
+  const lateFee =
+    (user?.lateApplicationAmount ?? 0) - (user?.earlyApplicationAmount ?? 0);
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
     return <Spin size="large" />;
@@ -141,91 +187,143 @@ const Review = () => {
       </section>
 
       <div className={styles.reviewWrapper}>
-        <section className={styles.reviewContainer}>
-          <div>
-            <div>
-              <h5>1.</h5>
-              <h5>Bio-data</h5>
-            </div>
-
+        <div className={styles.summary}>
+          <section className={styles.reviewContainer}>
             <div>
               <div>
-                <Divider className={styles.divider} type="vertical" />
-                <Divider
-                  className={styles.dashedDivider}
-                  type="vertical"
-                  dashed
-                />
+                <h5>1.</h5>
+                <h5>Bio-data</h5>
               </div>
 
-              <div className={styles.textWrapper}>
-                <div className={styles.image}>
-                  <Image
-                    width={120}
-                    height={100}
-                    src={personalInfoData?.imageUrl}
-                    alt="review"
-                    preview={{
-                      width: "500",
-                      height: "600",
-                      visible,
-                      scaleStep: 1,
-                      src: personalInfoData?.imageUrl,
-                      onVisibleChange: (value) => {
-                        setVisible(value);
-                      },
-                    }}
+              <div>
+                <div>
+                  <Divider className={styles.divider} type="vertical" />
+                  <Divider
+                    className={styles.dashedDivider}
+                    type="vertical"
+                    dashed
                   />
                 </div>
 
-                <div>
-                  <Button text="View Image" onClick={() => setVisible(true)} />
-                </div>
+                <div className={styles.textWrapper}>
+                  <div className={styles.image}>
+                    <Image
+                      width={120}
+                      height={100}
+                      src={personalInfoData?.imageUrl}
+                      alt="review"
+                      preview={{
+                        width: "500",
+                        height: "600",
+                        visible,
+                        scaleStep: 1,
+                        src: personalInfoData?.imageUrl,
+                        onVisibleChange: (value) => {
+                          setVisible(value);
+                        },
+                      }}
+                    />
+                  </div>
 
-                <div className={styles.institutionReview}>
                   <div>
-                    <p>First Name:</p>
-                    <p>{personalInfoData?.fName}</p>
+                    <Button
+                      text="View Image"
+                      onClick={() => setVisible(true)}
+                    />
                   </div>
-                  <div>
-                    <p>Middle Name:</p>
-                    <p>{personalInfoData?.mNane}</p>
-                  </div>
-                  <div>
-                    <p>Last Name:</p>
-                    <p>{personalInfoData?.lName}</p>
-                  </div>
-                  <div>
-                    <p>Gender:</p>
-                    <p>{personalInfoData?.gender}</p>
-                  </div>
-                  <div>
-                    <p>Phone No:</p>
-                    <p>{personalInfoData?.phoneNo}</p>
-                  </div>
-                  <div>
-                    <p>Email:</p>
-                    <p>{personalInfoData?.email}</p>
-                  </div>
-                  <div>
-                    <p>Address:</p>
-                    <p>
-                      {personalInfoData?.address} {personalInfoData?.zipCode}.
-                    </p>
-                  </div>
-                  <div>
-                    <p>Country:</p>
-                    <p>{personalInfoData?.countryName}</p>
-                  </div>
-                  <div>
-                    <p>Date Of Birth:</p>
-                    <p>{formatDate(personalInfoData?.dateOfBirth)}</p>
+
+                  <div className={styles.institutionReview}>
+                    <div>
+                      <p>First Name:</p>
+                      <p>{personalInfoData?.fName}</p>
+                    </div>
+                    <div>
+                      <p>Middle Name:</p>
+                      <p>{personalInfoData?.mNane}</p>
+                    </div>
+                    <div>
+                      <p>Last Name:</p>
+                      <p>{personalInfoData?.lName}</p>
+                    </div>
+                    <div>
+                      <p>Gender:</p>
+                      <p>{personalInfoData?.gender}</p>
+                    </div>
+                    <div>
+                      <p>Phone No:</p>
+                      <p>{personalInfoData?.phoneNo}</p>
+                    </div>
+                    <div>
+                      <p>Email:</p>
+                      <p>{personalInfoData?.email}</p>
+                    </div>
+                    <div>
+                      <p>Address:</p>
+                      <p>
+                        {personalInfoData?.address} {personalInfoData?.zipCode}.
+                      </p>
+                    </div>
+                    <div>
+                      <p>Country:</p>
+                      <p>{personalInfoData?.countryName}</p>
+                    </div>
+                    <div>
+                      <p>Date Of Birth:</p>
+                      <p>{formatDate(personalInfoData?.dateOfBirth)}</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+          </section>
+          <div className={styles.payment}>
+            <h3>Payment Details</h3>
+            <div className={styles.discount}>
+              <div className={styles.paymentInput}>
+                <input
+                  value={couponCode}
+                  onChange={(e) => setCouponCode(e.target.value)}
+                  placeholder="Enter Coupon Code"
+                />
+              </div>
+              <button
+                onClick={handleApplyDiscount}
+                disabled={applyDiscountMutation?.isPending}
+              >
+                {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
+              </button>
+            </div>
+            <section className={styles.breakdown}>
+              <div className={styles.breakdownItem}>
+                <h6>Application Fee</h6>
+                <p>{formatCurrency(user?.earlyApplicationAmount ?? 0)}</p>
+              </div>
+              {shouldPayLateApplicationFee && (
+                <div className={styles.breakdownItem}>
+                  <h6>Late Application Fee</h6>
+                  <p>{formatCurrency(lateFee)}</p>
+                </div>
+              )}
+              {discountAmount > 0 && (
+                <div className={styles.breakdownItem}>
+                  <h6>Discount</h6>
+                  <p>- {formatCurrency(discountAmount)}</p>
+                </div>
+              )}
+              <Divider />
+              <div className={styles.breakdownItem}>
+                <h6>Total Price</h6>
+                <p>
+                  {discountAmount > 0 && (
+                    <s>{formatCurrency(user?.amount ?? 0)}</s>
+                  )}
+                  &nbsp; {formatCurrency(totalAmount ?? 0)}
+                </p>
+              </div>
+              <Divider />
+            </section>
           </div>
-        </section>
+        </div>
 
         {user && user?.programType?.toLowerCase()?.includes("msc") && (
           <section className={styles.reviewContainer}>

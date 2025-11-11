@@ -10,6 +10,15 @@ interface UserData {
   phoneNo: string;
   applicationName: string;
   sessionId: number;
+  amount?: number;
+  applicationBatchId?: number;
+  earlyApplicationAmount?: number;
+  lateApplicationAmount?: number;
+  isPersonalInfoSubmitted?: boolean;
+  isqualificationSubmitted?: boolean;
+  isworkhistorySubmitted?: boolean;
+  iInstitutionSubmitted?: boolean;
+  isPaymentSubmitted?: boolean;
 }
 
 interface ForgotPasswordPayload {
@@ -113,4 +122,21 @@ interface DisplayTabPayload {
   sessionId: number;
   batchName: string;
   programType: number;
+}
+
+interface CouponDiscountPayload {
+  couponCode: string;
+  applicantId: string;
+}
+
+interface APIResponse<T> {
+  code: number;
+  message: string;
+  data: T;
+}
+
+interface CouponDiscount {
+  totalAmount: number;
+  discountedAmount: number;
+  discountAmount: number;
 }

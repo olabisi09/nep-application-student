@@ -1,10 +1,11 @@
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 2.5rem;
-  row-gap: 2rem;
+  column-gap: 40px;
+  row-gap: 32px;
+  align-items: flex-end;
 
-  @media (max-width: 1024px) {
+  @media (max-width: 64rem) {
     grid-template-columns: 1fr;
     // row-gap: 0;
   }
@@ -13,51 +14,51 @@
 .noGrid {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-block: 2rem;
+  gap: 32px;
+  margin-block: 32px;
 }
 
 .headerSection {
-  padding-inline: 2.813rem;
-  padding-block: 2.125rem;
+  padding-inline: 45.008px;
+  padding-block: 34px;
 }
 
 .section,
 .docSection {
   display: flex;
   flex-direction: column;
-  gap: 0rem;
-  padding-inline: 2.813rem;
-  padding-block-start: 2.125rem;
+  gap: 0px;
+  padding-inline: 45.008px;
+  padding-block-start: 34px;
 
   & > h5 {
-    font-size: 2.4rem;
+    font-size: 38.4px;
     font-weight: bold;
   }
 
   & > p {
-    font-size: 1.8rem;
+    font-size: 28.8px;
   }
 
-  @media screen and (max-width: 767px) {
+  @media screen and (max-width: 47.9375rem) {
     & > h2 {
-      font-size: 1.8rem;
+      font-size: 28.8px;
     }
 
     & > p {
-      font-size: 1.6rem;
+      font-size: 25.6px;
     }
 
-    padding-inline: 4rem;
+    padding-inline: 64px;
   }
 }
 
 .btn {
-  margin-block-start: 3rem;
+  margin-block-start: 48px;
 }
 
 .docSection {
-  gap: 2rem;
+  gap: 32px;
 }
 
 .date {
@@ -65,38 +66,38 @@
 }
 
 .image {
-  margin-block-start: 1rem;
-  margin-block-end: 0.5rem;
+  margin-block-start: 16px;
+  margin-block-end: 8px;
 
-  background-color: #f6fbf3;
-  width: 11.8rem;
-  height: 9.8rem;
+  background-color: var(--color-light-quaternary);
+  width: 188.8px;
+  height: 156.8px;
   display: flex;
   justify-content: center;
   align-items: center;
-  border: 0.5px solid #8dc467;
-  border-radius: 0.5rem;
+  border: .0313rem solid var(--color-primary);
+  border-radius: 8px;
 }
 
 .nyscUpload {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 32px;
   padding-inline: 0;
-  padding-block: 2.125rem;
+  padding-block: 34px;
 }
 
 .upload {
   width: 100%;
-  background-color: #f6fbf3;
-  border: 0.5px solid #8dc467;
+  background-color: var(--color-light-quaternary);
+  border: .0313rem solid var(--color-primary);
   font-family: "Nunito Sans", sans-serif;
-  padding-block: 1.25rem;
-  padding-inline: 2.5rem;
+  padding-block: 20px;
+  padding-inline: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 4px;
+  border-radius: .25rem;
 
   & ul {
     list-style-position: inside;
@@ -107,39 +108,39 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.643rem;
+  gap: 10.288px;
 
   & button {
     border: none;
     outline: none;
     background: transparent;
-    color: #11643c;
+    color: var(--color-primary);
     text-align: center;
     font-weight: 800;
-    font-size: 1.143rem;
+    font-size: 18.288px;
   }
 }
 
 .formContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
-  padding-inline: 2.813rem;
-  padding-block: 2.125rem;
+  gap: 25.6px;
+  padding-inline: 45.008px;
+  padding-block: 34px;
 }
 
 .buttonWrapper {
   display: flex;
   justify-content: center;
-  margin-block-start: 2rem;
+  margin-block-start: 32px;
 
   & > div {
     display: flex;
-    gap: 1rem;
+    gap: 16px;
     width: 40%;
 
     & button {
-      border-radius: 0.5rem;
+      border-radius: 8px;
     }
   }
 }
@@ -147,20 +148,20 @@
 .primaryButton {
   background-color: var(--color-white) !important;
   color: #11643c;
-  border: 1px solid #11643c;
+  border: .0625rem solid #11643c;
 }
 
 .add {
   display: flex;
   align-items: center;
   align-self: center;
-  gap: 1rem;
+  gap: 16px;
   text-decoration: underline;
-  font-size: 1.4rem;
+  font-size: 22.4px;
 }
 
 .uploadContainer {
-  margin-block-start: 4rem;
+  margin-block-start: 64px;
 }
 
 .addSubject {
@@ -170,11 +171,11 @@
   color: #333333;
   display: flex;
   align-items: center;
-  gap: 0.571rem;
+  gap: 9.136px;
 
   & span:first-child {
     font-weight: 800;
-    font-size: 34px;
+    font-size: 2.125rem;
   }
 
   & span:nth-child(2) {
@@ -189,28 +190,28 @@
   color: #333333;
   display: flex;
   align-items: center;
-  gap: 0.571rem;
+  gap: 9.136px;
 
   & > div {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #11643c;
-    border-radius: 4px;
-    width: 2.286rem;
-    height: 2.286rem;
+    border: .0625rem solid var(--color-primary);
+    border-radius: .25rem;
+    width: 36.576px;
+    height: 36.576px;
 
     & span {
       display: block;
       font-weight: 800;
-      font-size: 2.286rem;
+      font-size: 36.576px;
       color: var(--color-primary);
     }
   }
 
   & > span {
     text-decoration: underline;
-    font-size: 1.429rem;
+    font-size: 22.864px;
   }
 }
 
@@ -223,21 +224,83 @@
 .reviewWrapper {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  margin-block-end: 6rem;
+  gap: 48px;
+  margin-block-end: 96px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+}
+
+.payment {
+  background-color: #F7F7F7;
+  padding-inline: 32px;
+  padding-block: 32px;
+  height: min-content;
+
+  & h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+.discount {
+  display: flex;
+  gap: .625rem;
+  margin-block-start: 32px;
+
+  input {
+    flex: 1;
+    padding: 8px;
+    border: .0625rem solid #ccc;
+    border-radius: .25rem;
+    font-size: 16px;
+  }
+
+  button {
+    color: #ffffff;
+    background-color: #C46775;
+    border-radius: .1875rem;
+    padding-inline: 30px;
+    padding-block: 8px;
+    outline: none;
+    border: none;
+  }
+}
+
+.breakdown {
+  margin-block-start: 32px;
+}
+
+.breakdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  & h6 {
+    font-weight: 500;
+    font-size: 18px;
+  }
+
+  & p {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 150%;
+  }
 }
 
 .reviewContainer {
-  margin-inline: 2rem;
-  margin-block-start: 2rem;
+  margin-inline: 32px;
+  margin-block-start: 32px;
 
   & > div {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 16px;
 
     & > div > h5 {
-      font-size: 2.4rem;
+      font-size: 38.4px;
       font-weight: bold;
     }
   }
@@ -245,37 +308,37 @@
 
 .reviewContainer > div > div:first-child {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .reviewContainer > div > div:last-child {
   display: flex;
-  gap: 1rem;
+  gap: 16px;
 
   & > div:first-child {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 16px;
   }
 }
 
 .divider {
   border-color: #000000;
   height: 90%;
-  border-width: 2px;
+  border-width: .125rem;
 }
 
 .dashedDivider {
   border-color: #000000;
-  border-width: 2px !important;
+  border-width: .125rem !important;
   height: 10%;
 }
 
 .textWrapper {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  font-size: 1.4rem;
+  gap: 32px;
+  font-size: 22.4px;
 
   & > div:nth-child(2) {
     width: 30%;
@@ -286,11 +349,11 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 1rem;
+  gap: 16px;
 
   & > div {
     display: flex;
-    gap: 0.5rem;
+    gap: 8px;
 
     & > p:first-child {
       white-space: nowrap;
@@ -306,18 +369,18 @@
 .formWrapper {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 22.4px;
 }
 
 .result {
   display: flex;
-  gap: 2rem;
+  gap: 32px;
 }
 
 .result > div {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 16px;
   width: 60%;
 }
 
@@ -328,18 +391,18 @@
 
 .qualification {
   display: flex;
-  // gap: 5rem;
+  // gap: 80px;
 }
 
 .subject {
   display: flex;
   flex-direction: column;
-  margin-inline-start: 1rem;
+  margin-inline-start: 16px;
 }
 
 .subject > div > div {
   display: flex;
-  gap: 2rem;
+  gap: 32px;
 }
 
 .docStyle {
@@ -352,7 +415,7 @@
   }
 
   & p:first-child {
-    margin-block-end: 1rem;
+    margin-block-end: 16px;
   }
 }
 
@@ -364,9 +427,9 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 2.143rem;
-  padding-inline: 2.813rem;
-  margin-block-start: 6rem;
+  gap: 34.288px;
+  padding-inline: 45.008px;
+  margin-block-start: 96px;
 
   & button {
     width: auto;
@@ -375,7 +438,7 @@
   & button:first-child {
     color: var(--color-primary);
     background-color: #fff !important;
-    border: 1px solid var(--color-primary);
+    border: .0625rem solid var(--color-primary);
   }
 }
 
@@ -390,7 +453,8 @@
 }
 
 .buttonSize {
-  width: 25%;
+  width: min-content;
+  padding-inline: 1rem;
 }
 
 .loader {
@@ -399,7 +463,7 @@
 }
 
 .certificateLink {
-  color: var(--color-light-green) !important;
+  color: var(--color-primary) !important;
   text-decoration: underline;
   cursor: pointer;
   white-space: nowrap;
