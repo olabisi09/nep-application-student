@@ -34,7 +34,7 @@ const DashboardLayout = () => {
         width={"70%"}
         style={{
           fontFamily: "BRFirma-Medium, sans-serif",
-          background: "#800020",
+          background: "#8F0024",
         }}
       >
         <Sidebar />
