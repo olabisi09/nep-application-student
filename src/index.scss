@@ -26,7 +26,7 @@ body {
   font-size: 62.5%;
   line-height: 1.875rem;
   background-color: #ffffff;
-  --color-primary: #800020;
+  --color-primary: #8F0024;
   --color-light-green: #8dc467;
   --color-secondary: #111;
   --color-light-secondary: #ae152d;
@@ -34,6 +34,7 @@ body {
   --color-light-quaternary: #F6F2F3;
   --color-white: #ffffff;
   --color-black: #000000;
+  --color-second-black: #151516;
 
   --font-bigger: 1.5rem;
   scroll-behavior: smooth;
@@ -126,7 +127,7 @@ button {
 
 .underline {
 	display: block;
-	background-color: var(--color-secondary);
+	background-color: var(--color-primary);
 	height: 6px;
 	width: 60%;
 }

@@ -1,9 +1,9 @@
-<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="90" height="90" fill="url(#pattern0_29921_1810)"/>
-<defs>
-<pattern id="pattern0_29921_1810" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_29921_1810" transform="scale(0.0111111)"/>
-</pattern>
-<image id="image0_29921_1810" width="90" height="90" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAYAAAA4qEECAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFMUlEQVR4nO2dTWhcVRTHL9SPSv1YWj9ARd246MKYd87Eloj4uRB1EQW1ora6UYg1aOtKd36AYENk7pkECl1m4eeiUhfZiDbyznlJ7UIK6sYPtObDlQm0jpw3Q4k2CYN592Nm7h8uDJOZ99795c4595537nnGJCUlJSUlJSUlJSUlJXWm6emRbUK1QanjPiZ4lwk/FoKTQvg9EyyyxdWyESzqe/q38jMW3im/Ywfv0GN0eLr+0nwjuz63+LJY+EwI/xTC5hbbshB8KgSjRR2vM/2sr97Dy5iyvWzhCyY8VwHc9ZuFs0x4nC08NXNkeLvpF52aGL5cR5pY+NkZ3A0aW/idCd7MaeAq06vKaeDiwuKrbGHBN+B1gC8IwZhek+kl5Y1sDxN8GxrwBcAJvhPCe0y3S20iW/yALf4dGurGo1uvDcZPH37gUtONKupwoxCeCA1SOm7APIm3mG6S/hwrmqY1PbflvJHdbbpBeQMfFQt/RQCt+X9aa0EEj5uYxRZecDonJk+wCc8VDXjexKiCao/o4iA0JKkQdt7Ax0xMUrvGBCuh4UjVsC2uFpTdZ2KQ1OHWLnV8zQ7bck5DNweFrHNPnRZFAKPptFnMg86zdTHiyOsfnJ0Y3KlNX8dhlmA8CGQhHHax4mMLBy88FzwYGrb2NSfY7RXyzBvDF4nFeRcdmp0Y3LneOfNG7f7Q83ON13gNRGkUzlVnchq4ZqPzRjGyCQ94gfzl1NAVbkOdcGiz80cA+4zG1J2DZsLXHP88VxRm3LBhzHnYUwh/cd0Rbt2AfWizawlss3/VW3HOQEsdn/bVGY4f9hPOQOuNVJ+d4ahhwzEnkPW2fYigEUcKu4zwuUhlKPMuvI8ajNpBMuFLlYNuJ7cEAS2xjmwLH1YKWVOs2MJSSNASIWxlUmn6WZkLFxiyRGpGeBIGKgSN+0MDlkhHNlt4tjLQmtUZGq5ECpsJ36oMtFj8JDRYiRV2lQ7RVUhUesBms4WiMtBM+GNooBIpbLb4Q2WghfCP0DClGtiHHJz7TGWg1RaGBikV2OyTk3C1i39wAv0f8dTQtVGD7h3Tga/HbTqSM2z6cYZpetf0Mr1LCxb0s2BJS3D0tASv477Qzk5iW3q3W9GAZ6oDncKkzY1A54S3VwY6Bf7RT+Bf1dpbncyFuHKEa0CPBrPJFNddlfNmw2YvVg66XL6mdIPmmtF8dqPM163DJjzer7ML8ZVA0wKd7U2Q0X1KWJnk6KH8A0c9kj0kObpOQpeIHd+/BwK8Yro9EZ3X2cMSE2QNi84d3bXDOeh2Z8dcdWR2E08eAWR1gqPG52YhJpzzCTrvx81CrY5ne9wUPIFDMY5k7WtRxzu9Ql4DYNxBh1YVtu7O0qavQ0NuX9f7JugWZYt5aAjiHDJ8c2r6tktMSOmG9FZBv56FvDTXyG4yMaiow12hHZU4gYyrUod7TUySevZwrxVGKag2YmKUlsfphVI/0how+03Mapf86VozwgQr0ZX42az0Tzc6SLawpP7GdJN4qnaDWPw6NDzptFnMg5f02WIpoPHYS2bqYiT4PLkK5QS7o0wrszgfbFntOBB1QMOMwQGX1wCjek2mVzV3dNcO7SQT/OTdTBD8poW6TxzOrjT9opkjw9uLBj4pFj53utApjw3H9B5fX5WeX08apdMN7EzwUftpFFsduYt6LM27cJYS0O2anh7ZpvlsTLXnhPBtzQbSHOTy8SAWFs4/HqR1O03fK/Qz+lndxarfTY8HSUpKSkpKSkpKSkpKMp3rH1pnZLos/SPuAAAAAElFTkSuQmCC"/>
-</defs>
+<svg width="71" height="71" viewBox="0 0 71 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="70.7273" y="70.7273" width="70.7273" height="70.7273" rx="35.3636" transform="rotate(180 70.7273 70.7273)" fill="#751423"/>
+<mask id="mask0_42673_43101" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8" y="16" width="39" height="39">
+<rect x="46.7273" y="54.7273" width="38.7273" height="38.7273" transform="rotate(180 46.7273 54.7273)" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_42673_43101)">
+<path d="M30.5909 19.228L46.7273 35.3643L30.5909 51.5007L27.7267 48.6365L40.9989 35.3643L27.7267 22.0922L30.5909 19.228Z" fill="white"/>
+</g>
 </svg>
