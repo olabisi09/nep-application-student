@@ -32,23 +32,23 @@ const Review = () => {
     queries: [
       {
         queryKey: ["get-institution"],
-        queryFn: () => getInstitutionByApplicantId(user?.applicantId ?? ''),
+        queryFn: () => getInstitutionByApplicantId(user?.applicantId ?? ""),
       },
       {
         queryKey: ["get-work-history"],
-        queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ''),
+        queryFn: () => getWorkHistoryByApplicantId(user?.applicantId ?? ""),
       },
       {
         queryKey: ["get-nysc-upload"],
-        queryFn: () => getUploadNyscByApplicantId(user?.applicantId ?? ''),
+        queryFn: () => getUploadNyscByApplicantId(user?.applicantId ?? ""),
       },
       {
         queryKey: ["get-personal-info-id"],
-        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ''),
+        queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
       },
       {
         queryKey: ["get-all-qualification"],
-        queryFn: () => getQualificationByApplicantId(user?.applicantId ?? ''),
+        queryFn: () => getQualificationByApplicantId(user?.applicantId ?? ""),
       },
     ],
   });
@@ -78,7 +78,7 @@ const Review = () => {
     const payload: ProcessPaymentPayload = {
       amount: 0,
       redirectUrl: "http://174.142.93.40:3031/payments",
-      applicantId: user?.applicantId ?? '',
+      applicantId: user?.applicantId ?? "",
     };
 
     try {
@@ -107,7 +107,7 @@ const Review = () => {
   }, [processPaymentMutation?.data?.paymentReference, paymentReference]);
 
   const handlePrevClick = () => {
-    setPageIndex(pageIndex - 1);
+    setPageIndex(pageIndex > 1 ? pageIndex - 1 : pageIndex);
   };
 
   const handleExit = useCallback(() => {
@@ -328,7 +328,7 @@ const Review = () => {
 
                         <div className={styles.qualification}>
                           <p>O'level Result:</p>
-                          
+
                           <div className={styles.subject}>
                             {item?.subjects?.map((subject) => (
                               <div>

@@ -19,7 +19,7 @@ const Onboarding = () => {
 
   const tabParams = {
     sessionId: user?.sessionId ?? 0,
-    batchName: user?.applicationName ?? '',
+    batchName: user?.applicationName ?? "",
     programType: user?.programTypeId ?? 0,
   };
 
@@ -55,9 +55,7 @@ const Onboarding = () => {
     if (isLoading) return <p>Loading...</p>;
     if (isError) return <p>Error: {error.message}</p>;
 
-    const currentTab = data?.data.find(
-      (tab) => tab.tabNumber === Number(pageIndex)
-    );
+    const currentTab = data?.data.find((tab) => tab.tabNumber === pageIndex);
 
     if (currentTab && isValidTabName(currentTab.tabName.trim())) {
       return tabComponents[currentTab.tabName.trim() as TabNames];
@@ -66,9 +64,13 @@ const Onboarding = () => {
   };
 
   const displaySteps =
-    data?.data?.map((item) => {
-      return item?.tabName;
-    }) ?? [];
+    data?.data
+      ?.sort((a, b) => a.tabNumber - b.tabNumber)
+      ?.map((item) => {
+        return item?.tabName;
+      }) ?? [];
+
+  console.log(displaySteps);
 
   return (
     <main className={styles.onboarding}>

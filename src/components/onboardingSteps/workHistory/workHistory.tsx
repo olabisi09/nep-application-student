@@ -137,7 +137,7 @@ const WorkHistory = () => {
   };
 
   const handlePrevState = () => {
-    setPageIndex(pageIndex - 1);
+    setPageIndex(pageIndex > 1 ? pageIndex - 1 : pageIndex);
   };
 
   const handleNextClick = () => {
@@ -147,7 +147,7 @@ const WorkHistory = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      setPageIndex(pageIndex + 1);
+      setPageIndex(pageIndex < 5 ? pageIndex + 1 : pageIndex);
     }
   };
 

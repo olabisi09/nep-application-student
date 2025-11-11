@@ -139,7 +139,7 @@ const Qualification = () => {
     const payload = new FormData();
     try {
       payload.append("Id", currentId ? `${currentId}` : "0");
-      payload.append("ApplicantId", user?.applicantId ?? '');
+      payload.append("ApplicantId", user?.applicantId ?? "");
       payload.append("QualificationType", values.qualificationType);
       payload.append("ExamNumber", values.examNumber);
       if (values.certificate) {
@@ -169,7 +169,7 @@ const Qualification = () => {
       });
     } catch (error: any) {
       console.log(error);
-      
+
       notification.error({
         message: "Error",
         description: error?.response?.data?.message,
@@ -321,7 +321,7 @@ const Qualification = () => {
   };
 
   const handlePrevClick = () => {
-    setPageIndex(pageIndex - 1);
+    setPageIndex(pageIndex > 1 ? pageIndex - 1 : pageIndex);
   };
 
   const handleNextClick = () => {
@@ -331,7 +331,7 @@ const Qualification = () => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      setPageIndex(pageIndex + 1);
+      setPageIndex(pageIndex < 5 ? pageIndex + 1 : pageIndex);
     }
   };
 

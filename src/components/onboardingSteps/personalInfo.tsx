@@ -311,7 +311,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         description: "Please completely fill the form to proceed",
       });
     } else {
-      setPageIndex(pageIndex + 1);
+      setPageIndex(pageIndex < 5 ? pageIndex + 1 : pageIndex);
     }
   };
 
