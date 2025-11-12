@@ -19,6 +19,10 @@ interface UserData {
   isworkhistorySubmitted?: boolean;
   iInstitutionSubmitted?: boolean;
   isPaymentSubmitted?: boolean;
+  applicationStartDate?: string;
+  applicationEndDate?: string;
+  lateApplicationStartDate?: string;
+  lateApplicationEndDate?: string;
 }
 
 interface ForgotPasswordPayload {

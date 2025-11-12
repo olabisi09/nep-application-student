@@ -53,6 +53,20 @@
   }
 }
 
+.btnGroup {
+  margin-block-start: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  & .saveBtn {
+    color: var(--color-primary);
+    background-color: #fff !important;
+    border: .0625rem solid var(--color-primary);
+  }
+}
+
 .btn {
   margin-block-start: 48px;
 }

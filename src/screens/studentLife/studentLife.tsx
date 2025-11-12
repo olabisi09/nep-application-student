@@ -328,7 +328,7 @@ const StudentLife = () => {
 
           <div>
             {summary.map((item, index) => (
-              <div className={styles.summary} key={index}>
+              <div className={styles.summaryItem} key={index}>
                 <a href={item.action}>
                   <p>{item.name}</p>
                 </a>

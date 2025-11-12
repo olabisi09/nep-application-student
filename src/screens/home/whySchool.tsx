@@ -6,7 +6,7 @@ interface ComponentProps {
   whys: WhyUs[];
 }
 
-const WhyKwararafa: FC<ComponentProps> = ({ whys }) => {
+const WhySchool: FC<ComponentProps> = ({ whys }) => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -44,4 +44,4 @@ const WhyKwararafa: FC<ComponentProps> = ({ whys }) => {
   );
 };
 
-export default WhyKwararafa;
+export default WhySchool;

@@ -6,7 +6,7 @@ body {
 .hero {
   width: 100%;
   min-height: 700px;
-  background-image: url("../../assets/home-hero.png");
+  background-image: url("../../assets/home-hero-2.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -20,7 +20,7 @@ body {
   @media screen and (min-width: 768px) {
     width: 100%;
     min-height: 700px;
-    background-image: url("../../assets/home-hero.png");
+    background-image: url("../../assets/home-hero-2.png");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -162,7 +162,7 @@ body {
 }
 
 .faq {
-  background-color: var(--color-secondary);
+  background-color: var(--color-light-quaternary);
   padding-inline: 5.167rem;
   padding-block: 3.5rem;
   display: flex;
@@ -180,16 +180,16 @@ body {
 
 .faqHeading {
   // width: 510px;
+  & h2 {
+    color: var(--color-primary);
+  }
   @media screen and (min-width: 768px) {
     // width: 1px;
   }
 }
 
 .faqDescription {
-  font-size: 1.5rem;
-  @media screen and (min-width: 768px) {
-    font-size: 0.5px;
-  }
+  font-size: 1.5rem !important;
 }
 
 .answers {

@@ -98,6 +98,11 @@ button {
   cursor: pointer;
   font-family: "Questrial", sans-serif;
   color: var(--color-white);
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 }
 
 .btn-group {

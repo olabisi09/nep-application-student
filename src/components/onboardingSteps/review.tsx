@@ -20,12 +20,21 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "../../custom";
 import { routes } from "../../routes";
 import { formatCurrency } from "../../utils/currency";
+import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
   const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
+  const {
+    isLateApplicationPeriod,
+    shouldPayLateApplicationFee,
+    lateApplicationFee,
+  } = useApplicationPeriod();
   const [visible, setVisible] = useState(false);
   const [couponCode, setCouponCode] = useState("");
+  const [discountStatus, setDiscountStatus] = useState<
+    "success" | "error" | ""
+  >("");
 
   const { notification } = App.useApp();
 
@@ -108,6 +117,7 @@ const Review = () => {
   };
 
   const handleApplyDiscount = async () => {
+    setDiscountStatus("");
     const payload: CouponDiscountPayload = {
       couponCode: couponCode,
       applicantId: user?.applicantId ?? "",
@@ -119,10 +129,12 @@ const Review = () => {
             message: "Success",
             description: data?.message,
           });
+          setDiscountStatus("success");
         },
       });
     } catch (error: any) {
       setCouponCode("");
+      setDiscountStatus("error");
       notification.error({
         message: "Error",
         description: error?.response?.data?.message,
@@ -130,6 +142,7 @@ const Review = () => {
     }
   };
 
+  const isLateApplication = isLateApplicationPeriod();
   const discountAmount = applyDiscountMutation?.data?.data?.discountAmount ?? 0;
   const totalAmount =
     applyDiscountMutation?.data?.data?.discountedAmount ?? user?.amount ?? 0;
@@ -167,12 +180,6 @@ const Review = () => {
 
     navigate(routes.auth.landing);
   }, [navigate, setUser]);
-
-  const shouldPayLateApplicationFee =
-    user?.lateApplicationAmount !== undefined &&
-    user?.amount === user?.lateApplicationAmount;
-  const lateFee =
-    (user?.lateApplicationAmount ?? 0) - (user?.earlyApplicationAmount ?? 0);
 
   if (isInstitutionLoading || isWorkHistoryLoading || isNyscUploadLoading) {
     return <Spin size="large" />;
@@ -278,21 +285,34 @@ const Review = () => {
           </section>
           <div className={styles.payment}>
             <h3>Payment Details</h3>
-            <div className={styles.discount}>
-              <div className={styles.paymentInput}>
-                <input
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value)}
-                  placeholder="Enter Coupon Code"
-                />
+            <section>
+              <div className={styles.discount}>
+                <div className={styles.paymentInput}>
+                  <input
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value)}
+                    placeholder="Enter Coupon Code"
+                  />
+                </div>
+                <button
+                  onClick={handleApplyDiscount}
+                  disabled={applyDiscountMutation?.isPending}
+                >
+                  {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
+                </button>
               </div>
-              <button
-                onClick={handleApplyDiscount}
-                disabled={applyDiscountMutation?.isPending}
-              >
-                {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
-              </button>
-            </div>
+              {discountStatus && (
+                <small
+                  style={{
+                    color: discountStatus === "success" ? "green" : "red",
+                  }}
+                >
+                  {discountStatus === "success"
+                    ? "Discount applied"
+                    : "Invalid code"}
+                </small>
+              )}
+            </section>
             <section className={styles.breakdown}>
               <div className={styles.breakdownItem}>
                 <h6>Application Fee</h6>
@@ -301,7 +321,7 @@ const Review = () => {
               {shouldPayLateApplicationFee && (
                 <div className={styles.breakdownItem}>
                   <h6>Late Application Fee</h6>
-                  <p>{formatCurrency(lateFee)}</p>
+                  <p>{formatCurrency(lateApplicationFee)}</p>
                 </div>
               )}
               {discountAmount > 0 && (
@@ -312,7 +332,7 @@ const Review = () => {
               )}
               <Divider />
               <div className={styles.breakdownItem}>
-                <h6>Total Price</h6>
+                <h6>Total</h6>
                 <p>
                   {discountAmount > 0 && (
                     <s>{formatCurrency(user?.amount ?? 0)}</s>

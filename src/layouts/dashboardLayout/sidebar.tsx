@@ -50,11 +50,6 @@ const Sidebar = () => {
         <div className={styles.logo}>
           <JHULogo onClick={handleNavigateToHome} />
         </div>
-
-        {/* <span className={styles.name}>
-          <p>KWARARAFA</p>
-          <p>UNIVERSITY</p>
-        </span> */}
       </div>
 
       <nav className={styles.sidebarNav}>

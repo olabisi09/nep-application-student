@@ -14,9 +14,6 @@ const AuthLayout = () => {
         <div>
           <div onClick={handleNavigation}>
             <LogoIcon height="70" />
-            {/* <h4>
-              KWARARAFA <br /> UNIVERSITY WUKARI
-            </h4> */}
           </div>
         </div>
       </header>

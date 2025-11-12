@@ -76,11 +76,12 @@ const Onboarding = () => {
       }) ?? [];
 
   const handleLogout = () => {
-    resetUser();
-    localStorage.clear();
-    setTimeout(() => {
-      navigate(routes.auth.login);
-    }, 1000);
+    localStorage.removeItem("student-info");
+    localStorage.removeItem("page-index");
+
+    window.location.href = routes.auth.login;
+    // resetUser();
+    //navigate(routes.auth.login, { replace: true });
   };
 
   return (

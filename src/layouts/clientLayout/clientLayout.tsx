@@ -193,7 +193,7 @@ const ClientLayout = () => {
             <p>Any questions?</p>
             <div className="small-gap">
               <Envelope />
-              <span>info@kuw.edu.ng</span>
+              <span>enquiries@jhu.edu.ng</span>
             </div>
 
             <div className="small-gap">
@@ -240,8 +240,9 @@ const ClientLayout = () => {
           ))}
 
           <p>
-            P.M.B 1019 Wukari, Taraba State, Nigeria +234 803 290 0889, +234 816
-            902 4662 Email: info@kuw.edu.ng
+            James Hope University Twin Lakes Estate - Chevron Junction Lekki Epe
+            Expressway Lagos +234 201 515 0401, +234 201 515 0408 Email:
+            enquiries@jhu.edu.ng
           </p>
         </section>
 

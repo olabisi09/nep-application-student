@@ -56,7 +56,7 @@ interface PersonalInfoInit {
 const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
-  const [shouldSubmit, setShouldSubmit] = useState(false);
+  const [shouldContinue, setShouldContinue] = useState(false);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -176,7 +176,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
           // }
 
           onClose();
-          if (shouldSubmit) {
+          if (shouldContinue) {
             handleNextNavigation();
           }
         },
@@ -280,31 +280,31 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
     lga: validator.lga,
   });
 
-  const handleBackNavigate = () => {
-    localStorage.removeItem("student-info");
+  // const handleBackNavigate = () => {
+  //   localStorage.removeItem("student-info");
 
-    // setUser({
-    //   isNewUser: null,
-    //   applicantId: "",
-    //   token: "",
-    //   programType: "",
-    //   firstName: "",
-    //   lastName: "",
-    //   email: "",
-    //   phoneNo: "",
-    //   applicationName: "",
-    //   sessionId: 0,
-    //   programTypeId: 0,
-    // });
+  //   // setUser({
+  //   //   isNewUser: null,
+  //   //   applicantId: "",
+  //   //   token: "",
+  //   //   programType: "",
+  //   //   firstName: "",
+  //   //   lastName: "",
+  //   //   email: "",
+  //   //   phoneNo: "",
+  //   //   applicationName: "",
+  //   //   sessionId: 0,
+  //   //   programTypeId: 0,
+  //   // });
 
-    setUser(undefined);
+  //   setUser(undefined);
 
-    resetUser();
+  //   resetUser();
 
-    setTimeout(() => {
-      navigate(routes.auth.login);
-    }, 1000);
-  };
+  //   setTimeout(() => {
+  //     navigate(routes.auth.login);
+  //   }, 1000);
+  // };
 
   const handleNextNavigation = () => {
     if (Object.keys(personalInfoData)?.length === 0) {
@@ -595,25 +595,34 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                   </div>
                 )}
 
-                <div className={styles.btn}>
+                <div className={styles.btnGroup}>
                   <Button
+                    className={styles.saveBtn}
                     text="Save"
                     type="submit"
                     isLoading={createUpdatePersonalInfoMutation.isPending}
                   />
+                  <Button
+                    text="Save and Continue"
+                    type="button"
+                    onClick={() => {
+                      setShouldContinue(true);
+                      submitForm();
+                    }}
+                    isLoading={createUpdatePersonalInfoMutation.isPending}
+                  />
+                  {/* <OnboardingButtonGroup
+                    isPrevButton={false}
+                    backButtonText="Back"
+                    onClick={handleBackNavigate}
+                    onNextClick={() => {
+                      setShouldContinue(true);
+                      submitForm();
+                    }}
+                    isLoading={createUpdatePersonalInfoMutation.isPending}
+                    isEdit={isEdit}
+                  /> */}
                 </div>
-
-                <OnboardingButtonGroup
-                  isPrevButton={false}
-                  backButtonText="Back"
-                  onClick={handleBackNavigate}
-                  onNextClick={() => {
-                    setShouldSubmit(true);
-                    submitForm();
-                  }}
-                  isLoading={createUpdatePersonalInfoMutation.isPending}
-                  isEdit={isEdit}
-                />
               </Form>
             );
           }}

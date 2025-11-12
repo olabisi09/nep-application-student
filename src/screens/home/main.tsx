@@ -12,7 +12,7 @@ import { RefObject, useEffect, useRef } from "react";
 import { Spin } from "antd";
 import { routes } from "../../routes";
 import { motion } from "framer-motion";
-import WhyKwararafa from "./whyKwararafa";
+import WhySchool from "./whySchool";
 import MotionBox from "../../custom/motionBox";
 
 const Home = () => {
@@ -202,7 +202,7 @@ const Home = () => {
         </div>
       </section>
 
-      <WhyKwararafa whys={whys} />
+      <WhySchool whys={whys} />
 
       <section className={styles.faq}>
         <div className={styles.faqHeading}>

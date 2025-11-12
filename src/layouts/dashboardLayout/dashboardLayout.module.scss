@@ -9,7 +9,7 @@
   // height: 100vh;
   height: 100%;
   white-space: nowrap;
-  background-color: var(--color-primary);
+  background-color: #2B0C12;
   border-inline-end: 1px solid #e5e6e6;
   overflow-y: auto;
   width: 20.4rem;
@@ -79,13 +79,12 @@
     align-items: center;
     gap: 0.62rem;
     background-color: transparent;
-    border-radius: 0.625rem;
     padding-block: 0.87rem;
     padding-inline: 0.5rem;
     color: #ffffff;
 
     &:hover {
-      background-color: #ce9938;
+      background-color: #A22E3B;
       //   color: #11643c;
     }
   }
@@ -126,7 +125,7 @@
 }
 
 .sidebarNav a.activeLink {
-  background-color: #ce9938;
+  background-color: #A22E3B;
   color: #ffffff;
   font-weight: 700;
 }

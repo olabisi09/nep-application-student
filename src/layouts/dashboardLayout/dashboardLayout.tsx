@@ -18,7 +18,7 @@ const DashboardLayout = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["get-personal-info-id"],
-    queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ''),
+    queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
   });
 
   return (
@@ -34,7 +34,7 @@ const DashboardLayout = () => {
         width={"70%"}
         style={{
           fontFamily: "BRFirma-Medium, sans-serif",
-          background: "#8F0024",
+          background: "#2B0C12",
         }}
       >
         <Sidebar />

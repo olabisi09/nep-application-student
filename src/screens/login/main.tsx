@@ -90,6 +90,10 @@ const Login = () => {
             amount: data?.data?.amount,
             earlyApplicationAmount: data?.data?.earlyApplicationAmount || 0,
             lateApplicationAmount: data?.data?.lateApplicationAmount || 0,
+            applicationStartDate: data?.data?.applicationStartDate,
+            applicationEndDate: data?.data?.applicationEndDate,
+            lateApplicationStartDate: data?.data?.lateApplicationStartDate,
+            lateApplicationEndDate: data?.data?.lateApplicationEndDate,
           });
 
           setTimeout(() => {
