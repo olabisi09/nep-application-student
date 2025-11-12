@@ -7,37 +7,21 @@ import { ReactComponent as Payments } from "../../assets/payment.svg";
 import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
 import styles from "./dashboardLayout.module.scss";
-import { useResetAtom } from "jotai/utils";
 import { userAtom } from "../../utils/store";
 import { useAtom } from "jotai";
 import { routes } from "../../routes";
+import { logout } from "../../utils/logout";
 
 const Sidebar = () => {
-  const resetUser = useResetAtom(userAtom);
   const navigate = useNavigate();
   const [user, setUser] = useAtom(userAtom);
 
   const handleUserSignOut = () => {
-    resetUser();
+    setUser(undefined);
     localStorage.removeItem("student-info");
+    localStorage.removeItem("page-index");
 
-    setUser({
-      isNewUser: null,
-      applicantId: "",
-      token: "",
-      programType: "",
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNo: "",
-      applicationName: "",
-      sessionId: 0,
-      programTypeId: 0,
-    });
-
-    localStorage.clear();
-
-    navigate(routes.auth.login);
+    navigate("/login", { replace: true });
   };
 
   const handleNavigateToHome = () => {
@@ -137,7 +121,7 @@ const Sidebar = () => {
           </span>
         </NavLink>
 
-        <span className={styles.logout} onClick={handleUserSignOut}>
+        <span className={styles.logout} onClick={logout}>
           <span className={styles.link}>
             <span>
               <Logout />

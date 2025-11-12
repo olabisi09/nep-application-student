@@ -2,7 +2,6 @@ import { Button, Input, Select } from "../../custom";
 import { ReactComponent as Upload } from "../../assets/upload.svg";
 import styles from "./styles.module.scss";
 import { Form, Formik, FormikValues } from "formik";
-import OnboardingButtonGroup from "./onboardingButtonGroup";
 import React, { FC, useEffect, useRef, useState } from "react";
 import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import {
@@ -17,15 +16,12 @@ import {
   getPersonalInfoByApplicantId,
   getStateByCountryId,
 } from "../../utils/request";
-import { useAtom } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
 import { object } from "yup";
 import { validator } from "../../utils/validator";
-import { useNavigate } from "react-router-dom";
-import { routes } from "../../routes";
-import { useResetAtom } from "jotai/utils";
 
 interface ComponentProps {
   isEdit?: boolean;
@@ -60,12 +56,10 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const [user, setUser] = useAtom(userAtom);
-  const resetUser = useResetAtom(userAtom);
+  const user = useAtomValue(userAtom);
   const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
 
   const queries = useQueries({
@@ -88,8 +82,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
         refetchOnWindowFocus: true,
       },
       {
-        queryKey: ["get-personal-info-id"],
+        queryKey: ["get-personal-info-id", user?.applicantId],
         queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
+        enabled: !!user?.applicantId,
       },
       { queryKey: ["get-all-gender"], queryFn: getAllGender },
       { queryKey: ["get-all-title"], queryFn: getAllTitle },

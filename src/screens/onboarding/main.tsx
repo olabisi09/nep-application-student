@@ -8,18 +8,16 @@ import {
   Review,
   WorkHistory,
 } from "../../components/onboardingSteps";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { useQuery } from "@tanstack/react-query";
 import { getAllDisplayTab } from "../../utils/request";
 import { useNavigate } from "react-router-dom";
-import { routes } from "../../routes";
-import { useResetAtom } from "jotai/utils";
+import { logout } from "../../utils/logout";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
-  const user = useAtomValue(userAtom);
-  const resetUser = useResetAtom(userAtom);
+  const [user, setUser] = useAtom(userAtom);
   const navigate = useNavigate();
 
   const tabParams = {
@@ -75,21 +73,20 @@ const Onboarding = () => {
         return item?.tabName;
       }) ?? [];
 
-  const handleLogout = () => {
-    localStorage.removeItem("student-info");
-    localStorage.removeItem("page-index");
+  // const handleLogout = () => {
+  //   setUser(undefined);
+  //   localStorage.removeItem("student-info");
+  //   localStorage.removeItem("page-index");
 
-    window.location.href = routes.auth.login;
-    // resetUser();
-    //navigate(routes.auth.login, { replace: true });
-  };
+  //   navigate("/login", { replace: true });
+  // };
 
   return (
     <main className={styles.onboarding}>
       <nav className={styles.nav}>
         <Logo />
       </nav>
-      <button onClick={handleLogout} className={styles.logout}>
+      <button onClick={logout} className={styles.logout}>
         Logout
       </button>
 
