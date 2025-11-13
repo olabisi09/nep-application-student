@@ -285,34 +285,36 @@ const Review = () => {
           </section>
           <div className={styles.payment}>
             <h3>Payment Details</h3>
-            <section>
-              <div className={styles.discount}>
-                <div className={styles.paymentInput}>
-                  <input
-                    value={couponCode}
-                    onChange={(e) => setCouponCode(e.target.value)}
-                    placeholder="Enter Coupon Code"
-                  />
+            {isLateApplication ? null : (
+              <section>
+                <div className={styles.discount}>
+                  <div className={styles.paymentInput}>
+                    <input
+                      value={couponCode}
+                      onChange={(e) => setCouponCode(e.target.value)}
+                      placeholder="Enter Coupon Code"
+                    />
+                  </div>
+                  <button
+                    onClick={handleApplyDiscount}
+                    disabled={applyDiscountMutation?.isPending}
+                  >
+                    {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
+                  </button>
                 </div>
-                <button
-                  onClick={handleApplyDiscount}
-                  disabled={applyDiscountMutation?.isPending}
-                >
-                  {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
-                </button>
-              </div>
-              {discountStatus && (
-                <small
-                  style={{
-                    color: discountStatus === "success" ? "green" : "red",
-                  }}
-                >
-                  {discountStatus === "success"
-                    ? "Discount applied"
-                    : "Invalid code"}
-                </small>
-              )}
-            </section>
+                {discountStatus && (
+                  <small
+                    style={{
+                      color: discountStatus === "success" ? "green" : "red",
+                    }}
+                  >
+                    {discountStatus === "success"
+                      ? "Discount applied"
+                      : "Invalid code"}
+                  </small>
+                )}
+              </section>
+            )}
             <section className={styles.breakdown}>
               <div className={styles.breakdownItem}>
                 <h6>Application Fee</h6>
