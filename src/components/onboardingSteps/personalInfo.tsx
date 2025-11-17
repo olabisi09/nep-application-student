@@ -22,6 +22,7 @@ import { App, Spin } from "antd";
 import { formatDate } from "../../utils/formatDate";
 import { object } from "yup";
 import { validator } from "../../utils/validator";
+import { useFileValidator } from "../../hooks/useFileValidator";
 
 interface ComponentProps {
   isEdit?: boolean;
@@ -50,6 +51,7 @@ interface PersonalInfoInit {
 }
 
 const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
+  const { validateFile } = useFileValidator();
   const [countryId, setCountryId] = useState(0);
   const [stateId, setStateId] = useState(0);
   const [shouldContinue, setShouldContinue] = useState(false);
@@ -187,7 +189,19 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      setUploadedImage(file);
+      const { isValidType, isValidSize } = validateFile(file, {
+        allowedTypes: ["image/jpeg", "image/png", "image/jpg"],
+        maxSizeMB: 0.24,
+      });
+      if (isValidType && isValidSize) {
+        setUploadedImage(file);
+      } else {
+        notification.error({
+          message: "Invalid file",
+          description:
+            "Please upload a valid image file (JPEG, PNG, JPG) under 240 KB.",
+        });
+      }
     }
   };
 
@@ -385,7 +399,9 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                 ref={fileInputRef}
                 onChange={handleImageUpload}
               />
-              {!uploadedImage && <button>Upload Passport</button>}
+              <button>
+                {uploadedImage ? "Change Passport" : "Upload Passport"}
+              </button>
             </div>
           </div>
         </section>

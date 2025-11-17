@@ -12,9 +12,10 @@ export const useApplicationPeriod = () => {
   const isApplicationPeriodActive = () => {
     const currentDate = new Date();
     const applicationStartDate = new Date(user?.applicationStartDate || "");
-    const applicationEndDate = new Date(user?.applicationEndDate || "");
+    const lateApplicationEndDate = new Date(user?.lateApplicationEndDate || "");
     return (
-      currentDate >= applicationStartDate && currentDate <= applicationEndDate
+      currentDate >= applicationStartDate &&
+      currentDate <= lateApplicationEndDate
     );
   };
   const isLateApplicationPeriod = () => {

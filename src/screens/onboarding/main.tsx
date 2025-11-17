@@ -14,11 +14,13 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllDisplayTab } from "../../utils/request";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../utils/logout";
+import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
   const [user, setUser] = useAtom(userAtom);
   const navigate = useNavigate();
+  const { isApplicationPeriodActive } = useApplicationPeriod();
 
   const tabParams = {
     sessionId: user?.sessionId ?? 0,
@@ -80,6 +82,30 @@ const Onboarding = () => {
 
   //   navigate("/login", { replace: true });
   // };
+  const isActiveApplicationPeriod = isApplicationPeriodActive();
+
+  if (!isActiveApplicationPeriod) {
+    return (
+      <main className={styles.onboarding}>
+        <nav className={styles.nav}>
+          <Logo />
+        </nav>
+        <button onClick={logout} className={styles.logout}>
+          Logout
+        </button>
+        <hr className={styles.divider} />
+        <br />
+
+        <div className={styles.card}>
+          <h2>Application Period Inactive</h2>
+          <p>
+            The application period is currently inactive. Please check back
+            later.
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className={styles.onboarding}>

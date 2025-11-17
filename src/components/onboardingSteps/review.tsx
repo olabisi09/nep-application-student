@@ -158,6 +158,10 @@ const Review = () => {
     setPageIndex(pageIndex > 1 ? pageIndex - 1 : pageIndex);
   };
 
+  const isValidDate = (date: string | null) => {
+    return date !== null && date.includes("0001-01-01") === false;
+  };
+
   const handleExit = useCallback(() => {
     setUser({
       isNewUser: null,
@@ -513,9 +517,11 @@ const Review = () => {
                     </div>
                     <div>
                       <p>Duration:</p>
-                      <p>{`${formatDate(item?.startDate)} - ${formatDate(
-                        item?.endDate
-                      )}`}</p>
+                      <p>{`${formatDate(item?.startDate)} - ${
+                        isValidDate(item?.endDate)
+                          ? formatDate(item?.endDate)
+                          : "Present"
+                      }`}</p>
                     </div>
 
                     {index + 1 < workHistoryData?.length && <hr />}
@@ -571,7 +577,7 @@ const Review = () => {
         onNextClick={handleProcessPayment}
         onExit={handleExit}
         isLoading={processPaymentMutation?.isPending}
-        isReview
+        isReview={!user?.isPaymentSubmitted}
       />
     </div>
   );

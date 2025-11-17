@@ -85,7 +85,7 @@ const Payments = () => {
       render: (text: string) => (
         <div className={statusStyles.date}>
           <p>{formatFullDate(text)}</p>
-          {/* <p>{formattedTime(text)}</p> */}
+          <p>{formattedTime(text)}</p>
         </div>
       ),
     },

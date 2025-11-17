@@ -23,6 +23,7 @@ interface UserData {
   applicationEndDate?: string;
   lateApplicationStartDate?: string;
   lateApplicationEndDate?: string;
+  isPaymentSubmitted?: boolean;
 }
 
 interface ForgotPasswordPayload {

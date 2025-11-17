@@ -29,15 +29,15 @@ const Login = () => {
     mutationFn: loginUser,
   });
 
-  useEffect(() => {
-    if (user?.token) {
-      handleRouting();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.token]);
+  // useEffect(() => {
+  //   if (user?.token) {
+  //     handleRouting();
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [user?.token]);
 
   const handleRouting = () => {
-    if (user?.isNewUser) {
+    if (user?.isNewUser || user?.isPaymentSubmitted === false) {
       setPageIndex(1);
       navigate(routes.onboarding);
     } else {
@@ -94,10 +94,14 @@ const Login = () => {
             applicationEndDate: data?.data?.applicationEndDate,
             lateApplicationStartDate: data?.data?.lateApplicationStartDate,
             lateApplicationEndDate: data?.data?.lateApplicationEndDate,
+            isPaymentSubmitted: data?.data?.isPaymentSubmitted,
           });
 
           setTimeout(() => {
-            if (data?.data?.isNewUser) {
+            if (
+              data?.data?.isNewUser &&
+              data?.data?.isPaymentSubmitted === false
+            ) {
               setPageIndex(1);
               navigate(routes.onboarding);
             } else {

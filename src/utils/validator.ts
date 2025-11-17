@@ -83,7 +83,12 @@ export const validator = {
   gender: string().required("Gender is required"),
   maritalStatus: string().required("Marital status is required"),
   religion: string().required("Religion is required"),
-  phoneNumber: string().required("Phone number is required"),
+  phoneNumber: string()
+    .required("Phone number is required")
+    .test("is valid phone number", "Invalid phone number", (value) => {
+      const phoneRegex = /^\+?[0-9]\d{1,14}$/;
+      return phoneRegex.test(value || "");
+    }),
   stateOfOrigin: string().required("State of origin required"),
   lga: string().required("LGA is required"),
   address: string().required("Address is required"),
