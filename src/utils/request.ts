@@ -214,3 +214,9 @@ export const getCouponDiscount = async (payload: CouponDiscountPayload) => {
     )
   )?.data as APIResponse<CouponDiscount>;
 };
+
+export const deleteNyscUpload = async (id: number) => {
+  return (
+    await api.delete(`/StudentInfo/StudentInfo/DeleteUploadNysc?Id=${id}`)
+  )?.data as Response;
+};

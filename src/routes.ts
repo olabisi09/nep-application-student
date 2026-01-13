@@ -5,6 +5,7 @@ export const routes = {
     register: "/register/:programTypeId/:departmentId",
     forgotPassword: "/forgot-password",
     resetPassword: "/reset-password",
+    verifyEmail: "/verify-email",
   },
   main: {
     home: "/admission",
@@ -23,6 +24,7 @@ export const routes = {
     qualification: "/qualification",
     viewQualification: "/view-qualification/:id",
     dashboard: "/dashboard",
+    paymentReceipt: "/payment-receipt",
   },
   onboarding: "/onboarding",
 };

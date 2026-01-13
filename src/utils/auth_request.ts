@@ -26,11 +26,15 @@ export const getAllPrograms = async () => {
 };
 
 export const forgotPassword = async (payload: ForgotPasswordPayload) => {
-  return (await api.post(`/Authorization/ForgotPasswordAsync`, payload))
-    ?.data;
+  return (await api.post(`/Authorization/ForgotPasswordAsync`, payload))?.data;
 };
 
 export const resetPassword = async (payload: ResetPasswordPayload) => {
-  return (await api.post(`/Authorization/reset-password`, payload))
-    ?.data;
+  return (await api.post(`/Authorization/reset-password`, payload))?.data;
+};
+
+export const verifyEmail = async (userId: string, token: string) => {
+  return (
+    await api.get(`/Authorization/verify-email?userId=${userId}&token=${token}`)
+  )?.data;
 };

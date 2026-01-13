@@ -9,6 +9,7 @@ import {
   createUpdateInstitution,
   createUpdateUploadNysc,
   deleteInstitution,
+  deleteNyscUpload,
   getInstitutionByApplicantId,
   getUploadNyscByApplicantId,
 } from "../../../utils/request";
@@ -86,6 +87,10 @@ const Institution = () => {
     mutationFn: deleteInstitution,
   });
 
+  const deleteNyscUploadMutation = useMutation({
+    mutationFn: deleteNyscUpload,
+  });
+
   const formatDate = (date: string) => {
     const convertToDateObject = new Date(date);
     const formattedDate = format(convertToDateObject, "yyyy-MM-dd");
@@ -159,6 +164,25 @@ const Institution = () => {
     }
   };
 
+  const handleDeleteNyscUpload = async () => {
+    try {
+      await deleteNyscUploadMutation.mutateAsync(nyscUploadData?.id ?? 0, {
+        onSuccess: (data) => {
+          notification.success({
+            message: "Success",
+            description: data?.message,
+          });
+          nyscUploadQuery.refetch();
+        },
+      });
+    } catch (error: any) {
+      notification.error({
+        message: "Error",
+        description: error?.response?.data?.message,
+      });
+    }
+  };
+
   const handleCreateUpdateUploadNysc = async (values: NYSCUpload) => {
     const formData = new FormData();
 
@@ -201,6 +225,7 @@ const Institution = () => {
 
   const handleRemoveImageUrl = () => {
     setNyscUrl("");
+    handleDeleteNyscUpload();
   };
 
   const handlePrevClick = () => {
@@ -316,9 +341,13 @@ const Institution = () => {
                     <Image />
                     <span>{nyscUrl}</span>
                     <Button
+                      type="button"
                       onClick={handleRemoveImageUrl}
-                      text="x"
+                      text={
+                        deleteNyscUploadMutation.isPending ? "Deleting..." : "X"
+                      }
                       className={styles.cancel}
+                      disabled={deleteNyscUploadMutation.isPending}
                     />
                   </div>
                 ) : (

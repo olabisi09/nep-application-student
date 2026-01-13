@@ -4,7 +4,7 @@ interface Institution {
   cgpa: string;
   startDate: string;
   endDate: string;
-  upload?: File | null; 
+  upload?: File | null;
 }
 
 interface InstitutionResponse extends Response {
@@ -47,4 +47,22 @@ interface NyscUpload {
   applicantId: string;
   nyscUrl: string;
   isActive: boolean;
+}
+
+interface Payment {
+  paymentHistoryId: number;
+  applicantId: string;
+  customerEmail: string;
+  customerPhone: string;
+  merchantReference: string;
+  fullName: string;
+  paymentChannel: string;
+  paymentDate: string;
+  amount: number;
+  paymentReference: string;
+  paymentStatus: string;
+  category: string;
+  totalAmount: number;
+  discountAmount: number;
+  couponCode: string;
 }

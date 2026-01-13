@@ -24,6 +24,8 @@ import ProtectedRoute from "./hooks/protectedRoute";
 import ForgotPassword from "./screens/forgotPassword/main";
 import ResetPassword from "./screens/resetPassword/main";
 import { useEffect } from "react";
+import VerifyEmail from "./screens/verifyEmail/main";
+import PaymentReceipt from "./screens/dashboardPages/payments/receipt";
 
 function App() {
   const { pathname } = useLocation();
@@ -52,6 +54,10 @@ function App() {
     {
       path: routes.auth.resetPassword,
       element: <ResetPassword />,
+    },
+    {
+      path: routes.auth.verifyEmail,
+      element: <VerifyEmail />,
     },
   ];
 
@@ -115,6 +121,10 @@ function App() {
       path: routes.dashboard.viewInstitute,
       element: <ViewInstitute />,
     },
+    {
+      path: routes.dashboard.paymentReceipt,
+      element: <PaymentReceipt />,
+    },
   ];
 
   return (
@@ -146,4 +156,3 @@ function App() {
 }
 
 export default App;
-

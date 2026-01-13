@@ -1,23 +1,28 @@
 import Button from "../../../custom/button/button";
 // import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Error } from "../../../assets/Error.svg";
+import { ReactComponent as Receipt } from "../../../assets/pencil-paper.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { App, Modal, Spin, Table } from "antd";
 import { useEffect, useState } from "react";
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   getPaymentHistoryByApplicantId,
   queryProcessedPayment,
 } from "../../../utils/request";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 import { userAtom } from "../../../utils/store";
 import styles from "../dashboardPage.module.scss";
 import statusStyles from "./style.module.scss";
 import { formatFullDate, formattedTime } from "../../../utils/formatDate";
+import { useNavigate } from "react-router-dom";
+import { paymentReceiptAtom } from "../../../state";
 
 const Payments = () => {
   const [showModal, setShowModal] = useState(false);
   const user = useAtomValue(userAtom);
+  const setPaymentData = useSetAtom(paymentReceiptAtom);
+  const navigate = useNavigate();
 
   const { notification } = App.useApp();
 
@@ -36,7 +41,7 @@ const Payments = () => {
   const paymentHistoryQuery = useQuery({
     queryKey: ["get-payment-history"],
     queryFn: () => getPaymentHistoryByApplicantId(user?.applicantId ?? ""),
-    enabled: !!queryProcessedPaymentData,
+    //enabled: !!queryProcessedPaymentData,
   });
 
   const isQueryProcessedPaymentLoading = queryProcessedPaymentQuery?.isLoading;
@@ -50,6 +55,7 @@ const Payments = () => {
         message: "Success",
         description: queryProcessedPaymentData?.message,
       });
+      paymentHistoryQuery.refetch();
     } else if (
       queryProcessedPaymentData?.transactionStatus === PAYMENT_FAILED
     ) {
@@ -102,6 +108,19 @@ const Payments = () => {
           }
         >
           {text}
+        </span>
+      ),
+    },
+    {
+      title: "Action",
+      render: (_: any, record: Payment) => (
+        <span>
+          <Receipt
+            onClick={() => {
+              setPaymentData(record);
+              navigate(`/payment-receipt`);
+            }}
+          />
         </span>
       ),
     },
