@@ -6,6 +6,7 @@ import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
 import { ReactComponent as Payments } from "../../assets/payment.svg";
 import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
+import { ReactComponent as File } from "../../assets/file-2.svg";
 import styles from "./dashboardLayout.module.scss";
 import { userAtom } from "../../utils/store";
 import { useAtom } from "jotai";
@@ -51,6 +52,21 @@ const Sidebar = () => {
             <span className={styles.linkText}>Dashboard</span>
           </span>
         </NavLink>
+
+        {/* <NavLink
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : styles.nonActive
+          }
+          to={"/application-status"}
+        >
+          <span className={styles.link}>
+            <span>
+              <File />
+            </span>
+
+            <span className={styles.linkText}>Application Status</span>
+          </span>
+        </NavLink> */}
 
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}

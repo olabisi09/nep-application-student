@@ -5,13 +5,14 @@ import { getDashboardStatus } from "../../../utils/request";
 import { useAtomValue } from "jotai";
 import { userAtom } from "../../../utils/store";
 import { Spin } from "antd";
+import ProgramInfo from "../../../components/programInfo";
 
 const Dashboard = () => {
   const user = useAtomValue(userAtom);
 
   const { data, isLoading } = useQuery({
     queryKey: ["dashboard-status"],
-    queryFn: () => getDashboardStatus(user?.applicantId ?? ''),
+    queryFn: () => getDashboardStatus(user?.applicantId ?? ""),
   });
 
   const dashboardData = data?.data ?? ({} as DashboardStatus);
@@ -39,6 +40,8 @@ const Dashboard = () => {
   return (
     <>
       <PageLayout heading="Dashboard">
+        <ProgramInfo className={styles.rectangle} />
+        <br />
         <div className={styles.rectangle}>
           <p>Bio-data</p>
           <p className={displayStyle(dashboardData?.isPersonalInfoSubmitted)}>

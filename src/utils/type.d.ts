@@ -24,6 +24,8 @@ interface UserData {
   lateApplicationStartDate?: string;
   lateApplicationEndDate?: string;
   isPaymentSubmitted?: boolean;
+  programName?: string;
+  modeOfStudyName?: string;
 }
 
 interface ForgotPasswordPayload {

@@ -26,6 +26,7 @@ import ResetPassword from "./screens/resetPassword/main";
 import { useEffect } from "react";
 import VerifyEmail from "./screens/verifyEmail/main";
 import PaymentReceipt from "./screens/dashboardPages/payments/receipt";
+import ApplicationStatus from "./screens/dashboardPages/applicationStatus/main";
 
 function App() {
   const { pathname } = useLocation();
@@ -124,6 +125,10 @@ function App() {
     {
       path: routes.dashboard.paymentReceipt,
       element: <PaymentReceipt />,
+    },
+    {
+      path: routes.dashboard.applicationStatus,
+      element: <ApplicationStatus />,
     },
   ];
 

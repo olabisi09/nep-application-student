@@ -15,11 +15,11 @@ import { getAllDisplayTab } from "../../utils/request";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../utils/logout";
 import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
+import ProgramInfo from "../../components/programInfo";
 
 const Onboarding = () => {
   const pageIndex = useAtomValue(pageIndexAtom);
   const [user, setUser] = useAtom(userAtom);
-  const navigate = useNavigate();
   const { isApplicationPeriodActive } = useApplicationPeriod();
 
   const tabParams = {
@@ -75,13 +75,6 @@ const Onboarding = () => {
         return item?.tabName;
       }) ?? [];
 
-  // const handleLogout = () => {
-  //   setUser(undefined);
-  //   localStorage.removeItem("student-info");
-  //   localStorage.removeItem("page-index");
-
-  //   navigate("/login", { replace: true });
-  // };
   const isActiveApplicationPeriod = isApplicationPeriodActive();
 
   if (!isActiveApplicationPeriod) {
@@ -115,17 +108,16 @@ const Onboarding = () => {
       <button onClick={logout} className={styles.logout}>
         Logout
       </button>
-
       <hr className={styles.divider} />
       <br />
-
+      <ProgramInfo className={styles.programInfo} />
+      <br />
       <Stepper
         titles={displaySteps}
         noOfSteps={displaySteps?.length}
         currentStep={Number(pageIndex)}
       />
       <br />
-
       <div className={styles.card}>
         {steps()}
         <br />

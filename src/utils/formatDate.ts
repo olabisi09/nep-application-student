@@ -1,11 +1,14 @@
 import { format, parseISO } from "date-fns";
 
-export const formatDate = (date: string) => {
+export const formatDate = (
+  date: string,
+  formatString: string = "yyyy-MM-dd"
+) => {
   if (!date) return "";
 
   try {
     const dateObject = parseISO(date);
-    const formattedDate = format(dateObject, "yyyy-MM-dd");
+    const formattedDate = format(dateObject, formatString);
     return formattedDate;
   } catch (error) {
     console.error("Invalid date format:", date, error);
@@ -31,7 +34,7 @@ export const formatFullDate = (date: string) => {
 
   try {
     const dateObject = parseISO(date);
-    const formattedDate = format(dateObject, "d, MMM yyyy");
+    const formattedDate = format(dateObject, "d MMM yyyy");
     return formattedDate;
   } catch (error) {
     console.error("Invalid date format:", date, error);

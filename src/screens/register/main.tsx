@@ -48,7 +48,7 @@ const Register = () => {
             description: data?.message,
           });
 
-          navigate(routes.auth.login);
+          navigate(`${routes.auth.verifyEmail}?email=${values.email}`);
           // resetForm();
         },
       });

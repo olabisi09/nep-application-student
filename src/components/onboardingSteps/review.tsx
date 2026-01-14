@@ -202,8 +202,7 @@ const Review = () => {
           <section className={styles.reviewContainer}>
             <div>
               <div>
-                <h5>1.</h5>
-                <h5>Bio-data</h5>
+                <h5>Application Details</h5>
               </div>
 
               <div>
@@ -217,70 +216,18 @@ const Review = () => {
                 </div>
 
                 <div className={styles.textWrapper}>
-                  <div className={styles.image}>
-                    <Image
-                      width={120}
-                      height={100}
-                      src={personalInfoData?.imageUrl}
-                      alt="review"
-                      preview={{
-                        width: "500",
-                        height: "600",
-                        visible,
-                        scaleStep: 1,
-                        src: personalInfoData?.imageUrl,
-                        onVisibleChange: (value) => {
-                          setVisible(value);
-                        },
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <Button
-                      text="View Image"
-                      onClick={() => setVisible(true)}
-                    />
-                  </div>
-
                   <div className={styles.institutionReview}>
                     <div>
-                      <p>First Name:</p>
-                      <p>{personalInfoData?.fName}</p>
+                      <p>Program:</p>
+                      <p>{user?.programName}</p>
                     </div>
                     <div>
-                      <p>Middle Name:</p>
-                      <p>{personalInfoData?.mNane}</p>
+                      <p>Program Type:</p>
+                      <p>{user?.programType}</p>
                     </div>
                     <div>
-                      <p>Last Name:</p>
-                      <p>{personalInfoData?.lName}</p>
-                    </div>
-                    <div>
-                      <p>Gender:</p>
-                      <p>{personalInfoData?.gender}</p>
-                    </div>
-                    <div>
-                      <p>Phone No:</p>
-                      <p>{personalInfoData?.phoneNo}</p>
-                    </div>
-                    <div>
-                      <p>Email:</p>
-                      <p>{personalInfoData?.email}</p>
-                    </div>
-                    <div>
-                      <p>Address:</p>
-                      <p>
-                        {personalInfoData?.address} {personalInfoData?.zipCode}.
-                      </p>
-                    </div>
-                    <div>
-                      <p>Country:</p>
-                      <p>{personalInfoData?.countryName}</p>
-                    </div>
-                    <div>
-                      <p>Date Of Birth:</p>
-                      <p>{formatDate(personalInfoData?.dateOfBirth)}</p>
+                      <p>Mode of Study:</p>
+                      <p>{user?.modeOfStudyName}</p>
                     </div>
                   </div>
                 </div>
@@ -350,6 +297,92 @@ const Review = () => {
             </section>
           </div>
         </div>
+
+        <section className={styles.reviewContainer}>
+          <div>
+            <div>
+              <h5>1.</h5>
+              <h5>Bio-data</h5>
+            </div>
+
+            <div>
+              <div>
+                <Divider className={styles.divider} type="vertical" />
+                <Divider
+                  className={styles.dashedDivider}
+                  type="vertical"
+                  dashed
+                />
+              </div>
+
+              <div className={styles.textWrapper}>
+                <div className={styles.image}>
+                  <Image
+                    width={120}
+                    height={100}
+                    src={personalInfoData?.imageUrl}
+                    alt="review"
+                    preview={{
+                      width: "500",
+                      height: "600",
+                      visible,
+                      scaleStep: 1,
+                      src: personalInfoData?.imageUrl,
+                      onVisibleChange: (value) => {
+                        setVisible(value);
+                      },
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <Button text="View Image" onClick={() => setVisible(true)} />
+                </div>
+
+                <div className={styles.institutionReview}>
+                  <div>
+                    <p>First Name:</p>
+                    <p>{personalInfoData?.fName}</p>
+                  </div>
+                  <div>
+                    <p>Middle Name:</p>
+                    <p>{personalInfoData?.mNane}</p>
+                  </div>
+                  <div>
+                    <p>Last Name:</p>
+                    <p>{personalInfoData?.lName}</p>
+                  </div>
+                  <div>
+                    <p>Gender:</p>
+                    <p>{personalInfoData?.gender}</p>
+                  </div>
+                  <div>
+                    <p>Phone No:</p>
+                    <p>{personalInfoData?.phoneNo}</p>
+                  </div>
+                  <div>
+                    <p>Email:</p>
+                    <p>{personalInfoData?.email}</p>
+                  </div>
+                  <div>
+                    <p>Address:</p>
+                    <p>
+                      {personalInfoData?.address} {personalInfoData?.zipCode}.
+                    </p>
+                  </div>
+                  <div>
+                    <p>Country:</p>
+                    <p>{personalInfoData?.countryName}</p>
+                  </div>
+                  <div>
+                    <p>Date Of Birth:</p>
+                    <p>{formatDate(personalInfoData?.dateOfBirth)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {user && user?.programType?.toLowerCase()?.includes("msc") && (
           <section className={styles.reviewContainer}>

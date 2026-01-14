@@ -1,7 +1,5 @@
 import Button from "../../../custom/button/button";
-// import { ReactComponent as DownloadPdf } from "../../../assets/Export Pdf.svg";
 import { ReactComponent as Error } from "../../../assets/Error.svg";
-import { ReactComponent as Receipt } from "../../../assets/pencil-paper.svg";
 import PageLayout from "../../../layouts/pageLayout/pageLayout";
 import { App, Modal, Spin, Table } from "antd";
 import { useEffect, useState } from "react";
@@ -17,6 +15,7 @@ import statusStyles from "./style.module.scss";
 import { formatFullDate, formattedTime } from "../../../utils/formatDate";
 import { useNavigate } from "react-router-dom";
 import { paymentReceiptAtom } from "../../../state";
+import { formatCurrency } from "../../../utils/currency";
 
 const Payments = () => {
   const [showModal, setShowModal] = useState(false);
@@ -79,10 +78,17 @@ const Payments = () => {
       render: (text: string) => <span>{text || "N/A"}</span>,
     },
     {
-      title: "Item",
-      dataIndex: "item",
-      key: "item",
-      render: (text: string) => <span>{text || "N/A"}</span>,
+      title: "Program",
+      key: "programName",
+      render: () => <span>{user?.programName}</span>,
+    },
+    {
+      title: "Amount Paid",
+      dataIndex: "amount",
+      key: "amount",
+      render: (_: any, record: Payment) => (
+        <span>{formatCurrency(record.amount)}</span>
+      ),
     },
     {
       title: "Payment Date",
@@ -115,12 +121,15 @@ const Payments = () => {
       title: "Action",
       render: (_: any, record: Payment) => (
         <span>
-          <Receipt
+          <button
+            className="linkButton"
             onClick={() => {
               setPaymentData(record);
               navigate(`/payment-receipt`);
             }}
-          />
+          >
+            View Receipt
+          </button>
         </span>
       ),
     },

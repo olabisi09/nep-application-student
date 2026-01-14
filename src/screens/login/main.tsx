@@ -95,6 +95,8 @@ const Login = () => {
             lateApplicationStartDate: data?.data?.lateApplicationStartDate,
             lateApplicationEndDate: data?.data?.lateApplicationEndDate,
             isPaymentSubmitted: data?.data?.isPaymentSubmitted,
+            programName: data?.data?.programName,
+            modeOfStudyName: data?.data?.modeOfStudyName,
           });
 
           setTimeout(() => {

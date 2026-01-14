@@ -147,3 +147,14 @@ button {
   justify-content: center;
   align-items: center;
 }
+
+.linkButton {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0;
+  cursor: pointer;
+}

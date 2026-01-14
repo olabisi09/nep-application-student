@@ -11,6 +11,7 @@ const VerifyEmail = () => {
   const queryParams = new URLSearchParams(window.location.search);
   const userId = queryParams.get("userId") ?? "";
   const token = queryParams.get("token") ?? "";
+  const email = queryParams.get("email") ?? "";
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["verify-email", userId, token],
@@ -26,20 +27,33 @@ const VerifyEmail = () => {
               <h3>Verify Email</h3>
             </div>
 
-            {isLoading ? (
-              <p>Verifying your email, please wait...</p>
-            ) : isError ? (
-              <p>
-                {`Error verifying email: ${
-                  (error as any)?.response?.data?.message || "Unknown error"
-                }`}
-              </p>
-            ) : (
-              <div>
-                Your email has been successfully verified. You can now log in to
-                your account.
-              </div>
-            )}
+            <div>
+              {token ? (
+                <>
+                  {isLoading ? (
+                    <p>Verifying your email, please wait...</p>
+                  ) : isError ? (
+                    <p>
+                      {`Error verifying email: ${
+                        (error as any)?.response?.data?.message ||
+                        "Unknown error"
+                      }`}
+                    </p>
+                  ) : (
+                    <p>
+                      Your email has been successfully verified. You can now log
+                      in to your account.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p>
+                  A verification link has been sent to{" "}
+                  {email ? email : "your email address"}. Please check your
+                  inbox to verify your email.
+                </p>
+              )}
+            </div>
             <br />
             <Button
               text="Back to Login"

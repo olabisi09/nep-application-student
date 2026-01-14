@@ -20,7 +20,7 @@ const BioData = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ["get-personal-info-id"],
-    queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ''),
+    queryFn: () => getPersonalInfoByApplicantId(user?.applicantId ?? ""),
   });
 
   const personalInfoData = data?.data ?? ({} as PersonalInfo);
@@ -72,6 +72,11 @@ const BioData = () => {
           <p>First Name: {personalInfoData?.fName} </p>
           <p>Middle Name: {personalInfoData?.mNane} </p>
           <p>Last Name: {personalInfoData?.lName} </p>
+
+          <p>Program: {user?.programName}</p>
+          <p>Program Type: {user?.programType}</p>
+          <p>Mode Of Study: {user?.modeOfStudyName}</p>
+
           <p>Gender: {personalInfoData?.gender} </p>
           <p>Phone No: {personalInfoData?.phoneNo} </p>
           <p>Email: {personalInfoData?.email} </p>

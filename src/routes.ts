@@ -25,6 +25,7 @@ export const routes = {
     viewQualification: "/view-qualification/:id",
     dashboard: "/dashboard",
     paymentReceipt: "/payment-receipt",
+    applicationStatus: "/application-status",
   },
   onboarding: "/onboarding",
 };
