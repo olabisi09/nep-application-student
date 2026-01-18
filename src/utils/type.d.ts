@@ -26,6 +26,10 @@ interface UserData {
   isPaymentSubmitted?: boolean;
   programName?: string;
   modeOfStudyName?: string;
+  isPersonalInfoSubmitted?: boolean;
+  isqualificationSubmitted?: boolean;
+  isworkhistorySubmitted?: boolean;
+  iInstitutionSubmitted?: boolean;
 }
 
 interface ForgotPasswordPayload {

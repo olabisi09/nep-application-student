@@ -12,14 +12,14 @@ import { useAtom, useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { useQuery } from "@tanstack/react-query";
 import { getAllDisplayTab } from "../../utils/request";
-import { useNavigate } from "react-router-dom";
 import { logout } from "../../utils/logout";
 import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
 import ProgramInfo from "../../components/programInfo";
+import { useEffect } from "react";
 
 const Onboarding = () => {
-  const pageIndex = useAtomValue(pageIndexAtom);
-  const [user, setUser] = useAtom(userAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
+  const user = useAtomValue(userAtom);
   const { isApplicationPeriodActive } = useApplicationPeriod();
 
   const tabParams = {
@@ -32,6 +32,38 @@ const Onboarding = () => {
     queryKey: ["get-display-tab"],
     queryFn: () => getAllDisplayTab(tabParams),
   });
+
+  useEffect(() => {
+    const firstIncompleteTab = findFirstIncompleteTab();
+    if (firstIncompleteTab !== pageIndex) {
+      // Update pageIndexAtom to first incomplete tab
+      setPageIndex(firstIncompleteTab);
+    }
+  }, [data]);
+
+  const findFirstIncompleteTab = () => {
+    if (!data?.data) return 1;
+
+    for (const tab of data.data) {
+      switch (tab.tabName.trim()) {
+        case "Personal Information":
+          if (user?.isPersonalInfoSubmitted === false) return tab.tabNumber;
+          break;
+        case "Work Experience":
+          if (user?.isworkhistorySubmitted === false) return tab.tabNumber;
+          break;
+        case "Institution":
+          if (user?.iInstitutionSubmitted === false) return tab.tabNumber;
+          break;
+        case "Qualification":
+          if (user?.isqualificationSubmitted === false) return tab.tabNumber;
+          break;
+        default:
+          break;
+      }
+    }
+    return data.data.length; // All tabs are complete, return last tab
+  };
 
   // Define a type for the allowed tab names
   type TabNames =

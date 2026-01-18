@@ -45,7 +45,12 @@ const PaymentReceipt = () => {
         <div className={styles.letterHead}>
           <div className={styles.spaceBetween}>
             <Logo className={styles.logo} />
-            <h1>Receipt</h1>
+            <div>
+              <h1>Receipt</h1>
+              <small>
+                <b>Receipt no: {data?.paymentReference}</b>
+              </small>
+            </div>
           </div>
         </div>
         <br />
@@ -74,7 +79,7 @@ const PaymentReceipt = () => {
             <h6>{user?.programName}</h6>
           </div>
           <div className={styles.receiptDetails}>
-            <label>Program Type</label>
+            <label>Degree Type</label>
             <h6>{user?.programType}</h6>
           </div>
           <div className={styles.receiptDetails}>
@@ -85,14 +90,15 @@ const PaymentReceipt = () => {
             <label>Status</label>
             <h6>{data?.paymentStatus}</h6>
           </div>
-          {/* <div className={styles.receiptDetails}>
-            <label>Purpose</label>
-            <h6>{data?.}</h6>
+          <div className={styles.note}>
+            <p>
+              <b>Receipt number: {data?.paymentReference}</b>
+            </p>
+            <p>
+              <b>James Hope University,</b> Twin Lakes Estate - Chevron Junction
+              Lekki Epe Expressway Lagos
+            </p>
           </div>
-          <div className={styles.receiptDetails}>
-            <label>Status</label>
-            <h6>{data?.paymentStatus}</h6>
-          </div>*/}
         </div>
       </section>
     </div>

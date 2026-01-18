@@ -81,7 +81,7 @@ const BioData = () => {
           <p>Phone No: {personalInfoData?.phoneNo} </p>
           <p>Email: {personalInfoData?.email} </p>
           <p>
-            Address: {personalInfoData?.address} {personalInfoData?.zipCode} .
+            Address: {personalInfoData?.address} {personalInfoData?.zipCode}
           </p>
           <p>Country: {personalInfoData?.countryName}</p>
           <p>Date Of Birth: {formatDate(personalInfoData?.dateOfBirth)}</p>

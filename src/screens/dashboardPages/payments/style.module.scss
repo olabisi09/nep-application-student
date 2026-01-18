@@ -62,9 +62,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
 .letterHead {
+  width: 100%;
   display: flex;
   flex-direction: column;
   padding-inline: 2.5rem;
@@ -84,9 +86,9 @@
     margin: 0;
     gap: 1.25rem;
 
-    & div {
-      width: 100%;
-    }
+    // & div {
+    //   width: 100%;
+    // }
   }
 }
 
@@ -114,10 +116,6 @@
 	}
 }
 
-.outlineGreen {
-  border: 1px solid #11643C;
-}
-
 .group {
   display: flex;
   align-items: center;
@@ -125,8 +123,8 @@
 }
 
 .logo {
-  width: 160px;
-  height: 128px;
+  width: 300px;
+  height: 150px;
 }
 
 .eventHeader {
@@ -162,4 +160,8 @@
   padding: 0;
   cursor: pointer;
   color: #011602;
+}
+
+.note {
+  margin-block-start: 5rem;
 }
