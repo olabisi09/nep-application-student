@@ -69,16 +69,16 @@ const Onboarding = () => {
   type TabNames =
     | "Personal Information"
     | "Work Experience"
-    | "Institution"
-    | "Qualification"
+    | "Institutions"
+    | "Qualifications"
     | "Review";
 
   // Map each tab name to the corresponding component with type annotations
   const tabComponents: Record<TabNames, JSX.Element> = {
     "Personal Information": <PersonalInfo onClose={() => {}} />,
     "Work Experience": <WorkHistory />,
-    Institution: <Institution />,
-    Qualification: <Qualification />,
+    Institutions: <Institution />,
+    Qualifications: <Qualification />,
     Review: <Review />,
   };
 

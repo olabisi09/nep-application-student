@@ -4,30 +4,6 @@ interface LoginResponse {
   data: LoginData;
 }
 
-// interface LoginData {
-//   token: string;
-//   expiration: string;
-//   role: null;
-//   amount: number;
-//   applicationBatchId: number;
-//   applicationName: string;
-//   modeOfStudyId: number;
-//   programId: number;
-//   modeOfStudyName: string;
-//   programName: string;
-//   isNewUser: boolean;
-//   email: string;
-//   applicantId: string;
-//   programTypeName: string;
-//   programTypeId: null;
-//   applicationNumber: string;
-//   isAdmin: boolean;
-//   fName: string;
-//   phoneNo: string;
-//   lName: string;
-//   sessionId: number;
-// }
-
 interface LoginData {
   token: string;
   expiration: string;
@@ -61,6 +37,7 @@ interface LoginData {
   lateApplicationAmount: number;
   sessionId: number;
   earlyApplicationAmount: number;
+  institutionShortName: string;
 }
 
 interface LoginPayload {

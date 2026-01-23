@@ -6,24 +6,16 @@ import { ReactComponent as WorkHistory } from "../../assets/workHistory.svg";
 import { ReactComponent as Payments } from "../../assets/payment.svg";
 import { ReactComponent as Dashboard } from "../../assets/dashboard.svg";
 import { ReactComponent as Logout } from "../../assets/Logout (1).svg";
-import { ReactComponent as File } from "../../assets/file-2.svg";
+import { ReactComponent as Printer } from "../../assets/printer.svg";
 import styles from "./dashboardLayout.module.scss";
 import { userAtom } from "../../utils/store";
-import { useAtom } from "jotai";
+import { useAtomValue } from "jotai";
 import { routes } from "../../routes";
 import { logout } from "../../utils/logout";
 
 const Sidebar = () => {
   const navigate = useNavigate();
-  const [user, setUser] = useAtom(userAtom);
-
-  const handleUserSignOut = () => {
-    setUser(undefined);
-    localStorage.removeItem("student-info");
-    localStorage.removeItem("page-index");
-
-    navigate("/login", { replace: true });
-  };
+  const user = useAtomValue(userAtom);
 
   const handleNavigateToHome = () => {
     navigate(routes.auth.landing);
@@ -53,20 +45,20 @@ const Sidebar = () => {
           </span>
         </NavLink>
 
-        {/* <NavLink
+        <NavLink
           className={({ isActive }) =>
             isActive ? styles.activeLink : styles.nonActive
           }
-          to={"/application-status"}
+          to={routes.dashboard.applicationForm}
         >
           <span className={styles.link}>
             <span>
-              <File />
+              <Printer />
             </span>
 
-            <span className={styles.linkText}>Application Status</span>
+            <span className={styles.linkText}>Application Form</span>
           </span>
-        </NavLink> */}
+        </NavLink>
 
         <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}

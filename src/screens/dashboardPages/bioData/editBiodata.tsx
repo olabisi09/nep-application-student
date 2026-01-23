@@ -39,6 +39,7 @@ const AddInstitute = () => {
             <b>Requirements:</b>
             <ul style={{ paddingLeft: "2rem" }}>
               <li>Picture must be Clear</li>
+              <li>Must be on a white background</li>
               <li>Max photo size 500kb</li>
               <li>Must not be older than 6 months</li>
             </ul>
@@ -132,7 +133,12 @@ const AddInstitute = () => {
                 label="Country"
                 asterisk={true}
               />
-              <Input name="City" label="City" placeholder="City" asterisk={true} />
+              <Input
+                name="City"
+                label="City"
+                placeholder="City"
+                asterisk={true}
+              />
             </div>
             <div className={styles.half}>
               <Input
@@ -141,7 +147,7 @@ const AddInstitute = () => {
                 label="Zip Code"
                 asterisk={true}
               />
-              <Select name="Disability" label="Disability"  asterisk={true}/>
+              <Select name="Disability" label="Disability" asterisk={true} />
             </div>
             <Input
               type="textarea"
@@ -153,7 +159,7 @@ const AddInstitute = () => {
           </form>
         </FormikProvider>
 
-      <section className={styles.btnSection}>
+        <section className={styles.btnSection}>
           <div className={styles.btnWidth}>
             <Button
               disabled={false}

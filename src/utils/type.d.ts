@@ -30,6 +30,7 @@ interface UserData {
   isqualificationSubmitted?: boolean;
   isworkhistorySubmitted?: boolean;
   iInstitutionSubmitted?: boolean;
+  institutionShortName?: string;
 }
 
 interface ForgotPasswordPayload {
@@ -138,6 +139,7 @@ interface DisplayTabPayload {
 interface CouponDiscountPayload {
   couponCode: string;
   applicantId: string;
+  institutionShortName?: string;
 }
 
 interface APIResponse<T> {

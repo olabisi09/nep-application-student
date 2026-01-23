@@ -28,17 +28,8 @@ const Login = () => {
     mutationFn: loginUser,
   });
 
-  // const handleRouting = () => {
-  //   if (user?.isNewUser || user?.isPaymentSubmitted === false) {
-  //     setPageIndex(1);
-  //     navigate(routes.onboarding);
-  //   } else {
-  //     navigate(routes.dashboard.dashboard);
-  //   }
-  // };
-
   const handleLogin = async (
-    values: FormikValues
+    values: FormikValues,
     // resetForm: () => void
   ) => {
     const payload: LoginPayload = {
@@ -81,6 +72,7 @@ const Login = () => {
             isqualificationSubmitted: data?.data?.isqualificationSubmitted,
             isworkhistorySubmitted: data?.data?.isworkhistorySubmitted,
             iInstitutionSubmitted: data?.data?.iInstitutionSubmitted,
+            institutionShortName: data?.data?.institutionShortName,
           });
 
           setTimeout(() => {

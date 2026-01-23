@@ -272,7 +272,7 @@ const Review = () => {
                   </div>
                   <button
                     onClick={handleApplyDiscount}
-                    disabled={applyDiscountMutation?.isPending}
+                    disabled={!couponCode || applyDiscountMutation?.isPending}
                   >
                     {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
                   </button>

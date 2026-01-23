@@ -159,10 +159,11 @@ interface PersonalInfoResponse extends Response {
 interface PersonalInfo {
   id: number;
   applicantId: string;
+  applicationNumber: string;
   fName: string;
   mNane: string;
   lName: string;
-  gender: null;
+  gender: string;
   genderId: number;
   maritalStatus: string;
   maritalStatusId: number;
@@ -181,11 +182,18 @@ interface PersonalInfo {
   zipCode: number;
   disability: string;
   disabilityId: number;
-  describeDisability: string;
+  describeDisability: null;
   imageUrl: string;
-  titleId: number;
+  isActive: boolean;
   title: string;
+  titleId: number;
   city: string;
+  nextOfKinFName: null;
+  nextOfKinLName: null;
+  nextOfKinAdress: null;
+  nextOfKinPhoneNo: null;
+  relationshipWithNextOfKin: null;
+  institutionShortName: null;
 }
 
 interface ProcessPaymentPayload {

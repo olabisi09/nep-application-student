@@ -27,6 +27,7 @@ import { useEffect } from "react";
 import VerifyEmail from "./screens/verifyEmail/main";
 import PaymentReceipt from "./screens/dashboardPages/payments/receipt";
 import ApplicationStatus from "./screens/dashboardPages/applicationStatus/main";
+import ApplicationForm from "./screens/dashboardPages/applicationForm/main";
 
 function App() {
   const { pathname } = useLocation();
@@ -129,6 +130,10 @@ function App() {
     {
       path: routes.dashboard.applicationStatus,
       element: <ApplicationStatus />,
+    },
+    {
+      path: routes.dashboard.applicationForm,
+      element: <ApplicationForm />,
     },
   ];
 

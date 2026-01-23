@@ -1,0 +1,490 @@
+.container {
+  padding: 2rem;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin: 0;
+    color: #1a1a1a;
+    font-size: 1.5rem;
+  }
+}
+
+.printButton {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-light-tertiary);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.formWrapper {
+  background-color: white;
+  max-width: 210mm; // A4 width
+  margin: 0 auto;
+  padding: 20mm;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  line-height: 1.6;
+}
+
+// Header Section
+.formHeader {
+  text-align: center;
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+
+  .headerContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .logoSection {
+    .logo {
+      width: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .headerText {
+    h1 {
+      font-size: 1.8rem;
+      margin: 0 0 0.5rem 0;
+      color: #1a1a1a;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 0 0 0.5rem 0;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .sessionInfo {
+      margin: 0;
+      color: #666;
+      font-size: 1rem;
+      font-style: italic;
+    }
+  }
+
+  .applicationNumber {
+    background-color: #f0f0f0;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 0.95rem;
+    color: #333;
+
+    strong {
+      color: var(--color-primary);
+    }
+  }
+}
+
+// Section Styles
+.section {
+  margin-bottom: 2rem;
+  page-break-inside: avoid;
+}
+
+.sectionHeader {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+}
+
+.sectionContent {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #fafafa;
+}
+
+.subsectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 1rem 0;
+  color: #333;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 0.5rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+// Field Groups
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  span {
+    font-size: 1rem;
+    color: #1a1a1a;
+    padding: 0.5rem;
+    background-color: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 3px;
+  }
+}
+
+// Grid Layouts
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+// Personal Information Layout
+.personalInfoLayout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.photoSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  .passportPhoto {
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--color-primary);
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .photoLabel {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+  }
+}
+
+.personalDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+// Academic Blocks
+.institutionBlock,
+.qualificationBlock,
+.workBlock {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.divider {
+  margin: 1.5rem 0;
+  border-top: 1px dashed #d9d9d9;
+}
+
+// Table Styles
+.resultTable {
+  margin-top: 1rem;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid #d9d9d9;
+
+    thead {
+      background-color: #f0f0f0;
+
+      th {
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #333;
+        border-bottom: 2px solid #d9d9d9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background-color: #fafafa;
+        }
+
+        &:hover {
+          background-color: #f5f5f5;
+        }
+
+        td {
+          padding: 0.75rem;
+          border-bottom: 1px solid #e0e0e0;
+          font-size: 0.95rem;
+          color: #1a1a1a;
+
+          &:first-child {
+            text-align: center;
+            font-weight: 600;
+            width: 60px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.paymentTable {
+  max-width: 500px;
+  margin: 0 auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border: 1px solid #d9d9d9;
+
+    tbody {
+      tr {
+        td {
+          padding: 1rem;
+          border-bottom: 1px solid #e0e0e0;
+          font-size: 1rem;
+
+          &:first-child {
+            font-weight: 500;
+            color: #555;
+          }
+
+          &.amount {
+            text-align: right;
+            font-weight: 600;
+            color: #1a1a1a;
+          }
+        }
+
+        &.totalRow {
+          background-color: #f0f0f0;
+          border-top: 2px solid var(--color-primary);
+
+          td {
+            font-size: 1.1rem;
+            padding: 1.25rem 1rem;
+
+            &.amount {
+              color: var(--color-primary);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Declaration Section
+.declaration {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #333;
+  text-align: justify;
+  margin-bottom: 2rem;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 4px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.signatureSection {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.signatureBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .signatureLine {
+    border-bottom: 2px solid #1a1a1a;
+    height: 60px;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #555;
+    text-align: center;
+  }
+}
+
+// Footer
+.formFooter {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 2px dashed #d9d9d9;
+  text-align: center;
+
+  p {
+    font-size: 0.85rem;
+    color: #999;
+    font-style: italic;
+    margin: 0;
+  }
+}
+
+// Print Styles
+@media print {
+  .container {
+    padding: 0;
+    background-color: white;
+  }
+
+  .toolbar {
+    display: none;
+  }
+
+  .formWrapper {
+    box-shadow: none;
+    max-width: 100%;
+    padding: 10mm;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  .personalInfoLayout {
+    page-break-inside: avoid;
+  }
+
+  .resultTable table,
+  .paymentTable table {
+    page-break-inside: avoid;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .formWrapper {
+    padding: 1rem;
+  }
+
+  .formHeader {
+    // .headerContent {
+    //   flex-direction: column;
+    //   gap: 1rem;
+    // }
+
+    .headerText {
+      h1 {
+        font-size: 1.3rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .gridTwo,
+  .gridThree {
+    grid-template-columns: 1fr;
+  }
+
+  .personalInfoLayout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .signatureSection {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

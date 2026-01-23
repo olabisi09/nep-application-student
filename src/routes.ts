@@ -26,6 +26,7 @@ export const routes = {
     dashboard: "/dashboard",
     paymentReceipt: "/payment-receipt",
     applicationStatus: "/application-status",
+    applicationForm: "/application-form",
   },
   onboarding: "/onboarding",
 };
