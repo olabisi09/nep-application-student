@@ -73,6 +73,7 @@ const Login = () => {
             isworkhistorySubmitted: data?.data?.isworkhistorySubmitted,
             iInstitutionSubmitted: data?.data?.iInstitutionSubmitted,
             institutionShortName: data?.data?.institutionShortName,
+            applicationNumber: data?.data?.applicationNumber,
           });
 
           setTimeout(() => {

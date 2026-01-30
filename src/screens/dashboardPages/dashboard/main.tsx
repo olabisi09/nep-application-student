@@ -25,11 +25,13 @@ const Dashboard = () => {
     }
   };
 
-  const displayStyle = (status: boolean) => {
-    if (status) {
+  const displayStyle = (status: boolean | null) => {
+    if (status === true) {
       return styles.completed;
-    } else {
+    } else if (status === null) {
       return styles.pending;
+    } else {
+      return styles.rejected;
     }
   };
 

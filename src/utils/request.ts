@@ -7,7 +7,7 @@ export const createUpdatePersonalInfo = async (payload: FormData) => {
       payload,
       {
         headers: { "Content-Type": "multipart/form-data" },
-      }
+      },
     )
   )?.data as Response;
 };
@@ -34,7 +34,7 @@ export const createUpdateInstitution = async (payload: FormData) => {
       payload,
       {
         headers: { "Content-Type": "multipart/form-data" },
-      }
+      },
     )
   )?.data as Response;
 };
@@ -42,7 +42,7 @@ export const createUpdateInstitution = async (payload: FormData) => {
 export const getInstitutionByApplicantId = async (id: string) => {
   return (
     await api.get(
-      `/StudentInfo/StudentInfo/GetInstitutionByApplicantId?Id=${id}`
+      `/StudentInfo/StudentInfo/GetInstitutionByApplicantId?Id=${id}`,
     )
   )?.data as InstitutionResponse;
 };
@@ -50,7 +50,7 @@ export const getInstitutionByApplicantId = async (id: string) => {
 export const getWorkHistoryByApplicantId = async (id: string) => {
   return (
     await api.get(
-      `/StudentInfo/StudentInfo/GetWorkHistoryByApplicantId?Id=${id}`
+      `/StudentInfo/StudentInfo/GetWorkHistoryByApplicantId?Id=${id}`,
     )
   )?.data as WorkHistoryResponse;
 };
@@ -62,7 +62,7 @@ export const createUpdateWorkHistory = async (payload: FormData) => {
       payload,
       {
         headers: { "Content-Type": "multipart/form-data" },
-      }
+      },
     )
   )?.data as Response;
 };
@@ -92,7 +92,7 @@ export const deleteInstitution = async (id: number) => {
 export const getQualificationByApplicantId = async (id: string) => {
   return (
     await api.get(
-      `/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`
+      `/StudentInfo/StudentInfo/GetQualificationByApplicantId?Id=${id}`,
     )
   )?.data as QualificationResponse;
 };
@@ -123,7 +123,7 @@ export const createUpdateUploadNysc = async (payload: FormData) => {
 export const getUploadNyscByApplicantId = async (id: string) => {
   return (
     await api.get(
-      `/StudentInfo/StudentInfo/GetUploadNyscByApplicantId?Id=${id}`
+      `/StudentInfo/StudentInfo/GetUploadNyscByApplicantId?Id=${id}`,
     )
   )?.data as NyscUploadResponse;
 };
@@ -136,7 +136,7 @@ export const getLgaByStateId = async (id: number) => {
 export const getPersonalInfoByApplicantId = async (id: string) => {
   return (
     await api.get(
-      `/StudentInfo/StudentInfo/GetPersonalInfoByApplicantId?Id=${id}`
+      `/StudentInfo/StudentInfo/GetPersonalInfoByApplicantId?Id=${id}`,
     )
   )?.data as PersonalInfoResponse;
 };
@@ -190,11 +190,11 @@ export const getSubjectsByApplicantId = async (id: string) => {
 };
 
 export const deleteSubjectByApplicantId = async (
-  payload: DeleteSubjectPayload
+  payload: DeleteSubjectPayload,
 ) => {
   return (
     await api.delete(
-      `/Utilities/Utilities/DeleteSubjectbyApplicantId?applicantId=${payload.applicantId}&Id=${payload.id}`
+      `/Utilities/Utilities/DeleteSubjectbyApplicantId?applicantId=${payload.applicantId}&Id=${payload.id}`,
     )
   )?.data;
 };
@@ -202,7 +202,7 @@ export const deleteSubjectByApplicantId = async (
 export const getAllDisplayTab = async (params: DisplayTabPayload) => {
   return (
     await api.get(
-      `/Utilities/Utilities/GetAllTabDisplaybysessionId?id=${params.sessionId}&batchName=${params.batchName}&programType=${params.programType}`
+      `/Utilities/Utilities/GetAllTabDisplaybysessionId?id=${params.sessionId}&batchName=${params.batchName}&programType=${params.programType}`,
     )
   )?.data as DisplayTabResponse;
 };
@@ -210,7 +210,7 @@ export const getAllDisplayTab = async (params: DisplayTabPayload) => {
 export const getCouponDiscount = async (payload: CouponDiscountPayload) => {
   return (
     await api.get(
-      `/Payment/getProcessPayment?CouponCode=${payload.couponCode}&ApplicantId=${payload.applicantId}`
+      `/Payment/getProcessPayment?CouponCode=${payload.couponCode}&ApplicantId=${payload.applicantId}`,
     )
   )?.data as APIResponse<CouponDiscount>;
 };
@@ -219,4 +219,12 @@ export const deleteNyscUpload = async (id: number) => {
   return (
     await api.delete(`/StudentInfo/StudentInfo/DeleteUploadNysc?Id=${id}`)
   )?.data as Response;
+};
+
+export const acceptAdmissionOffer = async (payload: AcceptOfferPayload) => {
+  return (
+    await api.post(
+      `/StudentInfo/StudentInfo/AcceptOrRejection?applicantId=${payload.applicantId}&decision=${payload.decision}&rejectionReason=${payload.rejectionReason ?? ""}`,
+    )
+  )?.data as APIResponse<any>;
 };

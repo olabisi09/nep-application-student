@@ -31,6 +31,7 @@ interface UserData {
   isworkhistorySubmitted?: boolean;
   iInstitutionSubmitted?: boolean;
   institutionShortName?: string;
+  applicationNumber?: string;
 }
 
 interface ForgotPasswordPayload {
@@ -152,4 +153,10 @@ interface CouponDiscount {
   totalAmount: number;
   discountedAmount: number;
   discountAmount: number;
+}
+
+interface AcceptOfferPayload {
+  applicantId: string;
+  decision: 1 | 2; // 1 for accept, 2 for reject
+  rejectionReason?: string;
 }

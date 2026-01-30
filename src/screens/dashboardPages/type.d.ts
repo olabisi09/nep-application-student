@@ -37,7 +37,7 @@ interface DashboardStatus {
   isInstitutionSubmitted: boolean;
   isWorkHistorySubmitted: boolean;
   isPaymentSubmitted: boolean;
-  isAdmitted: boolean;
+  isAdmitted: boolean | null;
   canAcceptAdmission: boolean;
   hasAcceptedAdmission: boolean;
   canPayAcceptanceFee: boolean;
