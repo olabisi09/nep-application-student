@@ -61,6 +61,21 @@ const Sidebar = () => {
         </NavLink>
 
         <NavLink
+          className={({ isActive }) =>
+            isActive ? styles.activeLink : styles.nonActive
+          }
+          to={routes.dashboard.admissionStatus}
+        >
+          <span className={styles.link}>
+            <span>
+              <Printer />
+            </span>
+
+            <span className={styles.linkText}>Accept Admission</span>
+          </span>
+        </NavLink>
+
+        <NavLink
           className={({ isActive }) => (isActive ? styles.activeLink : "")}
           to={"/bio-data"}
         >

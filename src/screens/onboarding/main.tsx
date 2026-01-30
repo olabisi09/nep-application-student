@@ -16,11 +16,14 @@ import { logout } from "../../utils/logout";
 import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
 import ProgramInfo from "../../components/programInfo";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
 
 const Onboarding = () => {
   const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
   const user = useAtomValue(userAtom);
   const { isApplicationPeriodActive } = useApplicationPeriod();
+  const navigate = useNavigate();
 
   const tabParams = {
     sessionId: user?.sessionId ?? 0,
@@ -32,6 +35,12 @@ const Onboarding = () => {
     queryKey: ["get-display-tab"],
     queryFn: () => getAllDisplayTab(tabParams),
   });
+
+  useEffect(() => {
+    if (user?.isPaymentSubmitted) {
+      navigate(routes.dashboard.dashboard);
+    }
+  }, []);
 
   useEffect(() => {
     const firstIncompleteTab = findFirstIncompleteTab();

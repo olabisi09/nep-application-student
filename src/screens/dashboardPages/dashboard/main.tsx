@@ -33,6 +33,16 @@ const Dashboard = () => {
     }
   };
 
+  const getAdmissionStatus = () => {
+    if (dashboardData?.isAdmitted) {
+      return "Admitted";
+    }
+    if (!dashboardData?.isAdmitted && dashboardData?.canAcceptAdmission) {
+      return "Not Admitted";
+    }
+    return "Pending";
+  };
+
   if (isLoading) {
     return <Spin size="large" />;
   }
@@ -79,6 +89,13 @@ const Dashboard = () => {
         <div className={styles.rectangle}>
           <p>Payments</p>
           <p className={styles.completed}>Completed</p>
+        </div>
+
+        <div className={styles.rectangle}>
+          <p>Admission Status</p>
+          <p className={displayStyle(dashboardData?.isAdmitted)}>
+            {getAdmissionStatus()}
+          </p>
         </div>
       </PageLayout>
     </>

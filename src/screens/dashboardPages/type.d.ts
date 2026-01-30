@@ -36,6 +36,12 @@ interface DashboardStatus {
   isQualificationSubmitted: boolean;
   isInstitutionSubmitted: boolean;
   isWorkHistorySubmitted: boolean;
+  isPaymentSubmitted: boolean;
+  isAdmitted: boolean;
+  canAcceptAdmission: boolean;
+  hasAcceptedAdmission: boolean;
+  canPayAcceptanceFee: boolean;
+  hasPaidAcceptanceFee: boolean;
 }
 
 interface NyscUploadResponse {
