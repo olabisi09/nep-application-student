@@ -26,6 +26,12 @@ interface UserData {
   isPaymentSubmitted?: boolean;
   programName?: string;
   modeOfStudyName?: string;
+  isPersonalInfoSubmitted?: boolean;
+  isqualificationSubmitted?: boolean;
+  isworkhistorySubmitted?: boolean;
+  iInstitutionSubmitted?: boolean;
+  institutionShortName?: string;
+  applicationNumber?: string;
 }
 
 interface ForgotPasswordPayload {
@@ -134,6 +140,7 @@ interface DisplayTabPayload {
 interface CouponDiscountPayload {
   couponCode: string;
   applicantId: string;
+  institutionShortName?: string;
 }
 
 interface APIResponse<T> {
@@ -146,4 +153,10 @@ interface CouponDiscount {
   totalAmount: number;
   discountedAmount: number;
   discountAmount: number;
+}
+
+interface AcceptOfferPayload {
+  applicantId: string;
+  decision: 1 | 2; // 1 for accept, 2 for reject
+  rejectionReason?: string;
 }

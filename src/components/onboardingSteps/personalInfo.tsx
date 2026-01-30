@@ -289,32 +289,6 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
     lga: validator.lga,
   });
 
-  // const handleBackNavigate = () => {
-  //   localStorage.removeItem("student-info");
-
-  //   // setUser({
-  //   //   isNewUser: null,
-  //   //   applicantId: "",
-  //   //   token: "",
-  //   //   programType: "",
-  //   //   firstName: "",
-  //   //   lastName: "",
-  //   //   email: "",
-  //   //   phoneNo: "",
-  //   //   applicationName: "",
-  //   //   sessionId: 0,
-  //   //   programTypeId: 0,
-  //   // });
-
-  //   setUser(undefined);
-
-  //   resetUser();
-
-  //   setTimeout(() => {
-  //     navigate(routes.auth.login);
-  //   }, 1000);
-  // };
-
   const handleNextNavigation = () => {
     if (Object.keys(personalInfoData)?.length === 0) {
       console.log("this");
@@ -367,6 +341,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
 
             <ul>
               <li>Picture must be clear</li>
+              <li>Must be on a white background</li>
               <li>Max photo size 240kb</li>
               <li>Must not be older than 6 months</li>
             </ul>
@@ -594,7 +569,7 @@ const PersonalInfo: FC<ComponentProps> = ({ isEdit, onClose }) => {
                 </section>
 
                 {disabilityData?.find(
-                  (item) => item?.id === Number(values.disability)
+                  (item) => item?.id === Number(values.disability),
                 )?.name !== "None" && (
                   <div className={styles.noGrid}>
                     <Input

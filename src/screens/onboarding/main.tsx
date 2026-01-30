@@ -12,15 +12,18 @@ import { useAtom, useAtomValue } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { useQuery } from "@tanstack/react-query";
 import { getAllDisplayTab } from "../../utils/request";
-import { useNavigate } from "react-router-dom";
 import { logout } from "../../utils/logout";
 import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
 import ProgramInfo from "../../components/programInfo";
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { routes } from "../../routes";
 
 const Onboarding = () => {
-  const pageIndex = useAtomValue(pageIndexAtom);
-  const [user, setUser] = useAtom(userAtom);
+  const [pageIndex, setPageIndex] = useAtom(pageIndexAtom);
+  const user = useAtomValue(userAtom);
   const { isApplicationPeriodActive } = useApplicationPeriod();
+  const navigate = useNavigate();
 
   const tabParams = {
     sessionId: user?.sessionId ?? 0,
@@ -33,20 +36,58 @@ const Onboarding = () => {
     queryFn: () => getAllDisplayTab(tabParams),
   });
 
+  useEffect(() => {
+    if (user?.isPaymentSubmitted) {
+      navigate(routes.dashboard.dashboard);
+    }
+  }, []);
+
+  useEffect(() => {
+    const firstIncompleteTab = findFirstIncompleteTab();
+    if (firstIncompleteTab !== pageIndex) {
+      // Update pageIndexAtom to first incomplete tab
+      setPageIndex(firstIncompleteTab);
+    }
+  }, [data]);
+
+  const findFirstIncompleteTab = () => {
+    if (!data?.data) return 1;
+
+    for (const tab of data.data) {
+      switch (tab.tabName.trim()) {
+        case "Personal Information":
+          if (user?.isPersonalInfoSubmitted === false) return tab.tabNumber;
+          break;
+        case "Work Experience":
+          if (user?.isworkhistorySubmitted === false) return tab.tabNumber;
+          break;
+        case "Institution":
+          if (user?.iInstitutionSubmitted === false) return tab.tabNumber;
+          break;
+        case "Qualification":
+          if (user?.isqualificationSubmitted === false) return tab.tabNumber;
+          break;
+        default:
+          break;
+      }
+    }
+    return data.data.length; // All tabs are complete, return last tab
+  };
+
   // Define a type for the allowed tab names
   type TabNames =
     | "Personal Information"
     | "Work Experience"
-    | "Institution"
-    | "Qualification"
+    | "Institutions"
+    | "Qualifications"
     | "Review";
 
   // Map each tab name to the corresponding component with type annotations
   const tabComponents: Record<TabNames, JSX.Element> = {
     "Personal Information": <PersonalInfo onClose={() => {}} />,
     "Work Experience": <WorkHistory />,
-    Institution: <Institution />,
-    Qualification: <Qualification />,
+    Institutions: <Institution />,
+    Qualifications: <Qualification />,
     Review: <Review />,
   };
 

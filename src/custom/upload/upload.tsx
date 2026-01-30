@@ -3,11 +3,10 @@ import { ReactComponent as File } from "../../assets/Upload to the Cloud.svg";
 import styles from "./styles.module.scss";
 import classNames from "classnames";
 import { filesize } from "filesize";
-interface UploadProps
-  extends React.DetailedHTMLProps<
-    React.InputHTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  > {
+interface UploadProps extends React.DetailedHTMLProps<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  HTMLInputElement
+> {
   label?: string;
   description?: JSX.Element | string;
   allowedFormats?: string[];
@@ -32,7 +31,7 @@ const Upload: React.FC<UploadProps> = ({
     <Field name={name}>
       {({ field, meta }: FieldProps) => (
         <div className={classNames(styles.container, className)}>
-          {label && <label>{label}</label>}
+          {label && <label className={styles.label}>{label}</label>}
           {description && description}
 
           <label className={styles.upload}>

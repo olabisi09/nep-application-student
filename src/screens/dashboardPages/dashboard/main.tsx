@@ -25,12 +25,24 @@ const Dashboard = () => {
     }
   };
 
-  const displayStyle = (status: boolean) => {
-    if (status) {
+  const displayStyle = (status: boolean | null) => {
+    if (status === true) {
       return styles.completed;
-    } else {
+    } else if (status === null) {
       return styles.pending;
+    } else {
+      return styles.rejected;
     }
+  };
+
+  const getAdmissionStatus = () => {
+    if (dashboardData?.isAdmitted) {
+      return "Admitted";
+    }
+    if (!dashboardData?.isAdmitted && dashboardData?.canAcceptAdmission) {
+      return "Not Admitted";
+    }
+    return "Pending";
   };
 
   if (isLoading) {
@@ -79,6 +91,13 @@ const Dashboard = () => {
         <div className={styles.rectangle}>
           <p>Payments</p>
           <p className={styles.completed}>Completed</p>
+        </div>
+
+        <div className={styles.rectangle}>
+          <p>Admission Status</p>
+          <p className={displayStyle(dashboardData?.isAdmitted)}>
+            {getAdmissionStatus()}
+          </p>
         </div>
       </PageLayout>
     </>

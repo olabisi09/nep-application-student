@@ -8,7 +8,7 @@ import {
   getPaymentHistoryByApplicantId,
   queryProcessedPayment,
 } from "../../../utils/request";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { userAtom } from "../../../utils/store";
 import styles from "../dashboardPage.module.scss";
 import statusStyles from "./style.module.scss";
@@ -19,7 +19,7 @@ import { formatCurrency } from "../../../utils/currency";
 
 const Payments = () => {
   const [showModal, setShowModal] = useState(false);
-  const user = useAtomValue(userAtom);
+  const [user, setUser] = useAtom(userAtom);
   const setPaymentData = useSetAtom(paymentReceiptAtom);
   const navigate = useNavigate();
 
@@ -55,6 +55,7 @@ const Payments = () => {
         description: queryProcessedPaymentData?.message,
       });
       paymentHistoryQuery.refetch();
+      setUser((prev) => ({ ...prev!, isPaymentSubmitted: true }));
     } else if (
       queryProcessedPaymentData?.transactionStatus === PAYMENT_FAILED
     ) {

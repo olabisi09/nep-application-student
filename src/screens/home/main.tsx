@@ -52,15 +52,18 @@ const Home = () => {
         {
           queryKey: ["get-programs"],
           queryFn: async () =>
-            (await api.get(`/Utilities/Utilities/GetAllProgramDetails`))
-              ?.data as ProgramDataResponse,
+            (
+              await api.get(
+                `/Utilities/Utilities/GetAllProgramDetails?PageNumber=1&PageSize=10`,
+              )
+            )?.data as ProgramDataResponse,
         },
         {
           queryKey: ["get-why-school"],
           queryFn: async () =>
             (
               await api.get(
-                "/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1"
+                "/HomePage/HomePage/GetAllWhySchoolItemByWhyId?Id=1",
               )
             )?.data as GetWhyUsResponse,
         },
@@ -69,7 +72,7 @@ const Home = () => {
           queryFn: async () =>
             (
               await api.get(
-                `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`
+                `/HomePage/homePage/GetFaqItemsByFaqId?Id=${faqTitle?.id}`,
               )
             )?.data as GetFaqItemResponse,
           enabled: !!faqTitle?.id,
@@ -88,19 +91,19 @@ const Home = () => {
     });
 
   const programs = programQuery.data?.data?.filter(
-    (item) => item?.activeStatus === true
+    (item) => item?.activeStatus === true,
   ) as ProgramData[];
 
   const whys = whyQuery.data?.data?.filter(
-    (item) => item?.activeStatus === true
+    (item) => item?.activeStatus === true,
   ) as WhyUs[];
 
   const events = newsQuery.data?.data?.filter(
-    (item) => item?.activeStatus === true
+    (item) => item?.activeStatus === true,
   ) as Event[];
 
   const faqItems = faqItemQuery.data?.data?.filter(
-    (item) => item?.activeStatus === true
+    (item) => item?.activeStatus === true,
   ) as Faq[];
 
   const exploreData =
@@ -177,7 +180,7 @@ const Home = () => {
                             <button
                               onClick={() =>
                                 navigate(
-                                  `/course-details/${program?.programId}/${program?.programTypeId}`
+                                  `/course-details/${program?.programId}/${program?.programTypeId}`,
                                 )
                               }
                             >
@@ -186,7 +189,7 @@ const Home = () => {
                             <button
                               onClick={() =>
                                 navigate(
-                                  `/register/${program?.programTypeId}/${program?.programId}`
+                                  `/register/${program?.programTypeId}/${program?.programId}`,
                                 )
                               }
                             >

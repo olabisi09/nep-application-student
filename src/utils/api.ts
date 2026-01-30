@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from "axios";
+import { USER_STORAGE_KEY } from "./constants";
 
 export const api: AxiosInstance = axios.create({
   baseURL: process.env.REACT_APP_BASE_URL,
@@ -14,11 +15,11 @@ api.interceptors.request.use(
     let token = "";
     if (typeof (config?.headers as any).authorization === "undefined") {
       const tokenModel = JSON.parse(
-        localStorage.getItem("new-edu-portal") || "{}"
-      );
+        localStorage.getItem(USER_STORAGE_KEY) || "{}",
+      ) as UserData;
 
-      if (tokenModel?.Token) {
-        token = tokenModel?.Token;
+      if (tokenModel?.token) {
+        token = tokenModel?.token;
       }
     }
     config.headers = {
@@ -26,6 +27,23 @@ api.interceptors.request.use(
       "Content-Type": "application/json",
       ...config.headers,
     } as any;
+
+    if (config.method === "post" || config.method === "put") {
+      const tokenModel = JSON.parse(
+        localStorage.getItem(USER_STORAGE_KEY) || "{}",
+      ) as UserData;
+      if (tokenModel?.institutionShortName) {
+        if (config.data instanceof FormData) {
+          config.data.append(
+            "InstitutionShortName",
+            tokenModel?.institutionShortName || "",
+          );
+        } else if (typeof config.data === "object" && config.data !== null) {
+          config.data.institutionShortName =
+            tokenModel?.institutionShortName || "";
+        }
+      }
+    }
 
     return config;
   },
@@ -37,7 +55,7 @@ api.interceptors.request.use(
       };
       return Promise.reject(error);
     }
-  }
+  },
 );
 
 api.interceptors.response.use(null, function (error) {

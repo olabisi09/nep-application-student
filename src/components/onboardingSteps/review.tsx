@@ -15,12 +15,14 @@ import { useAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
 import { formatDate } from "../../utils/formatDate";
 import OnboardingButtonGroup from "./onboardingButtonGroup";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../custom";
 import { routes } from "../../routes";
 import { formatCurrency } from "../../utils/currency";
 import { useApplicationPeriod } from "../../hooks/useApplicationPeriod";
+import RegistrationForm from "./registrationForm";
+import { useReactToPrint } from "react-to-print";
 
 const Review = () => {
   const [user, setUser] = useAtom(userAtom);
@@ -35,6 +37,28 @@ const Review = () => {
   const [discountStatus, setDiscountStatus] = useState<
     "success" | "error" | ""
   >("");
+  const printRef = useRef<HTMLDivElement>(null);
+
+  const printDocument = useReactToPrint({
+    contentRef: printRef,
+    documentTitle: `Application_Review_${user?.applicantId}`,
+    pageStyle: `
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      * {
+        overflow: visible !important;
+        height: auto !important;
+      }
+    }
+  `,
+  });
 
   const { notification } = App.useApp();
 
@@ -197,7 +221,7 @@ const Review = () => {
         <hr />
       </section>
 
-      <div className={styles.reviewWrapper}>
+      <div className={styles.reviewWrapper} ref={printRef}>
         <div className={styles.summary}>
           <section className={styles.reviewContainer}>
             <div>
@@ -248,7 +272,7 @@ const Review = () => {
                   </div>
                   <button
                     onClick={handleApplyDiscount}
-                    disabled={applyDiscountMutation?.isPending}
+                    disabled={!couponCode || applyDiscountMutation?.isPending}
                   >
                     {applyDiscountMutation?.isPending ? "Applying..." : "Apply"}
                   </button>
@@ -605,12 +629,27 @@ const Review = () => {
         )}
       </div>
 
+      <RegistrationForm
+        personalInfo={personalInfoData}
+        institutions={institutionData}
+        workHistory={workHistoryData}
+        nyscUpload={nyscUploadData}
+        qualifications={qualificationData}
+        printRef={printRef}
+        shouldPayLateApplicationFee={shouldPayLateApplicationFee}
+        lateApplicationFee={lateApplicationFee}
+        discountAmount={discountAmount}
+        totalAmount={totalAmount}
+      />
+
       <OnboardingButtonGroup
         onClick={handlePrevClick}
         onNextClick={handleProcessPayment}
         onExit={handleExit}
         isLoading={processPaymentMutation?.isPending}
         isReview={!user?.isPaymentSubmitted}
+        onPrint={printDocument}
+        hasPaid={user?.isPaymentSubmitted}
       />
     </div>
   );

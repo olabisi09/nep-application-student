@@ -8,15 +8,14 @@ interface Subject {
   isDeleted: boolean;
 }
 
-
 interface Qualification {
   id: number;
   applicantId: string;
-  qualificationType: string,
-  examNumber: string,
-  subjects: Subject[],
-  certificateiUrl: string,
-  isDeleted: boolean
+  qualificationType: string;
+  examNumber: string;
+  subjects: Subject[];
+  certificateiUrl: string;
+  isDeleted: boolean;
 }
 
 interface Institution {

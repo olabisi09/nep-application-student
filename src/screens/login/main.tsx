@@ -8,9 +8,8 @@ import { App } from "antd";
 import { loginUser } from "../../utils/auth_request";
 import { validator } from "../../utils/validator";
 import { routes } from "../../routes";
-import { useAtom, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 import { pageIndexAtom, userAtom } from "../../utils/store";
-import { useEffect } from "react";
 
 const validationSchema = Yup.object().shape({
   email: validator.email,
@@ -18,7 +17,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const Login = () => {
-  const [user, setUser] = useAtom(userAtom);
+  const setUser = useSetAtom(userAtom);
   const setPageIndex = useSetAtom(pageIndexAtom);
 
   const { notification } = App.useApp();
@@ -29,36 +28,8 @@ const Login = () => {
     mutationFn: loginUser,
   });
 
-  // useEffect(() => {
-  //   if (user?.token) {
-  //     handleRouting();
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [user?.token]);
-
-  const handleRouting = () => {
-    if (user?.isNewUser || user?.isPaymentSubmitted === false) {
-      setPageIndex(1);
-      navigate(routes.onboarding);
-    } else {
-      navigate(routes.dashboard.dashboard);
-    }
-  };
-
-  // const getDefaultTabIndex = (user: UserData) => {
-  //   if (user.isPersonalInfoSubmitted === false) {
-  //     return 1;
-  //   } else if (user.isworkhistorySubmitted === false) {
-  //     return 2;
-  //   } else if (user.iInstitutionSubmitted === false) {
-  //     return 3;
-  //   } else if (user.isqualificationSubmitted === false) {
-  //     return 4;
-  //   }
-  // }
-
   const handleLogin = async (
-    values: FormikValues
+    values: FormikValues,
     // resetForm: () => void
   ) => {
     const payload: LoginPayload = {
@@ -97,6 +68,12 @@ const Login = () => {
             isPaymentSubmitted: data?.data?.isPaymentSubmitted,
             programName: data?.data?.programName,
             modeOfStudyName: data?.data?.modeOfStudyName,
+            isPersonalInfoSubmitted: data?.data?.isPersonalInfoSubmitted,
+            isqualificationSubmitted: data?.data?.isqualificationSubmitted,
+            isworkhistorySubmitted: data?.data?.isworkhistorySubmitted,
+            iInstitutionSubmitted: data?.data?.iInstitutionSubmitted,
+            institutionShortName: data?.data?.institutionShortName,
+            applicationNumber: data?.data?.applicationNumber,
           });
 
           setTimeout(() => {

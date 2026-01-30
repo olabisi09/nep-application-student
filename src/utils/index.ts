@@ -5,3 +5,7 @@ export const getProgramType = (type: string, query: string) => {
     return false;
   }
 };
+
+export const isValidDate = (date: string | null) => {
+  return date !== null && date.includes("0001-01-01") === false;
+};
