@@ -50,7 +50,7 @@ const ClientLayout = () => {
               </NavLink>
             </li>
 
-            <li>
+            {/* <li>
               <NavLink to={"/student-life"}>
                 {({ isActive }) => (
                   <>
@@ -62,9 +62,9 @@ const ClientLayout = () => {
                   </>
                 )}
               </NavLink>
-            </li>
+            </li> */}
 
-            <li>
+            {/* <li>
               <NavLink to={"/about-us"}>
                 {({ isActive }) => (
                   <>
@@ -76,7 +76,7 @@ const ClientLayout = () => {
                   </>
                 )}
               </NavLink>
-            </li>
+            </li> */}
 
             <li>
               <NavLink to={"/contact-us"}>
